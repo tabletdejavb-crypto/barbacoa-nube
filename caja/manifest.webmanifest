@@ -1,0 +1,32 @@
+{
+  "id": "/barbacoa-nube/caja/",
+  "name": "Barbacoa Manager Nube",
+  "short_name": "BM Caja",
+  "lang": "es-MX",
+  "start_url": "/barbacoa-nube/caja/",
+  "scope": "/barbacoa-nube/caja/",
+  "display": "standalone",
+  "background_color": "#15171c",
+  "theme_color": "#15171c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}
