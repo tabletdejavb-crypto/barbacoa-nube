@@ -1,0 +1,32 @@
+{
+  "id": "/barbacoa-nube/prueba-offline/",
+  "name": "BM Caja · Prueba offline",
+  "short_name": "BM Prueba",
+  "lang": "es-MX",
+  "start_url": "/barbacoa-nube/prueba-offline/",
+  "scope": "/barbacoa-nube/prueba-offline/",
+  "display": "standalone",
+  "background_color": "#15171c",
+  "theme_color": "#15171c",
+  "icons": [
+    {
+      "src": "../caja/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../caja/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}
