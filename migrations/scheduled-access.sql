@@ -154,3 +154,22 @@ create or replace function public.bm_pos_scheduled_login(p_workspace uuid,p_alia
 revoke all on function public.bm_pos_admin_schedule(uuid,text,text,text,text,text[],timestamptz,timestamptz),bm_private.pos_admin_schedule(uuid,text,text,text,text,text[],timestamptz,timestamptz),public.bm_pos_scheduled_login(uuid,text,text),bm_private.pos_scheduled_login(uuid,text,text) from public,anon,authenticated;
 grant execute on function public.bm_pos_admin_schedule(uuid,text,text,text,text,text[],timestamptz,timestamptz),bm_private.pos_admin_schedule(uuid,text,text,text,text,text[],timestamptz,timestamptz) to authenticated;
 grant execute on function public.bm_pos_scheduled_login(uuid,text,text),bm_private.pos_scheduled_login(uuid,text,text) to anon,authenticated;
+
+CREATE OR REPLACE FUNCTION bm_private.pos_login(p_workspace uuid, p_alias text, p_pin text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare r jsonb; a bm_private.pos_accounts%rowtype; t text;
+begin
+ if length(coalesce(p_alias,''))>24 or length(coalesce(p_pin,''))>12 then return jsonb_build_object('status','denied');end if;
+ r:=bm_private.pos_check_pin(p_workspace,p_alias,p_pin);
+ if r->>'status'<>'verified' then return r;end if;
+ select * into strict a from bm_private.pos_accounts where id=(r->>'account_id')::uuid;
+ if a.starts_at is not null then return jsonb_build_object('status','update_required');end if;
+ if not(a.permissions @> array['sales','cash','history','prices','inventory','stats']::text[]) then return jsonb_build_object('status','limited');end if;
+ t:=encode(extensions.gen_random_bytes(32),'hex');
+ insert into bm_private.pos_sessions(token_hash,account_id,expires_at) values(extensions.digest(t,'sha256'),a.id,least(now()+interval '12 hours',coalesce(a.expires_at,now()+interval '12 hours')));
+ return jsonb_build_object('status','ok','token',t,'alias',a.alias,'role',a.role);
+end $function$;
