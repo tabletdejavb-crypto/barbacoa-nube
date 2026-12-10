@@ -180,6 +180,7 @@ begin
   elsif (p_data->k) is distinct from (projected->k) then return jsonb_build_object('status','denied');end if;
  end loop;
  if exists(select 1 from jsonb_object_keys(p_data) z where not(projected ? z)) then return jsonb_build_object('status','denied');end if;
+ if advanced and ((incoming->'sales') is distinct from (s.data->'sales') or (incoming->'cancelledSales') is distinct from (s.data->'cancelledSales') or (incoming->'pendingOrders') is distinct from (s.data->'pendingOrders')) and (coalesce((s.data->'cashDays'->((now() at time zone 'America/Mexico_City')::date::text)->>'opened')::boolean,false) is not true or coalesce((s.data->'cashDays'->((now() at time zone 'America/Mexico_City')::date::text)->>'closed')::boolean,false)) then return jsonb_build_object('status','cash_closed');end if;
  -- Restricted staff may not rewrite an existing sale or an archived cancellation.
  if advanced and (
  exists(select 1 from jsonb_array_elements(s.data->'sales') old where exists(select 1 from jsonb_array_elements(incoming->'sales') n where n->>'id'=old->>'id' and n<>old))
