@@ -170,10 +170,10 @@ dialog form { display:grid; gap:15px; }
 .stock-row.drink-accent{border-left:3px solid var(--drink-color);padding-left:7px}
 .meat-heading.drink-accent{color:var(--drink-color);border-left:4px solid var(--drink-color);padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--drink-color) 10%,transparent)}
 #saleType.drink-accent{border-color:var(--drink-color);color:var(--drink-color);font-weight:700;background-color:color-mix(in srgb,var(--drink-color) 8%,#20232b)}
-#posLogin,#posBar{width:min(100% - 28px,760px);margin:16px auto}#posLogin{max-width:430px;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}#posLogin input{width:100%;margin:6px 0 14px}#posLogin label{display:block}#posLogin h1{font-size:29px}#posBar{font-size:13px;background:var(--surface-2);border:1px solid var(--border);padding:10px;border-radius:12px}#posBar .posButtons{display:flex;gap:6px;flex-wrap:wrap}#posBar button{font-size:12px;min-height:36px;padding:7px 10px;flex:1}#posStatus{display:block;margin:8px 0;overflow-wrap:anywhere}#posLogin[hidden],#posBar[hidden],.app-shell[hidden]{display:none!important}body.pos-viewer .floating-account{display:none!important}body.pos-viewer .view button:not([data-view]){opacity:.45}body.pos-viewer dialog{display:none!important}.offline-sales .tab:not([data-view="salesView"]),.offline-sales #pendingPanel,.offline-sales #recentSale{display:none!important}</style>
+#posLogin,#posBar{width:min(100% - 28px,760px);margin:16px auto}#posLogin{max-width:430px;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}#posLogin input{width:100%;margin:6px 0 14px}#posLogin label{display:block}#posLogin h1{font-size:29px}#posBar{font-size:13px;background:var(--surface-2);border:1px solid var(--border);padding:10px;border-radius:12px}#posBar .posButtons{display:flex;gap:6px;flex-wrap:wrap}#posBar button{font-size:12px;min-height:36px;padding:7px 10px;flex:1}#posStatus{display:block;margin:8px 0;overflow-wrap:anywhere}#posLogin[hidden],#posBar[hidden],.app-shell[hidden]{display:none!important}body.pos-viewer .floating-account{display:none!important}body.pos-viewer .view button:not([data-view]){opacity:.45}body.pos-viewer dialog{display:none!important}.offline-sales .tab:not([data-view="salesView"]),.offline-sales #pendingPanel,.offline-sales #recentSale{display:none!important} .permission-hidden{display:none!important} .offline-sales .tab:not([data-view="salesView"]){display:none!important}</style>
 </head>
 <body>
-<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 14.2.2</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal durante 1 hora (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
+<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 14.3.0</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal durante 1 hora (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
 <section id="posBar" hidden><strong id="posWho"></strong><small id="posStatus" role="status">Conectando…</small><div class="posButtons"><button class="secondary-button" id="posClaim" hidden>Tomar caja</button><button class="secondary-button" id="posRelease" hidden>Entregar caja</button><button class="secondary-button" id="posRecover" hidden>Liberar turno (admin)</button><button class="secondary-button" id="posBackup" hidden>Respaldo</button><button class="secondary-button" id="posExit">Salir</button></div></section>
   <div class="app-shell" hidden>
     <header class="topbar">
@@ -353,7 +353,7 @@ dialog form { display:grid; gap:15px; }
 <section id="statsView" class="view"><div class="section-heading"><div><p class="eyebrow">ANÁLISIS DEL NEGOCIO</p><h2>Estadísticas</h2></div></div><div class="panel cash-form-panel"><label>Periodo<select id="statsPeriod"><option value="7">Últimos 7 días</option><option value="1">Hoy</option><option value="30">Últimos 30 días</option><option value="all">Todo el historial</option></select></label><p id="statsRange" class="restore-note"></p><div id="statsSummary"></div><p id="statsAudit" class="restore-note"></p><p class="restore-note">Ingresos propios, sin ventas de terceros. No equivalen a utilidad neta.</p></div><div class="panel"><h3>Ventas propias por día</h3><div id="statsDays"></div></div><div class="panel"><h3>Productos más registrados</h3><div id="statsProducts"></div><p class="restore-note">Cantidad de partidas registradas, no kilos ni número de comensales.</p></div></section>
     </main>
     <aside id="floatingAccount" class="floating-account" aria-label="Resumen de la cuenta"><div class="floating-copy"><small id="floatingCount">Cuenta actual · 0 productos</small><strong id="floatingTotal" aria-live="polite">$0.00</strong><small id="floatingLast"></small></div><button type="button" id="jumpAccount" class="primary-button">Ver cuenta</button></aside>
-    <footer>Barbacoa Manager <span>· v14.2.2 · Multicajero · Offline</span></footer>
+    <footer>Barbacoa Manager <span>· v14.3.0 · Permisos · Offline</span></footer>
   </div>
 
   <dialog id="customDialog">
@@ -391,20 +391,28 @@ const POS=(()=>{
  const el=id=>document.getElementById(id),shell=document.querySelector(".app-shell");
  let session=null,remote=null,record=null,key=null,busy=false,blocked=false,verified=false,initialized=false,releaseLock=null,lastVerified=0,offlineUntil=0;
  const notice=t=>el("posStatus").textContent=t;
+ const allPermissions=["sales","cash","history","prices","inventory","stats"],viewPermissions={salesView:"sales",cashView:"cash",historyView:"history",settingsView:"prices",inventoryView:"inventory",statsView:"stats"};
+ function permissionsValid(p){return Array.isArray(p)&&p.length>0&&p.every(x=>allPermissions.includes(x));}
+ function hasPermission(p){return permissionsValid(session?.permissions)&&session.permissions.includes(p);}
+ function scope(){return allPermissions.filter(hasPermission).join(",");}
+ function full(){return allPermissions.every(hasPermission);}
+ function advanced(){return ["sales","history","inventory"].every(hasPermission);}
+ function sameScope(){return record?.scope===scope()||(full()&&record?.scope==null);}
+ function canView(view){return hasPermission(viewPermissions[view])&&(!limited()||view==="salesView");}
  async function rpc(name,body){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);try{let r;try{r=await fetch(base+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:pub,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",signal:ctrl.signal,referrerPolicy:"no-referrer"});}catch(e){const err=Error("Sin conexión");err.network=true;throw err;}if(r.status>=500){const err=Error("Servicio temporalmente no disponible");err.network=true;throw err;}if(!r.ok)throw Error("No se pudo conectar con la nube");return await r.json();}finally{clearTimeout(timer);}}
- const call=(action,expected=null,request=null,data=null)=>rpc("bm_pos_multi",{p_token:session.token,p_action:action,p_expected:expected,p_request:request,p_data:data});
+ const call=(action,expected=null,request=null,data=null)=>rpc("bm_pos_scoped",{p_token:session.token,p_action:action,p_expected:expected,p_request:request,p_data:data});
  function store(x){localStorage.setItem(key,JSON.stringify(x));record=x;}
- function seed(r){store({base:Number(r.revision),raw:r.data===null?null:JSON.stringify(r.data),version:0,dirty:false,pending:null,queue:[]});}
+ function seed(r){store({base:Number(r.revision),raw:r.data===null?null:JSON.stringify(r.data),version:0,dirty:false,pending:null,queue:[],scope:scope()});}
  function queued(){return record?.queue?.length||0;}
  function localPending(){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!["bm-pos-pin-v1:"+ws+":","bm-pos-offline-v1:"+ws+":","bm-pos-offline-v2:"+ws+":"].some(p=>k.startsWith(p)))continue;try{const r=JSON.parse(localStorage.getItem(k));if(r?.dirty||r?.queue?.length)return true;}catch{return true;}}return false;}
  function writable(){return !!(session&&verified&&!blocked&&!record?.dirty&&!queued());}
  function limited(){return !verified||queued()>0;}
- function canSell(){return !!(session&&record?.raw&&!blocked&&!record.dirty&&Date.now()-lastVerified<3600000&&(verified||Date.now()<offlineUntil));}
- function restrict(){if(!initialized)return;const allow=limited();document.body.classList.toggle("offline-sales",allow);if(allow)window.posUI.salesOnly();}
+ function canSell(){return !!(hasPermission("sales")&&session&&record?.raw&&!blocked&&!record.dirty&&Date.now()-lastVerified<3600000&&(verified||Date.now()<offlineUntil));}
+ function restrict(){if(!initialized)return;document.body.classList.toggle("offline-sales",limited()&&hasPermission("sales"));window.posUI.applyPermissions();}
  function mode(){shell.inert=!session||blocked||!!record?.dirty||(!verified&&!canSell());restrict();
  document.body.classList.remove("pos-viewer");el("posWho").textContent=session?session.alias+" · "+(session.role==="admin"?"Administrador":"Cajero"):"";
  for(const id of ["posClaim","posRelease","posRecover"])el(id).hidden=true;
- el("posBackup").hidden=!record?.raw&&!remote?.data;
+ el("posBackup").hidden=!(full()&&(record?.raw||remote?.data))&&!(sameScope()&&queued());
  if(blocked)notice("Caja detenida. Conserva el respaldo local antes de continuar.");
  else if(queued())notice((verified?"Enviando ":"Sin señal · ")+queued()+" venta(s) pendiente(s) guardadas en este celular. No cierres ni cortes caja."+(!verified&&!canSell()?" Cobros pausados hasta recuperar conexión.":""));
  else if(record?.dirty)notice(verified?"Enviando operación… espera la confirmación.":"Sin conexión · operación guardada localmente; no vuelvas a cobrarla.");
@@ -414,10 +422,10 @@ const POS=(()=>{
  function halt(t){blocked=true;verified=false;mode();notice(t);}
  async function sync(){if(!session||busy||blocked)return;busy=true;const current=session;try{
  const r=await call("read");if(session!==current)return;
- if(r.status!=="ok"){halt("Acceso bloqueado, revocado o vencido. Guarda la copia local y sal.");return;}
+ if(r.status!=="ok"||!permissionsValid(r.permissions)||allPermissions.filter(x=>r.permissions.includes(x)).join(",")!==scope()){localStorage.removeItem(trustPrefix+session.alias);halt("Acceso o permisos cambiaron. Sal e inicia sesión con internet; conserva las operaciones pendientes.");return;}
  verified=true;lastVerified=Date.now();remote=r;
  if(queued()){
- const p=record.queue[0];const save=await rpc("bm_pos_queued_sale",{p_token:session.token,p_expected:p.expected,p_request:p.id,p_sale:p.sale});if(session!==current)return;
+ const p=record.queue[0];const save=await call("sale",p.expected,p.id,p.sale);if(session!==current)return;
  if(save.status!=="saved"){halt("Venta pendiente rechazada: "+save.status+". Descarga el respaldo de operaciones; no la cobres otra vez.");return;}
  const latest=await call("read");if(session!==current)return;if(latest.status!=="ok"||Number(latest.revision)<Number(save.revision)){halt("No se confirmó la venta. Guarda el respaldo.");return;}
  remote=latest;const rest=record.queue.slice(1);if(rest.length){store({...record,queue:rest});}else{seed(latest);if(initialized)window.posUI.refresh();}mode();
@@ -435,24 +443,24 @@ const POS=(()=>{
  }catch(e){verified=false;if(e.network)mode();else halt("Servidor no confirmó el acceso. Conserva el respaldo.");}finally{busy=false;}}
  function acquire(k){return new Promise((resolve,reject)=>{if(!navigator.locks){reject(Error("Bloqueo no disponible"));return;}navigator.locks.request(k,{ifAvailable:true},lock=>{if(!lock){resolve(false);return;}return new Promise(done=>{releaseLock=done;resolve(true);});}).catch(reject);});}
 
- const trustPrefix="bm-offline-device-v2:"+ws+":",lockPrefix="bm-pos-pin-v1:"+ws+":",queuePrefix="bm-pos-offline-v2:"+ws+":";
+ const trustPrefix="bm-offline-device-v3:"+ws+":",lockPrefix="bm-pos-pin-v1:"+ws+":",queuePrefix="bm-pos-offline-v2:"+ws+":";
  const enc=new TextEncoder(),dec=new TextDecoder(),arr=x=>new Uint8Array(x);
  async function keyFrom(pin,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
- async function enroll(alias,pin,session){const issued=Date.now(),until=issued+3600000,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await keyFrom(pin,salt),aad=enc.encode(ws+":"+alias+":"+until);const data=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad},k,enc.encode(JSON.stringify({token:session.token,alias:session.alias,role:session.role,issued,until})));localStorage.setItem(trustPrefix+alias,JSON.stringify({issued,until,salt:[...salt],iv:[...iv],data:[...new Uint8Array(data)],failures:0}));offlineUntil=until;}
- async function unlock(alias,pin){const d=JSON.parse(localStorage.getItem(trustPrefix+alias)||"null"),now=Date.now();if(!d||!Number.isFinite(d.until)||now>=d.until||now<d.issued||d.until-d.issued!==3600000||d.failures>=3)throw Error("Este celular requiere iniciar sesión con internet");let r;try{const k=await keyFrom(pin,arr(d.salt)),aad=enc.encode(ws+":"+alias+":"+d.until);r=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:arr(d.iv),additionalData:aad},k,arr(d.data))));}catch(e){d.failures=(d.failures||0)+1;localStorage.setItem(trustPrefix+alias,JSON.stringify(d));throw Error("PIN local incorrecto. Intentos restantes: "+Math.max(0,3-d.failures));}if(r.alias!==alias||r.issued!==d.issued||r.until!==d.until||typeof r.token!=="string")throw Error("Autorización local inválida");d.failures=0;localStorage.setItem(trustPrefix+alias,JSON.stringify(d));offlineUntil=r.until;lastVerified=r.issued;return r;}
+ async function enroll(alias,pin,session){const issued=Date.now(),until=issued+3600000,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await keyFrom(pin,salt),aad=enc.encode(ws+":"+alias+":"+until);const data=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad},k,enc.encode(JSON.stringify({token:session.token,alias:session.alias,role:session.role,permissions:session.permissions,issued,until})));localStorage.setItem(trustPrefix+alias,JSON.stringify({issued,until,salt:[...salt],iv:[...iv],data:[...new Uint8Array(data)],failures:0}));offlineUntil=until;}
+ async function unlock(alias,pin){const d=JSON.parse(localStorage.getItem(trustPrefix+alias)||"null"),now=Date.now();if(!d||!Number.isFinite(d.until)||now>=d.until||now<d.issued||d.until-d.issued!==3600000||d.failures>=3)throw Error("Este celular requiere iniciar sesión con internet");let r;try{const k=await keyFrom(pin,arr(d.salt)),aad=enc.encode(ws+":"+alias+":"+d.until);r=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:arr(d.iv),additionalData:aad},k,arr(d.data))));}catch(e){d.failures=(d.failures||0)+1;localStorage.setItem(trustPrefix+alias,JSON.stringify(d));throw Error("PIN local incorrecto. Intentos restantes: "+Math.max(0,3-d.failures));}if(r.alias!==alias||r.issued!==d.issued||r.until!==d.until||typeof r.token!=="string"||!permissionsValid(r.permissions))throw Error("Autorización local inválida");d.failures=0;localStorage.setItem(trustPrefix+alias,JSON.stringify(d));offlineUntil=r.until;lastVerified=r.issued;return r;}
  async function enter(e){e.preventDefault();if(busy||initialized)return;busy=true;el("posEnter").disabled=true;const alias=el("posAlias").value.trim().toUpperCase(),pin=el("posPin").value;el("posPin").value="";
  try{if(!/^[A-Z0-9_-]{3,24}$/.test(alias)||!/^[0-9]{6,12}$/.test(pin))throw Error("Revisa usuario y PIN");const lockKey=lockPrefix+alias;key=queuePrefix+alias;if(!await acquire(lockKey))throw Error("Cierra la otra caja de este usuario");
  const old=JSON.parse(localStorage.getItem(lockKey)||"null"),prev=JSON.parse(localStorage.getItem("bm-pos-offline-v1:"+ws+":"+alias)||"null");if(prev?.dirty||prev?.queue?.length)throw Error("Hay operaciones pendientes en la versión experimental anterior. Confírmalas allí primero");
  record=JSON.parse(localStorage.getItem(key)||"null");if(old?.dirty){if(!Number.isSafeInteger(old.base)||!Number.isSafeInteger(old.version)||typeof old.raw!=="string")throw Error("Operación anterior inválida. Conserva el respaldo.");if(record?.queue?.length||record?.dirty&&(record.raw!==old.raw||record.base!==old.base||record.pending?.id!==old.pending?.id))throw Error("Hay operaciones pendientes en dos versiones. Conserva ambos respaldos.");if(!record?.dirty)store({...old,queue:[]});localStorage.removeItem(lockKey);}if(record&&(!Number.isSafeInteger(record.base)||!Number.isSafeInteger(record.version)||typeof record.dirty!=="boolean"||!Array.isArray(record.queue)))throw Error("Copia local inválida");
- try{if(navigator.onLine===false){const err=Error("Sin conexión");err.network=true;throw err;}const result=await rpc("bm_pos_login",{p_workspace:ws,p_alias:alias,p_pin:pin});if(result.status!=="ok"){localStorage.removeItem(trustPrefix+alias);throw Error(result.status==="locked"?"Usuario bloqueado":"Acceso incorrecto o no disponible");}session=result;remote=await call("read");if(remote.status!=="ok"){localStorage.removeItem(trustPrefix+alias);throw Error("Acceso no autorizado");}verified=true;lastVerified=Date.now();if(el("trustOffline").checked){try{await enroll(alias,pin,result);}catch{offlineUntil=0;localStorage.removeItem(trustPrefix+alias);alert("No se habilitó el acceso offline; la caja sigue disponible con internet.");}}else{offlineUntil=0;localStorage.removeItem(trustPrefix+alias);}if(!record?.dirty&&!queued())seed(remote);
- }catch(e){if(!e.network)throw e;session=await unlock(alias,pin);verified=false;if(!record?.raw)throw Error("No hay datos de caja guardados en este celular");remote={revision:record.base,data:JSON.parse(record.raw)};}
+ try{if(navigator.onLine===false){const err=Error("Sin conexión");err.network=true;throw err;}const result=await rpc("bm_pos_scoped_login",{p_workspace:ws,p_alias:alias,p_pin:pin});if(result.status!=="ok"){localStorage.removeItem(trustPrefix+alias);throw Error(result.status==="locked"?"Usuario bloqueado":result.status==="limited"?"Sin funciones autorizadas. Solicita al administrador al menos un permiso.":"Acceso incorrecto o no disponible");}session=result;if(!permissionsValid(session.permissions))throw Error("La cuenta no tiene permisos");remote=await call("read");if(remote.status!=="ok"||!permissionsValid(remote.permissions)||allPermissions.filter(x=>remote.permissions.includes(x)).join(",")!==scope()){localStorage.removeItem(trustPrefix+alias);throw Error("Acceso no autorizado");}verified=true;lastVerified=Date.now();if((record?.dirty||queued())&&!sameScope())throw Error("Hay operaciones de permisos anteriores. Un administrador debe revisar el respaldo antes de continuar.");if(el("trustOffline").checked&&hasPermission("sales")){try{await enroll(alias,pin,result);}catch{offlineUntil=0;localStorage.removeItem(trustPrefix+alias);alert("No se habilitó el acceso offline; la caja sigue disponible con internet.");}}else{offlineUntil=0;localStorage.removeItem(trustPrefix+alias);}if(!record?.dirty&&!queued())seed(remote);else if(record.scope==null&&full())store({...record,scope:scope()});
+ }catch(e){if(!e.network)throw e;session=await unlock(alias,pin);verified=false;if(!sameScope()||!hasPermission("sales"))throw Error("Se necesita internet para confirmar los permisos de esta cuenta");if(!record?.raw)throw Error("No hay datos de caja guardados en este celular");remote={revision:record.base,data:JSON.parse(record.raw)};}
  initializeOriginal();initialized=true;el("posLogin").hidden=true;el("posBar").hidden=false;shell.hidden=false;mode();
  }catch(e){session=null;if(releaseLock){releaseLock();releaseLock=null;}el("posLoginStatus").textContent="No se pudo abrir la caja: "+String(e.message).slice(0,155)+". Conserva tus respaldos.";}finally{busy=false;el("posEnter").disabled=false;if(initialized&&navigator.onLine!==false)sync();}}
- function backup(){const raw=record?.dirty||blocked||queued()?record?.raw:(remote?.data?JSON.stringify(remote.data):record?.raw);if(!raw)return;const b=new Blob([JSON.stringify({app:"Barbacoa Manager",version:13,exportedAt:new Date().toISOString(),data:JSON.parse(raw),pendingOfflineSales:record?.queue||[],pendingGeneralOperation:record?.dirty?{base:record.base,request:record.pending?.id||null}:null},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="barbacoa-multicaja-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+ function backup(){if(!full()&&!(sameScope()&&queued()))return alert("Respaldo completo reservado al administrador o cuenta con todos los permisos.");const raw=record?.dirty||blocked||queued()?record?.raw:(remote?.data?JSON.stringify(remote.data):record?.raw);if(!raw)return;const b=new Blob([JSON.stringify({app:"Barbacoa Manager",version:13,exportedAt:new Date().toISOString(),data:JSON.parse(raw),partialSnapshot:!full(),pendingOfflineSales:record?.queue||[],pendingGeneralOperation:record?.dirty?{base:record.base,request:record.pending?.id||null}:null},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="barbacoa-multicaja-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
  el("posLoginForm").addEventListener("submit",enter);el("posBackup").onclick=backup;
  el("posExit").onclick=async()=>{if(window.posUI?.hasDraft()||record?.dirty||queued()){if(!blocked){alert("Termina las cuentas y sincroniza antes de salir.");return;}if(!confirm("Descarga el respaldo antes de salir. ¿Cerrar de todos modos?"))return;}if(session)localStorage.removeItem(trustPrefix+session.alias);try{await call("logout");}catch{}location.reload();};
  setInterval(()=>{if(!document.hidden)sync();},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();});window.addEventListener("online",sync);window.addEventListener("offline",()=>{verified=false;mode();});setInterval(()=>{if(initialized&&!verified)mode();},15000);
- return {read(){return record?.raw??null;},normalSale(sale,raw){if(!canSell())throw Error("Caja sin conexión autorizada");if(raw.length>1200000||queued()>=100)throw Error("Límite de operaciones pendientes");const entry={id:crypto.randomUUID(),expected:record.base,sale};store({...record,raw,queue:[...(record.queue||[]),entry]});mode();sync();},canGeneral(){return writable();},hasLocalPending(){return localPending();},write(raw,action="save"){
+ return {read(){return record?.raw??null;},normalSale(sale,raw){if(!canSell())throw Error("Caja sin conexión autorizada");if(raw.length>1200000||queued()>=100)throw Error("Límite de operaciones pendientes");const entry={id:crypto.randomUUID(),expected:record.base,sale};store({...record,raw,queue:[...(record.queue||[]),entry]});mode();sync();},hasPermission,canView,advanced,full,canGeneral(){return writable();},hasLocalPending(){return localPending();},write(raw,action="save"){
  if(action==="reset"&&(session?.role!=="admin"||localPending()))throw Error("Solo administrador, sin operaciones pendientes");
  if(record?.raw===raw&&action!=="reset")return;
  if(!writable())throw Error("Caja esperando confirmación");
@@ -771,6 +779,7 @@ function saleInventoryPlan(items,original=null,pending=null){
  return {deductions:desired,delta,short};
 }
 function saveCurrentSale(target,mode){
+ if(!POS.hasPermission("sales"))return alert("No tienes permiso de Ventas.");
  if(!target.length)return;
  const day=getTodayCashDay();if(day.closed)return alert("Reabre la caja antes de cobrar.");
  if(!day.opened)return alert("Abre la caja compartida antes de cobrar.");
@@ -784,7 +793,7 @@ function saveCurrentSale(target,mode){
  if(plan.short.length)return alert("Inventario insuficiente: "+plan.short.join(", ")+". Revisa existencias antes de cobrar.");
  if(original){const recounted=Object.keys(plan.delta).some(id=>state.stockLog.some(m=>m.id===id&&m.timestamp>original.timestamp&&/conteo/i.test(m.label)));if(recounted&&!confirm("Hay un conteo posterior. Verifica el inventario físico después de corregir. ¿Continuar?"))return;if(!confirm("Sustituir la venta original de "+money(original.total)+" por "+money(total)+"? Comprueba el efectivo entregado o devuelto físicamente."))return;}
  const sale={id:newId(),date:todayKey(),timestamp:new Date().toISOString(),mode,received:cents(received),change:cents(received-total),items,total,thirdPartyTotal,businessTotal:cents(total-thirdPartyTotal),stockDeductions:plan.deductions,...(original?{correctsSaleId:original.id}:{}),...(pending?{pendingOrderIds:pending.orders.map(o=>o.id),pendingLabel:pending.label}:{})};
- if((original||pending)&&!POS.canGeneral())return alert("Correcciones y bebidas pendientes requieren internet y cola vacía.");
+ if((original||pending)&&(!POS.advanced()||!POS.canGeneral()))return alert("Correcciones y bebidas pendientes requieren internet y cola vacía.");
  const before=JSON.stringify(state);
  try{
   for(const [id,n] of Object.entries(plan.delta))if(state.inventory[id]){state.inventory[id].fridge-=n;logStock(id,original?"Corrección de venta":"Venta",0,-n);}
@@ -819,7 +828,7 @@ function renderHistory() {
     const names = sale.items.filter(item=>!getProductColor(itemAccentId(item))).map(item => item.name).join(", ");
     const modeName = sale.mode === "quick" || sale.mode === "mixed" ? "Rápida" : "Individual";
     const thirdPartyNote = sale.thirdPartyTotal ? ` · Incluye ${money(sale.thirdPartyTotal)} de productos de terceros` : "";
-    const cajaCerrada = sale.date!==todayKey() || Boolean(state.cashDays[sale.date]?.closed);
+    const cajaCerrada = !POS.advanced()||sale.date!==todayKey() || Boolean(state.cashDays[sale.date]?.closed);
     entry.innerHTML = `
       <div class="history-line">
         <div class="history-description"><strong>${escapeHtml(sale.date)} · ${time} · ${modeName}${sale.cashier?" · "+escapeHtml(sale.cashier):""}</strong><small>${escapeHtml(names)}${thirdPartyNote}</small>${historyDrinkChips(sale.items)}</div>
@@ -876,6 +885,7 @@ function renderRecentSale(){
  if(available)document.getElementById("recentSaleText").textContent="Último cobro: "+money(sale.total)+" · "+new Date(sale.timestamp).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
 }
 function reverseSale(sale,edit=false){
+ if(!POS.advanced()||!POS.canGeneral())return alert("Las correcciones requieren Ventas, Historial e Inventario y conexión.");
  if(!sale||!state.sales.some(x=>x.id===sale.id))return;
  if(sale.date!==todayKey()||getTodayCashDay().closed)return alert("Solo puedes corregir ventas de hoy antes de cerrar caja.");
  const target=(sale.mode==="quick"||sale.mode==="mixed")?quickCart:cart;
@@ -1090,6 +1100,7 @@ function clearDraft(target){
  drafts.delete(target);target.length=0;paymentNodes(target)[0].value="";renderCart(target);renderPending();
 }
 function renderDayMovements(date){
+ if(!POS.hasPermission("cash")&&!POS.hasPermission("inventory")){document.getElementById("historyDayMovements").classList.add("permission-hidden");return;}
  const panel=document.getElementById("historyDayMovements"),day=state.cashDays[date]||{movements:[]};panel.classList.toggle("hidden",!date||date==="all");
  if(!date||date==="all")return;
  const labels={expense:"Gasto",sister:"Entrega a Yoselin",thirdParty:"Pago a tercero",owner:"Retiro"};
@@ -1122,6 +1133,7 @@ function renderPending(){
  renderPendingSelection();
 }
 function pendingAdd(id){
+ if(!POS.advanced()||!POS.canGeneral())return alert("Las entregas pendientes requieren Ventas, Historial e Inventario y conexión.");
  if(!getTodayCashDay().opened||getTodayCashDay().closed)return alert("Abre la caja de la jornada antes de registrar entregas.");
  const mode=pendingMode,label=mode==="locatario"?document.getElementById("pendingName").value.trim():"Cliente",p=id==="jamaicaEspecial"&&mode==="locatario"?{id,name:"Jamaica especial",thirdParty:true}:drinkProducts.find(x=>x.id===id);
  if(!p)return;if(!label){document.getElementById("pendingName").focus();return alert("Escribe el nombre del locatario.");}
@@ -1144,6 +1156,7 @@ function checkoutPending(){
  pendingSelected.clear();switchMode("quick");renderCart(quickCart);renderPending();document.getElementById("pendingPanel").open=false;document.getElementById("quickSurtidoGrid").scrollIntoView({block:"start"});
 }
 function pendingAction(event){
+ if(!POS.advanced()||!POS.canGeneral())return alert("Las entregas pendientes requieren Ventas, Historial e Inventario y conexión.");
  const b=event.target.closest("[data-pending-return],[data-pending-free]");if(!b)return;
  if(!getTodayCashDay().opened||getTodayCashDay().closed)return alert("Abre la caja de la jornada para resolver pendientes.");
  const id=b.dataset.pendingReturn||b.dataset.pendingFree,order=state.pendingOrders.find(o=>o.id===id);if(!order)return;
@@ -1185,6 +1198,7 @@ function renderInventory(){
 }
 function syncStockInputs(){const id=document.getElementById("stockProduct").value,a=document.getElementById("stockAction").value,n=state.inventory[id];document.getElementById("stockCountFields").classList.toggle("hidden",a!=="count");document.getElementById("stockQtyField").classList.toggle("hidden",a==="count");document.getElementById("stockWarehouse").value=n?.warehouse??"";document.getElementById("stockFridge").value=n?.fridge??"";document.getElementById("stockQty").value="";}
 function stockChange(){
+ if(!POS.hasPermission("inventory"))return alert("No tienes permiso de Inventario.");
  if(getTodayCashDay().closed)return alert("Jornada terminada. Espera la próxima fecha o reabre solo si continuarás la misma jornada.");
  const id=document.getElementById("stockProduct").value,a=document.getElementById("stockAction").value,old=state.inventory[id];
  if(!stockCatalog().some(p=>p.id===id))return;
@@ -1243,7 +1257,7 @@ async function restoreBackup(file){
  if(!file)return;
  if(file.size>15000000)return alert("El respaldo es demasiado grande.");
  let backup;try{backup=JSON.parse(await file.text());}catch(e){return alert("No se pudo leer el JSON.");}
- if(backup.pendingOfflineSales?.length||backup.pendingGeneralOperation)return alert("Este respaldo contiene operaciones pendientes. No restaurar como copia completa.");
+ if(backup.partialSnapshot||backup.pendingOfflineSales?.length||backup.pendingGeneralOperation)return alert("Este respaldo contiene operaciones pendientes. No restaurar como copia completa.");
  if(!validBackup(backup))return alert("Respaldo inválido o incompatible. No se cambió ningún registro.");
  if(!confirm("¿Reemplazar los registros de caja con "+backup.data.sales.length+" ventas del respaldo? Conserva los respaldos anteriores."))return;
  if(!POS.canImport()||POS.hasLocalPending())return alert("Caja no disponible o con operaciones pendientes.");
@@ -1252,6 +1266,7 @@ async function restoreBackup(file){
  state=loadState();renderAllCloud();
 }
 function switchView(viewId) {
+  if(!POS.canView(viewId))return;
   document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.view === viewId));
   document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === viewId));
   if (viewId === "historyView") renderHistory();
@@ -1349,6 +1364,7 @@ document.querySelector("#backupDataButton").addEventListener("click", () => {
 });
 
 document.querySelector("#openCashButton").addEventListener("click", () => {
+  if(!POS.hasPermission("cash"))return alert("No tienes permiso de Caja.");
   if(!POS.canGeneral()||POS.hasLocalPending())return alert("Sincroniza las operaciones pendientes antes de abrir caja.");
   const amount = Number(document.querySelector("#openingCashInput").value);
   if (!Number.isFinite(amount) || amount < 0) return alert("Escribe un fondo inicial válido.");
@@ -1407,6 +1423,7 @@ document.querySelector("#addCashMovementButton").addEventListener("click", () =>
 
 document.getElementById("finishedHistoryButton").onclick=()=>{switchView("historyView");document.getElementById("historyDate").value=todayKey();renderHistory();};
 document.querySelector("#reopenCashButton").addEventListener("click", () => {
+  if(!POS.hasPermission("cash"))return alert("No tienes permiso de Caja.");
   const day = getTodayCashDay();
   if (!day.closed) return;
   if (!confirm("¿Continuar la MISMA jornada de hoy? Volverán a aparecer todas sus ventas y movimientos. No abre una caja nueva. Si ya terminaste, pulsa Cancelar y deja la jornada cerrada.")) return;
@@ -1432,6 +1449,7 @@ document.querySelector("#reopenCashButton").addEventListener("click", () => {
 });
 
 document.querySelector("#closeCashButton").addEventListener("click", () => {
+  if(!POS.hasPermission("cash"))return alert("No tienes permiso de Caja.");
   if(!POS.canGeneral()||POS.hasLocalPending())return alert("Hay operaciones locales pendientes o no hay conexión. Sincroniza todas las cajas antes del corte.");
   if(!confirm("¿Confirmaste que los demás celulares están sincronizados y no tienen ventas sin enviar?"))return;
   if(cart.length||quickCart.length||drafts.size)return alert("Termina o vacía las cuentas y correcciones pendientes antes de cerrar.");
@@ -1495,7 +1513,7 @@ for(const target of [cart,quickCart]) { const [input]=paymentNodes(target); inpu
 
 function renderAllCloud(){renderSummary();renderHistory();renderCash();renderInventory();renderStats();renderRecentSale();renderPending();renderPriceSettings();renderCashClosings();makeProductButtons("productGrid",document.getElementById("saleType").value,cart);makeProductButtons("quickSurtidoGrid","surtido",quickCart);makeProductButtons("quickMacizaGrid","maciza",quickCart);makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("individualDrinkGrid",cart);renderCart(cart);renderCart(quickCart);}
 let renderedDay=todayKey();setInterval(()=>{if(renderedDay!==todayKey()&&!cart.length&&!quickCart.length&&!drafts.size){renderedDay=todayKey();document.getElementById("historyDate").value="today";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";renderAllCloud();}},15000);
-window.posUI={salesOnly(){if(!document.getElementById("salesView").classList.contains("active"))switchView("salesView");},refresh(){const old=state.cashDays[todayKey()];state=loadState();const next=state.cashDays[todayKey()];if((old?.closed&&!next?.closed)||!next){document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";document.getElementById("cashCountMode").value="complete";}renderAllCloud();},hasDraft(){return Boolean(cart.length||quickCart.length||drafts.size);},backup(){return JSON.stringify(state);}};
+window.posUI={applyPermissions(){const tabs=[...document.querySelectorAll(".tab")];for(const b of tabs){const allow=POS.canView(b.dataset.view);b.classList.toggle("permission-hidden",!allow);document.getElementById(b.dataset.view).classList.toggle("permission-hidden",!allow);}const active=tabs.find(b=>b.classList.contains("active"));const first=tabs.find(b=>POS.canView(b.dataset.view));if(first&&(!active||!POS.canView(active.dataset.view)))switchView(first.dataset.view);const summary=document.querySelector(".summary-grid");summary.classList.toggle("permission-hidden",!["sales","cash","history","stats"].some(POS.hasPermission));document.getElementById("salesCount").closest("article").querySelector("span").textContent=POS.hasPermission("sales")&&!["cash","history","stats"].some(POS.hasPermission)?"Mis ventas de hoy":"Ventas del negocio";document.getElementById("modeLabel").closest("article").classList.toggle("permission-hidden",!POS.hasPermission("sales"));for(const id of ["pendingPanel","recentSale"])document.getElementById(id).classList.toggle("permission-hidden",!POS.advanced());document.getElementById("resetRecordsButton").classList.toggle("permission-hidden",!POS.isAdmin());document.getElementById("restoreBackupButton").classList.toggle("permission-hidden",!POS.isAdmin());},refresh(){const old=state.cashDays[todayKey()];state=loadState();const next=state.cashDays[todayKey()];if((old?.closed&&!next?.closed)||!next){document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";document.getElementById("cashCountMode").value="complete";}renderAllCloud();},hasDraft(){return Boolean(cart.length||quickCart.length||drafts.size);},backup(){return JSON.stringify(state);}};
 }
 </script>
 
