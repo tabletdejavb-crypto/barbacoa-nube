@@ -1007,7 +1007,7 @@ function renderCash() {
   document.querySelectorAll(".active-cash-details").forEach(p=>p.classList.toggle("hidden",archived));
   document.getElementById("cutInputs").classList.toggle("hidden",day.closed);
   document.getElementById("cutPanelTitle").textContent=day.closed?"Corte guardado":"Cerrar caja";
-  if(archived){document.getElementById("finishedCashNote").textContent="Fecha: "+todayKey()+". Corte confirmado. Efectivo contado: "+money(day.counted);const n=state.pendingOrders.reduce((sum,o)=>sum+o.items.length,0);document.getElementById("finishedPendingNote").textContent=n?n+" bebida(s) pendientes de cobro conservadas para la próxima jornada.":"Sin bebidas pendientes.";}
+  if(archived){document.getElementById("finishedCashNote").textContent="Fecha: "+todayKey()+". Corte confirmado. Efectivo contado: "+money(day.counted);const n=state.pendingOrders.reduce((sum,o)=>sum+o.items.length,0);document.getElementById("finishedPendingNote").textContent=(n?n+" bebida(s) pendientes de cobro conservadas para la próxima jornada.":"Sin bebidas pendientes.")+(POS.full()?" · Fiados por cobrar: "+money(creditRecords(state).reduce((s,c)=>s+creditBalance(state,c).left,0)):"");}
   const sisterItems=(archived||!day.opened?[]:todaySales()).flatMap(s=>s.items || []).filter(i=>i.thirdParty);
   const rows=[["jamaica1l","Jamaica L"],["jamaica500","Jamaica 500"],["jamaicaEspecial","Jamaica E"],["hielo","Hielo"]].map(([id,label])=>({id,label,count:0,total:0}));
   const unknown={label:"Otros / sin presentación",count:0,total:0};
@@ -1552,13 +1552,13 @@ document.querySelector("#closeCashButton").addEventListener("click", () => {
   if(!POS.hasPermission("cash"))return alert("No tienes permiso de Caja.");
   if(!POS.canGeneral()||POS.hasLocalPending())return alert("Hay operaciones locales pendientes o no hay conexión. Sincroniza todas las cajas antes del corte.");
   if(!confirm("¿Confirmaste que los demás celulares están sincronizados y no tienen ventas sin enviar?"))return;
-  if(cart.length||quickCart.length||drafts.size)return alert("Termina o vacía las cuentas y correcciones pendientes antes de cerrar.");
+  if(cart.length||quickCart.length||drafts.size||creditCart.length)return alert("Termina o vacía las cuentas, fiados sin guardar y correcciones antes de cerrar.");
   const countedRaw = document.querySelector("#cashCountedInput").value;
   if (countedRaw === "") return alert("Primero escribe cuánto efectivo contaste.");
   const counted = Number(countedRaw);
   if (!Number.isFinite(counted) || counted < 0) return alert("Escribe una cantidad válida.");
   const day=getTodayCashDay();if(!day.opened||day.closed)return alert("La caja debe estar abierta.");
-  if(cart.length||quickCart.length||drafts.size)return alert("Antes de cerrar caja, termina o vacía las cuentas abiertas.");
+  if(cart.length||quickCart.length||drafts.size||creditCart.length)return alert("Antes de cerrar caja, termina o vacía las cuentas abiertas y los fiados sin guardar.");
   const carry=state.pendingOrders.map(o=>({id:o.id,label:o.label,date:o.date,items:o.items.map(i=>({name:i.name,price:i.price}))}));
   if(carry.length){const n=carry.reduce((sum,o)=>sum+o.items.length,0),total=carry.reduce((sum,o)=>sum+o.items.reduce((x,i)=>x+i.price,0),0);if(!confirm("Hay "+n+" bebida(s) pendientes por "+money(total)+". ¿Conservarlas para cobrar en la próxima jornada? No se sumarán a las ventas ni se volverá a descontar el inventario. Pulsa Cancelar para resolverlas antes del corte.")){switchView("pendingView");document.getElementById("pendingPanel").open=true;return;}}
   const delivery=Number(document.querySelector("#closingOwnerInput").value||0);
