@@ -175,7 +175,7 @@ dialog form { display:grid; gap:15px; }
 .tabs .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:55px;padding:7px 4px;line-height:1.2}.tabs .tab svg{width:21px;height:21px;pointer-events:none;flex:none}.tabs .tab span{pointer-events:none}.tabs .tab.active svg{color:#d6a56d}
 
 .tabs .tab[data-view="pendingView"]{flex-basis:100%;border:1px solid #8b704a;color:#d6a56d}.credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.credit-grid button{min-height:74px;text-align:left;display:flex;align-items:center;gap:8px}.credit-grid button div{min-width:0;flex:1;overflow-wrap:anywhere}.credit-grid svg{width:24px;height:47px;flex:none;color:var(--drink-color,#aeb9c9)}.credit-grid small{display:block}.credit-card{margin:10px 0;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}.credit-card h3{overflow-wrap:anywhere}.credit-line{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.credit-line>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.credit-line small{display:block}.credit-qty{display:flex;gap:7px;align-items:center}.credit-qty button{min-width:35px;padding:8px}.credit-hero{font-size:26px;color:#d6a56d;font-weight:750}.credit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.credit-actions button{min-height:44px}.credit-editor label{display:block;margin:12px 0}.credit-editor input,.credit-editor select{width:100%}.credit-editor .primary-button{width:100%}.credit-editor .credit-actions{margin:12px 0}.credit-card p{overflow-wrap:anywhere}@media(min-width:680px){.credit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
+.ultra-meat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.ultra-meat-grid h3{margin:0;padding:8px 10px;border-left:4px solid currentColor;border-radius:8px;font-size:15px;background:#2a2e3a}.ultra-meat-grid .product-button{min-height:66px;padding:9px 7px;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:7px}.ultra-food-icon{width:25px;height:25px;flex:0 0 25px;display:block;color:var(--drink-color)}.ultra-food-icon svg{width:100%;height:100%;display:block}.ultra-food-copy{min-width:0;display:flex;flex-direction:column;gap:5px}.ultra-food-copy strong{font-size:13px;line-height:1.2;overflow-wrap:anywhere}.ultra-food-copy span{font-size:17px;font-weight:700}.mode-switch:has([data-mode="ultra"]){grid-template-columns:repeat(3,minmax(0,1fr));display:grid;gap:5px}.mode-switch [data-mode]{padding-inline:5px;min-width:0;font-size:13px}.mode-switch [data-mode] small{display:block;font-size:11px;margin-top:4px}@media(max-width:350px){.ultra-food-icon{width:21px;height:21px;flex-basis:21px}.ultra-food-copy strong{font-size:12px}}</style>
 </head>
 <body>
 <section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 14.6.0</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal hasta 1 hora, sin superar el fin del acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
@@ -218,7 +218,7 @@ dialog form { display:grid; gap:15px; }
           </div>
           <div class="mode-switch">
             <button class="mode-button active" data-mode="individual">Individual</button>
-            <button class="mode-button" data-mode="quick">Rápido</button>
+            <button class="mode-button" data-mode="quick">Rápido</button><button type="button" class="mode-button" data-mode="ultra">Ultra rápido</button>
           </div>
         </div>
 
@@ -279,6 +279,24 @@ dialog form { display:grid; gap:15px; }
             <div class="payment"><label>Efectivo recibido ($)<input id="quickReceived" type="number" min="0" step="0.01" inputmode="decimal"></label><div class="pay-buttons"><button type="button" class="secondary-button" data-pay="quick" data-amount="100">$100</button><button type="button" class="secondary-button" data-pay="quick" data-amount="200">$200</button><button type="button" class="secondary-button" data-pay="quick" data-amount="500">$500</button><button type="button" class="secondary-button" data-pay="quick" data-amount="1000">$1000</button></div><button type="button" class="secondary-button" id="quickExact">Pago exacto</button><strong class="change-big" id="quickChange"></strong><div class="smart-change hidden" id="quickSuggestion"><p id="quickSuggestionText"></p><button type="button" class="secondary-button" id="quickSuggestionAdd"></button></div></div><button class="primary-button" id="saveQuickButton" disabled>Registrar cobro</button>
           </div>
         </div>
+<div id="ultraPanel" class="panel hidden">
+          <div class="notice"><strong>Ultra rápido · Tercera cuenta independiente</strong><p>Elige surtido o maciza en la misma fila. Las otras cuentas se conservan.</p></div><div id="ultraMeatGrid" class="ultra-meat-grid"></div>
+          <details class="drink-fold"><summary>Refrescos y bebidas <span>Ver catálogo</span></summary><div class="drink-fold-body">
+          <div class="mode-switch drink-switch" aria-label="Tipo de cliente"><button type="button" class="drink-mode-button active" data-drink-grid="ultraDrinkGrid" data-drink-mode="cliente" aria-pressed="true">Cliente</button><button type="button" class="drink-mode-button" data-drink-grid="ultraDrinkGrid" data-drink-mode="locatario" aria-pressed="false">Locatario · $20/$25</button></div><div class="product-grid" id="ultraDrinkGrid"></div></div></details>
+          <div class="custom-row">
+            <button class="secondary-button" id="ultraCustomButton">+ Producto personalizado</button>
+            <button class="secondary-button" id="ultraTortillaButton">+ Tortillas de mano</button>
+          </div>
+          <div class="cart panel-inset" id="ultraAccount">
+            <div class="cart-heading">
+              <h3>Cuenta actual</h3>
+              <button class="text-button" id="clearUltraButton">Vaciar</button>
+            </div>
+            <p id="ultraDraftNote" class="draft-note hidden"></p><div id="ultraItems" class="cart-items"><p class="empty-state">Agrega productos de cualquier grupo.</p></div>
+            <div class="cart-total"><span>Total a cobrar</span><strong id="ultraTotal">$0.00</strong></div>
+            <div class="payment"><label>Efectivo recibido ($)<input id="ultraReceived" type="number" min="0" step="0.01" inputmode="decimal"></label><div class="pay-buttons"><button type="button" class="secondary-button" data-pay="ultra" data-amount="100">$100</button><button type="button" class="secondary-button" data-pay="ultra" data-amount="200">$200</button><button type="button" class="secondary-button" data-pay="ultra" data-amount="500">$500</button><button type="button" class="secondary-button" data-pay="ultra" data-amount="1000">$1000</button></div><button type="button" class="secondary-button" id="ultraExact">Pago exacto</button><strong class="change-big" id="ultraChange"></strong><div class="smart-change hidden" id="ultraSuggestion"><p id="ultraSuggestionText"></p><button type="button" class="secondary-button" id="ultraSuggestionAdd"></button></div></div><button class="primary-button" id="saveUltraButton" disabled>Registrar cobro</button>
+          </div>
+        </div>
       </section>
 
       <section id="cashView" class="view">
@@ -293,7 +311,7 @@ dialog form { display:grid; gap:15px; }
             <div class="cash-metrics">
               <div><small>Fondo inicial</small><strong id="cashOpening">$0.00</strong><button class="text-button" id="editOpeningCashButton" type="button">Editar fondo</button></div>
               <div><small>Ventas cobradas</small><strong id="cashSales">$0.00</strong></div>
-              <div><small>Gastos desde caja</small><strong id="cashExpenses">$0.00</strong></div>
+              <div><small>Gastos desde caja (incluye sueldos)</small><strong id="cashExpenses">$0.00</strong></div><div><small>Sueldos pagados · todos los orígenes</small><strong id="cashSalaries">$0.00</strong></div>
               <div><small>Pagos a terceros desde caja</small><strong id="cashThirdParty">$0.00</strong></div><div><small>Retiros entregados a mamá</small><strong id="cashOwner">$0.00</strong></div><div><small>Ventas propias menos gastos desde caja</small><strong id="cashSurplus">$0.00</strong></div>
             </div>
             <div class="cash-expected"><span>Efectivo esperado en caja</span><strong id="cashExpected">$0.00</strong></div>
@@ -303,7 +321,7 @@ dialog form { display:grid; gap:15px; }
             <h3>Registrar movimiento</h3>
             <label>Concepto<input id="cashMovementDescription" maxlength="80" placeholder="Ej. carbón, refrescos, pago de jamaica"></label>
             <label>Importe ($)<input id="cashMovementAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-            <label>Tipo de movimiento<select id="cashMovementType"><option value="expense">Gasto del negocio</option><option value="sister">Entrega a Yoselin</option><option value="thirdParty">Liquidación de dinero de tercero</option><option value="owner">Retiro / entrega a mamá</option></select></label>
+            <label>Tipo de movimiento<select id="cashMovementType"><option value="expense">Gasto del negocio</option><option value="salary">Sueldos</option><option value="sister">Entrega a Yoselin</option><option value="thirdParty">Liquidación de dinero de tercero</option><option value="owner">Retiro / entrega a mamá</option></select></label>
             <label>¿De dónde salió el dinero?<select id="cashMovementSource"><option value="cash">De la caja</option><option value="external">Dinero externo (no afecta caja)</option></select></label>
             <button class="secondary-button" id="addCashMovementButton">Guardar movimiento</button>
           </div>
@@ -373,7 +391,7 @@ dialog form { display:grid; gap:15px; }
 <section id="pendingView" class="view"><div class="section-heading"><div><p class="eyebrow">CUENTAS POR COBRAR</p><h2>Pendientes</h2></div></div><div id="creditModule" class="panel"><h3>Fiados de clientes</h3><p class="restore-note">Se descuentan las bebidas al entregar. El efectivo entra únicamente al recibir un abono. Usa la versión 14.6.0 en todos los dispositivos. Requiere conexión y todos los permisos.</p><small>Saldo total por cobrar</small><div class="credit-hero" id="creditBalance">—</div><button class="primary-button" type="button" id="creditNew">+ Nuevo fiado</button><p id="creditStatus" class="restore-note" role="status"></p><div id="creditEditor" class="credit-editor hidden"><label>Nombre o apodo<input id="creditName" maxlength="60" placeholder="Nombre del cliente"></label><label>Autorizado por<select id="creditAuth"><option>Mamá</option><option>Yo</option><option>Otro</option></select></label><label>Fecha estimada de pago<select id="creditDueMode"><option value="unknown">Sin fecha definida / no se sabe</option><option value="date">Elegir fecha aproximada</option></select></label><label id="creditDueRow" class="hidden">Fecha aproximada<input type="date" id="creditDue"></label><h3 class="catalog-heading meat-heading" style="color:#e8c177">Surtido</h3><div class="credit-grid" id="creditSurtido"></div><h3 class="catalog-heading meat-heading" style="color:#899bff">Maciza</h3><div class="credit-grid" id="creditMaciza"></div><details class="drink-fold" open><summary>Refrescos y bebidas</summary><div class="credit-grid" id="creditDrinks"></div></details><div class="credit-actions"><button type="button" class="secondary-button" id="creditCustom">+ Pedido personalizado</button><button type="button" class="secondary-button" id="creditTortillas">+ Tortillas de mano</button></div><div id="creditCustomPane" class="hidden"><label>Descripción<input id="creditCustomName" maxlength="60" placeholder="Ej. 300 g surtido"></label><label>Importe ($)<input id="creditCustomPrice" type="number" min="0.01" step="0.01" inputmode="decimal"></label><div class="credit-actions"><button id="creditCustomAdd" type="button" class="secondary-button">Agregar</button><button id="creditCustomCancel" type="button" class="secondary-button">Cancelar</button></div></div><div id="creditTortillaPane" class="credit-actions hidden"><button id="creditTortillaOrder" type="button" class="secondary-button">Orden (3) · $10</button><button id="creditTortillaSingle" type="button" class="secondary-button">Suelta · $4</button></div><h3>Cuenta pendiente</h3><div id="creditCart"></div><div class="credit-line"><strong>Total a fiar</strong><strong id="creditTotal">$0.00</strong></div><p class="restore-note">Solo agrega bebidas que no estén ya registradas como entregas pendientes. No registres el mismo pedido dos veces.</p><button id="creditSave" type="button" class="primary-button">Guardar fiado</button><button id="creditCancel" type="button" class="secondary-button">Cancelar borrador</button></div><h3>Fiados activos</h3><div id="creditActive"></div><details class="day-records"><summary>Fiados liquidados</summary><div id="creditPaid"></div></details></div><details class="panel cash-form-panel day-records" id="pendingPanel"><summary>Bebidas entregadas · Clientes y locatarios <span id="pendingBadge"></span></summary><p class="restore-note">Cada toque registra una pieza entregada. Al cobrar, selecciona solo las bebidas de ese cliente.</p><div class="mode-switch pending-switch"><button type="button" id="pendingClient" class="secondary-button active" aria-pressed="true">Cliente</button><button type="button" id="pendingLocal" class="secondary-button" aria-pressed="false">Locatario</button></div><label id="pendingNameRow" class="hidden">Nombre del locatario<input id="pendingName" maxlength="40" placeholder="Nombre"></label><div id="pendingProducts" class="pending-products"></div><p id="pendingFeedback" class="draft-note" aria-live="polite"></p><h3>Piezas por cobrar</h3><p class="restore-note">Marca una pieza por cada bebida que corresponda a la cuenta. Comprueba el pedido con el cliente.</p><div id="pendingList"></div><div id="pendingSelection" class="pending-selection hidden"><strong id="pendingSelectedTotal"></strong><button type="button" class="primary-button" id="pendingCheckoutSelected">Cargar bebidas y agregar comida</button><button type="button" class="secondary-button" id="pendingClearSelection">Quitar selección</button></div></details></section>
     </main>
     <aside id="floatingAccount" class="floating-account" aria-label="Resumen de la cuenta"><div class="floating-copy"><small id="floatingCount">Cuenta actual · 0 productos</small><strong id="floatingTotal" aria-live="polite">$0.00</strong><small id="floatingLast"></small></div><button type="button" id="jumpAccount" class="primary-button">Ver cuenta</button></aside>
-    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v14.6.2 · Recuperación de pedidos</span></footer>
+    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v14.7.0 · Ultra rápido</span></footer>
   </div>
 
   <dialog id="customDialog">
@@ -547,25 +565,28 @@ let state = loadState();
 const drafts=new Map();
 const pendingSelected=new Set();let pendingMode="cliente";
 let cart = [];
-let quickCart = [];const creditCart=[];
+let quickCart = [];const ultraCart=[];const creditCart=[];
 let activeCustomTarget = cart;
 let activeTortillaTarget = cart;
 let currentMode = "individual";
-const drinkModes = {drinkGrid:"cliente", individualDrinkGrid:"cliente"};
+const drinkModes = {drinkGrid:"cliente", individualDrinkGrid:"cliente",ultraDrinkGrid:"cliente"};
 const localEligible = p => isSoda(p) && /(?:500|600)$/.test(p.id);
 
-let localDraftReady=false,localDraftDay="",draftAttempts={individual:null,quick:null,credit:null},draftLast="",importedCut=null,heldDrafts={};
+let localDraftReady=false,localDraftDay="",draftAttempts={individual:null,quick:null,ultra:null,credit:null},draftLast="",importedCut=null,heldDrafts={};
 const draftIds=["creditName","creditAuth","creditDueMode","creditDue"];
 function localDraftKey(){return "bm-pos-draft-v1:"+POS.alias()+":"+localDraftDay;}
-function draftType(t){return t===quickCart?"quick":"individual";}
+function draftType(t){return t===ultraCart?"ultra":t===quickCart?"quick":"individual";}
+function cartPrefix(t){return t===ultraCart?"ultra":t===quickCart?"quick":"cart";}
+function accountId(t){return t===ultraCart?"ultraAccount":t===quickCart?"quickAccount":"individualAccount";}
+function activeCart(){return currentMode==="ultra"?ultraCart:currentMode==="quick"?quickCart:cart;}
 function draftStatus(t){document.getElementById("localDraftStatus").textContent=t;}
-function draftCapture(){const captured={v:1,date:localDraftDay,mode:currentMode,individual:cart,quick:quickCart,credit:creditCart,editIndividual:drafts.get(cart)||null,editQuick:drafts.get(quickCart)||null,received:[paymentNodes(cart)[0].value,paymentNodes(quickCart)[0].value],creditFields:Object.fromEntries(draftIds.map(id=>[id,document.getElementById(id).value])),creditOpen:!creditEl("creditEditor").classList.contains("hidden"),attempts:{...draftAttempts}};for(const [kind,h] of Object.entries(heldDrafts)){captured[kind]=h[kind];captured.attempts[kind]=h.attempts?.[kind]||null;if(kind==="individual"){captured.editIndividual=h.editIndividual;captured.received[0]=h.received?.[0]||"";}else if(kind==="quick"){captured.editQuick=h.editQuick;captured.received[1]=h.received?.[1]||"";}else{captured.creditFields=h.creditFields;captured.creditOpen=h.creditOpen;}}return captured;}
+function draftCapture(){const captured={v:1,date:localDraftDay,mode:currentMode,individual:cart,quick:quickCart,ultra:ultraCart,credit:creditCart,editIndividual:drafts.get(cart)||null,editQuick:drafts.get(quickCart)||null,editUltra:drafts.get(ultraCart)||null,received:[paymentNodes(cart)[0].value,paymentNodes(quickCart)[0].value,paymentNodes(ultraCart)[0].value],creditFields:Object.fromEntries(draftIds.map(id=>[id,document.getElementById(id).value])),creditOpen:!creditEl("creditEditor").classList.contains("hidden"),attempts:{...draftAttempts}};for(const [kind,h] of Object.entries(heldDrafts)){captured[kind]=h[kind];captured.attempts[kind]=h.attempts?.[kind]||null;if(kind==="individual"){captured.editIndividual=h.editIndividual;captured.received[0]=h.received?.[0]||"";}else if(kind==="quick"){captured.editQuick=h.editQuick;captured.received[1]=h.received?.[1]||"";}else if(kind==="ultra"){captured.editUltra=h.editUltra;captured.received[2]=h.received?.[2]||"";}else{captured.creditFields=h.creditFields;captured.creditOpen=h.creditOpen;}}return captured;}
 function saveLocalDraft(force=false){if(!localDraftReady||!POS.alias()||!POS.hasPermission("sales"))return !force;if(localDraftDay!==todayKey()||getTodayCashDay().closed)return !force;try{const raw=JSON.stringify(draftCapture());if(raw===draftLast&&!force)return true;localStorage.setItem(localDraftKey(),raw);draftLast=raw;draftStatus(Object.keys(heldDrafts).length?"Hay cuentas por verificar. Se conservan en el dispositivo; reinicia sesión con conexión para recuperarlas.":"Borradores guardados en este celular.");return true;}catch{draftStatus("No se pudo guardar el borrador local. No cierres la aplicación; revisa el almacenamiento.");return false;}}
 function draftAttempt(kind,id){if(heldDrafts[kind]||draftAttempts[kind]){alert("Hay un intento de cobro o guardado por verificar. Revisa Historial y vuelve a iniciar sesión antes de repetirlo.");return false;}draftAttempts[kind]=id;if(saveLocalDraft(true))return true;draftAttempts[kind]=null;alert("No se pudo proteger el borrador. No se registró esta operación.");return false;}
 function draftDone(kind){draftAttempts[kind]=null;}
 function draftKnown(id,kind){return kind==="credit"?Object.values(state.cashDays).some(d=>(d.clientCredits||[]).some(x=>x.id===id)):state.sales.some(x=>x.id===id)||state.cancelledSales.some(x=>x.id===id);}
-function restoreLocalDraft(){localDraftReady=false;localDraftDay=todayKey();draftAttempts={individual:null,quick:null,credit:null};heldDrafts={};draftLast="";if(!POS.hasPermission("sales"))return;if(getTodayCashDay().closed){draftStatus("Caja cerrada. Los borradores no se cargan en una jornada cerrada.");return;}try{const raw=localStorage.getItem(localDraftKey());if(raw){const d=JSON.parse(raw);if(d.v!==1||d.date!==localDraftDay||!["individual","quick","credit"].every(m=>Array.isArray(d[m])&&d[m].length<=2000&&d[m].every(x=>x&&typeof x.name==="string"&&Number.isFinite(x.price)&&x.price>=0)))throw Error("Borrador inválido");let recovered=0,uncertain=0;for(const [kind,target] of [["individual",cart],["quick",quickCart],["credit",creditCart]]){if(kind==="credit"&&!POS.full()){if(d[kind].length)heldDrafts[kind]=d;continue;}const attempt=d.attempts?.[kind];if(attempt){if(draftKnown(attempt,kind)){continue;}if(!confirm("Hay un "+(kind==="credit"?"fiado":"cobro")+" cuyo guardado se interrumpió. Antes de recuperar, verifica que NO se registró ni está pendiente de sincronizar. ¿Confirmas que no se guardó y quieres recuperar esta cuenta?")){heldDrafts[kind]=d;uncertain++;continue;}}const edit=kind==="individual"?d.editIndividual:kind==="quick"?d.editQuick:null;if(edit?.kind==="pending"&&!combinePending(edit.ids||[edit.id]))continue;if(edit?.kind==="edit"&&!state.sales.some(x=>x.id===edit.original?.id&&x.date===localDraftDay))continue;if(edit&&(!POS.advanced()||!POS.canGeneral())){heldDrafts[kind]=d;uncertain++;continue;}target.push(...d[kind]);if(edit)drafts.set(target,edit);if(kind!=="credit"&&target.length)paymentNodes(target)[0].value=String(d.received?.[kind==="quick"?1:0]||"");if(kind==="credit"&&(target.length||d.creditOpen)&&!attempt){for(const id of draftIds)document.getElementById(id).value=String(d.creditFields?.[id]||"");creditEl("creditEditor").classList.remove("hidden");creditEl("creditDueRow").classList.toggle("hidden",creditEl("creditDueMode").value!=="date");}else if(kind==="credit"&&target.length){for(const id of draftIds)document.getElementById(id).value=String(d.creditFields?.[id]||"");creditEl("creditEditor").classList.remove("hidden");creditEl("creditDueRow").classList.toggle("hidden",creditEl("creditDueMode").value!=="date");}recovered+=target.length;}
-if(uncertain){localStorage.setItem(localDraftKey()+":revision-pendiente",raw);draftStatus("Hay una cuenta por verificar. Se conservó una copia local; no repitas el cobro.");}else if(recovered)draftStatus("Pedido recuperado: "+recovered+" producto(s). Comprueba antes de cobrar.");if(["individual","quick"].includes(d.mode))switchMode(d.mode);}
+function restoreLocalDraft(){localDraftReady=false;localDraftDay=todayKey();draftAttempts={individual:null,quick:null,ultra:null,credit:null};heldDrafts={};draftLast="";if(!POS.hasPermission("sales"))return;if(getTodayCashDay().closed){draftStatus("Caja cerrada. Los borradores no se cargan en una jornada cerrada.");return;}try{const raw=localStorage.getItem(localDraftKey());if(raw){const d=JSON.parse(raw);if(d.v===1&&d.ultra===undefined)d.ultra=[];if(d.v!==1||d.date!==localDraftDay||!["individual","quick","ultra","credit"].every(m=>Array.isArray(d[m])&&d[m].length<=2000&&d[m].every(x=>x&&typeof x.name==="string"&&Number.isFinite(x.price)&&x.price>=0)))throw Error("Borrador inválido");let recovered=0,uncertain=0;for(const [kind,target] of [["individual",cart],["quick",quickCart],["ultra",ultraCart],["credit",creditCart]]){if(kind==="credit"&&!POS.full()){if(d[kind].length)heldDrafts[kind]=d;continue;}const attempt=d.attempts?.[kind];if(attempt){if(draftKnown(attempt,kind)){continue;}if(!confirm("Hay un "+(kind==="credit"?"fiado":"cobro")+" cuyo guardado se interrumpió. Antes de recuperar, verifica que NO se registró ni está pendiente de sincronizar. ¿Confirmas que no se guardó y quieres recuperar esta cuenta?")){heldDrafts[kind]=d;uncertain++;continue;}}const edit=kind==="individual"?d.editIndividual:kind==="quick"?d.editQuick:kind==="ultra"?d.editUltra:null;if(edit?.kind==="pending"&&!combinePending(edit.ids||[edit.id]))continue;if(edit?.kind==="edit"&&!state.sales.some(x=>x.id===edit.original?.id&&x.date===localDraftDay))continue;if(edit&&(!POS.advanced()||!POS.canGeneral())){heldDrafts[kind]=d;uncertain++;continue;}target.push(...d[kind]);if(edit)drafts.set(target,edit);if(kind!=="credit"&&target.length)paymentNodes(target)[0].value=String(d.received?.[kind==="ultra"?2:kind==="quick"?1:0]||"");if(kind==="credit"&&(target.length||d.creditOpen)&&!attempt){for(const id of draftIds)document.getElementById(id).value=String(d.creditFields?.[id]||"");creditEl("creditEditor").classList.remove("hidden");creditEl("creditDueRow").classList.toggle("hidden",creditEl("creditDueMode").value!=="date");}else if(kind==="credit"&&target.length){for(const id of draftIds)document.getElementById(id).value=String(d.creditFields?.[id]||"");creditEl("creditEditor").classList.remove("hidden");creditEl("creditDueRow").classList.toggle("hidden",creditEl("creditDueMode").value!=="date");}recovered+=target.length;}
+if(uncertain){localStorage.setItem(localDraftKey()+":revision-pendiente",raw);draftStatus("Hay una cuenta por verificar. Se conservó una copia local; no repitas el cobro.");}else if(recovered)draftStatus("Pedido recuperado: "+recovered+" producto(s). Comprueba antes de cobrar.");if(["individual","quick","ultra"].includes(d.mode))switchMode(d.mode);}
 localDraftReady=true;saveLocalDraft(true);}catch{draftStatus("No se pudo recuperar el borrador. Se conservó el archivo local.");}}
 function cutHandoffKey(){return "bm-cut-handoff-v1:4cd6fc29-95ac-4558-8d0d-951c6ef0a178";}
 function cutHandoffValid(p){let current;try{current=JSON.parse(localStorage.getItem(cutHandoffKey())||"null");}catch{return false;}return p?.id&&current?.id===p.id&&p?.v===1&&p.date===todayKey()&&Number.isSafeInteger(p.revision)&&p.revision===POS.revision()&&[p.expected,p.delivery,p.change].every(n=>Number.isFinite(n)&&n>=0)&&p.expected===cashTotals().expected&&p.delivery<=p.expected&&typeof p.note==="string"&&p.note.length<=600;}
@@ -600,7 +621,7 @@ function persist() {
   renderStats();
   renderRecentSale();
   renderPending();renderCredits();
-  makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("individualDrinkGrid",cart);
+  makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);makeDrinkButtons("individualDrinkGrid",cart);
   renderCashClosings();
 }
 
@@ -625,9 +646,12 @@ function renderSummary() {
   const thirdParty = sales.reduce((sum, sale) => sum + (sale.thirdPartyTotal || 0), 0);
   document.querySelector("#salesTotal").textContent = money(total);
   document.querySelector("#salesCount").textContent = archived?"Jornada archivada · consulta Historial":`${sales.length} ${sales.length === 1 ? "operación" : "operaciones"}${thirdParty ? ` · ${money(thirdParty)} de terceros excluidos` : ""}`;
-  document.querySelector("#modeLabel").textContent = ({ individual: "Individual", quick: "Rápido" })[currentMode];
+  document.querySelector("#modeLabel").textContent = ({ individual: "Individual", quick: "Rápido", ultra: "Ultra rápido" })[currentMode];
 }
 
+
+function ultraIcon(key){const circle='<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/>';const f={cuarto:'<path d="M16 16V4A12 12 0 0 1 28 16Z" fill="currentColor"/>',medio:'<path d="M16 4A12 12 0 0 1 16 28Z" fill="currentColor"/>',tresCuartos:'<path d="M16 16V4A12 12 0 1 1 4 16Z" fill="currentColor"/>',kilo:'<circle cx="16" cy="16" r="12" fill="currentColor"/>'};const taco='<path d="M4 23a12 12 0 0 1 24 0H4Z M7 18l5-3 5 2 5-3 3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';const plate=circle+'<circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>';return '<svg viewBox="0 0 32 32" aria-hidden="true">'+(f[key]?circle+f[key]:key==="platillo"?plate:key==="tacos"?'<g transform="translate(0,-4) scale(.85)">'+taco+'</g><text x="16" y="31" text-anchor="middle" font-size="10" fill="currentColor">×3</text>':taco)+'</svg>';}
+function makeUltraProducts(){const root=document.getElementById("ultraMeatGrid");root.replaceChildren();for(const type of ["surtido","maciza"]){const title=document.createElement("h3");title.style.color=meatColors[type];title.textContent=typeLabel(type);root.append(title);}for(const key of ["tacoIndividual","tacos","platillo","cuarto","medio","tresCuartos","kilo"])for(const type of ["surtido","maciza"]){const raw=state.prices[type][key],price=Number(raw),b=document.createElement("button");b.type="button";b.className="product-button";applyDrinkAccent(b,type);b.innerHTML='<span class="ultra-food-icon">'+ultraIcon(key)+'</span><span class="ultra-food-copy"><strong>'+productNames[key]+'</strong><span>'+(raw==null||raw===""?"Sin precio":money(price))+'</span></span>';b.disabled=raw==null||raw===""||!Number.isFinite(price)||price<=0;b.onclick=()=>addToCart(ultraCart,typeLabel(type)+" · "+productNames[key],price,key==="tacoIndividual"?{kind:"individual-taco",type,orderPrice:Number(state.prices[type].tacos)}:{});root.append(b);}}
 function makeProductButtons(containerId, type, targetCart) {
   const container = document.getElementById(containerId);
   container.innerHTML = "";
@@ -717,6 +741,7 @@ function typeLabel(type) {
 }
 
 function addToCart(target, name, price, metadata = {}) {
+  if(getTodayCashDay().closed)return alert("Caja cerrada. Para simular pedidos usa BM Laboratorio.");if(heldDrafts[draftType(target)])return alert("Hay una cuenta por verificar en este modo.");
   target.push({ id: newId(), name, price, ...metadata });
   renderCart(target);
 }
@@ -756,7 +781,7 @@ function groupedCart(target){
 }
 function renderCart(target) {
  saveLocalDraft();
- const isQuick=target===quickCart,list=document.getElementById(isQuick?"quickItems":"cartItems"),totalNode=document.getElementById(isQuick?"quickTotal":"cartTotal");
+ const prefix=cartPrefix(target),list=document.getElementById(prefix+"Items"),totalNode=document.getElementById(prefix+"Total");
  list.innerHTML="";
  if(!target.length)list.innerHTML='<p class="empty-state">Todavía no agregas productos.</p>';
  let hadDelivered=false,hadNew=false;
@@ -776,7 +801,7 @@ function renderCart(target) {
   plus.onclick=()=>{target.push({...item,id:newId()});renderCart(target);};
   controls.append(minus,count,plus);line.append(description,controls);list.append(line);
  }
- const note=document.getElementById(isQuick?"quickDraftNote":"cartDraftNote"),draft=drafts.get(target);note.classList.toggle("hidden",!draft);note.textContent=draft?.kind==="edit"?"Corrigiendo venta de "+money(draft.original.total)+" · se conserva hasta confirmar":draft?.kind==="pending"?target.filter(i=>i.pendingOrderId).length+" bebidas entregadas · "+money(target.filter(i=>i.pendingOrderId).reduce((n,i)=>n+i.price,0))+" ya incluido. Agrega solo la comida y cualquier bebida nueva.":"";
+ const note=document.getElementById(prefix+"DraftNote"),draft=drafts.get(target);note.classList.toggle("hidden",!draft);note.textContent=draft?.kind==="edit"?"Corrigiendo venta de "+money(draft.original.total)+" · se conserva hasta confirmar":draft?.kind==="pending"?target.filter(i=>i.pendingOrderId).length+" bebidas entregadas · "+money(target.filter(i=>i.pendingOrderId).reduce((n,i)=>n+i.price,0))+" ya incluido. Agrega solo la comida y cualquier bebida nueva.":"";
  totalNode.textContent=money(calculateCartTotal(target));updatePayment(target);refreshFloatingAccount();
 }
 function newId(){return globalThis.crypto?.randomUUID?.()||"test-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}
@@ -786,14 +811,14 @@ function refreshFloatingAccount(){
  const active=document.getElementById("salesView").classList.contains("active");
  bar.classList.toggle("hidden",!active);document.body.classList.toggle("has-floating-account",active);
  refreshAccountVisibility();
- const target=currentMode==="quick"?quickCart:cart,last=target[target.length-1];
+ const target=activeCart(),last=target[target.length-1];for(const [m,a] of [["individual",cart],["quick",quickCart],["ultra",ultraCart]]){const b=document.querySelector('.mode-button[data-mode="'+m+'"]');if(b){let n=b.querySelector("small");if(!n){n=document.createElement("small");b.append(n);}n.textContent=a.length?money(calculateCartTotal(a)):"Sin cuenta";}}
  document.getElementById("floatingTotal").textContent=money(calculateCartTotal(target));
  document.getElementById("floatingCount").textContent="Cuenta actual · "+target.length+" "+(target.length===1?"partida":"partidas");
  document.getElementById("floatingLast").textContent=last?"Última partida: "+last.name:"Sin productos";
 }
 
 function refreshAccountVisibility(){
- const bar=document.getElementById("floatingAccount"),account=document.getElementById(currentMode==="quick"?"quickAccount":"individualAccount");
+ const bar=document.getElementById("floatingAccount"),account=document.getElementById(accountId(activeCart()));
  if(!bar||!account)return;
  const rect=account.getBoundingClientRect(),viewHeight=window.innerHeight;
  const visible=rect.top<viewHeight*0.60&&rect.bottom>100&&document.getElementById("salesView").classList.contains("active");
@@ -806,7 +831,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function paymentNodes(target) { const prefix=target===quickCart?"quick":"cart"; return [document.getElementById(prefix+"Received"),document.getElementById(prefix+"Change"),document.getElementById(target===quickCart?"saveQuickButton":"saveSaleButton")]; }
+function paymentNodes(target) { const prefix=cartPrefix(target); return [document.getElementById(prefix+"Received"),document.getElementById(prefix+"Change"),document.getElementById(target===ultraCart?"saveUltraButton":target===quickCart?"saveQuickButton":"saveSaleButton")]; }
 function changeSuggestion(total,received){
  const c=cents(received-total);if(!Number.isFinite(c)||c<=0||!Number.isInteger(c))return null;
  const ds=[500,200,100,50,20,10,5,2,1];
@@ -817,7 +842,7 @@ function changeSuggestion(total,received){
 }
 function updatePayment(target){
  saveLocalDraft();
- const [input,out,button]=paymentNodes(target),total=calculateCartTotal(target),received=Number(input.value),valid=input.value!==""&&Number.isFinite(received)&&received>=0,diff=cents(received-total),prefix=target===quickCart?"quick":"cart";
+ const [input,out,button]=paymentNodes(target),total=calculateCartTotal(target),received=Number(input.value),valid=input.value!==""&&Number.isFinite(received)&&received>=0,diff=cents(received-total),prefix=cartPrefix(target);
  out.textContent=!valid?"Escribe el efectivo recibido o pulsa Pago exacto":diff<0?"Faltan "+money(-diff):"Cambio: "+money(diff);
  button.disabled=!target.length||!valid||diff<0||!!heldDrafts[draftType(target)];
  const suggestion=valid&&target.length&&diff>=0?changeSuggestion(total,received):null,panel=document.getElementById(prefix+"Suggestion");
@@ -886,7 +911,7 @@ function renderHistory() {
     entry.className = "history-entry";
     const time = new Date(sale.timestamp).toLocaleTimeString("es-MX", {hour:"2-digit", minute:"2-digit"});
     const names = sale.items.filter(item=>!getProductColor(itemAccentId(item))).map(item => item.name).join(", ");
-    const modeName = sale.creditId?"Cobro de fiado":sale.mode === "quick" || sale.mode === "mixed" ? "Rápida" : "Individual";
+    const modeName = sale.creditId?"Cobro de fiado":sale.mode==="ultra"?"Ultra rápida":sale.mode === "quick" || sale.mode === "mixed" ? "Rápida" : "Individual";
     const thirdPartyNote = sale.thirdPartyTotal ? ` · Incluye ${money(sale.thirdPartyTotal)} de productos de terceros` : "";
     const cajaCerrada = !POS.advanced()||sale.date!==todayKey() || Boolean(state.cashDays[sale.date]?.closed);
     entry.innerHTML = `
@@ -902,7 +927,7 @@ function renderHistory() {
   for(const sale of cancelled){const row=document.createElement("div");row.className="history-entry cancelled-entry";row.innerHTML=`<strong>${escapeHtml(sale.date)} · ${money(sale.total)}</strong><small style="display:block">${escapeHtml(sale.cancelReason||"Corrección de registro")} · ${escapeHtml(sale.items.map(i=>i.name).join(", "))}</small>`;container.append(row);}
 }
 
-document.getElementById("jumpAccount").addEventListener("click",()=>document.getElementById(currentMode==="quick"?"quickAccount":"individualAccount").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("jumpAccount").addEventListener("click",()=>document.getElementById(accountId(activeCart())).scrollIntoView({behavior:"smooth",block:"start"}));
 function cleanHistoryState(data){
  return {...data,sales:[],cashDays:{},stockLog:[],cancelledSales:[],pendingOrders:[]};
 }
@@ -911,7 +936,7 @@ async function validResetPin(pin){
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin));
  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")==="9baed8fceea6e36d36670d72429d909547165efc038c293a14a41ef2edf83141";
 }
-function hasOpenWork(){return state.pendingOrders.length||cart.length||quickCart.length||drafts.size||creditCart.length||creditRecords(state).length;}
+function hasOpenWork(){return state.pendingOrders.length||cart.length||quickCart.length||ultraCart.length||drafts.size||creditCart.length||creditRecords(state).length;}
 document.getElementById("resetRecordsButton").disabled=!POS.isAdmin();
 document.getElementById("resetRecordsButton").addEventListener("click",()=>{
  if(!POS.isAdmin())return alert("Solo el administrador puede reiniciar el historial.");
@@ -949,12 +974,12 @@ function reverseSale(sale,edit=false){
  if(!sale||!state.sales.some(x=>x.id===sale.id))return;
  if(sale.creditId&&edit)return alert("Los cobros de fiados no se editan como pedidos. Cancela el cobro si fue un error y vuelve a registrar el importe desde Pendientes.");
  if(sale.date!==todayKey()||getTodayCashDay().closed)return alert("Solo puedes corregir ventas de hoy antes de cerrar caja.");
- const target=(sale.mode==="quick"||sale.mode==="mixed")?quickCart:cart;
+ const target=sale.mode==="ultra"?ultraCart:(sale.mode==="quick"||sale.mode==="mixed")?quickCart:cart;
  if(edit&&(target.length||drafts.has(target)))return alert("Termina o vacía la cuenta pendiente del mismo modo antes de corregir.");
  if(edit&&!sale.items.every(i=>i.kind!=="individual-taco"||Number.isFinite(i.orderPrice)))return alert("Esta cuenta antigua no contiene los datos de descuento necesarios para reeditarla. Puedes cancelarla y registrarla de nuevo.");
  const restored=edit?sale.items.map(i=>({...i,id:newId()})):[];
  if(edit&&Math.abs(calculateCartTotal(restored)-sale.total)>0.005)return alert("No se puede reconstruir el precio original. Cancela y registra de nuevo.");
- if(edit){const reason=prompt("Motivo de la corrección:","Modificar pedido");if(!reason?.trim())return;drafts.set(target,{kind:"edit",original:sale,reason:reason.trim().slice(0,160)});target.push(...restored);paymentNodes(target)[0].value=Number.isFinite(sale.received)?String(sale.received):"";switchView("salesView");switchMode(target===quickCart?"quick":"individual");renderCart(target);document.getElementById(target===quickCart?"quickAccount":"individualAccount").scrollIntoView({block:"start"});return;}
+ if(edit){const reason=prompt("Motivo de la corrección:","Modificar pedido");if(!reason?.trim())return;drafts.set(target,{kind:"edit",original:sale,reason:reason.trim().slice(0,160)});target.push(...restored);paymentNodes(target)[0].value=Number.isFinite(sale.received)?String(sale.received):"";switchView("salesView");switchMode(draftType(target));renderCart(target);document.getElementById(accountId(target)).scrollIntoView({block:"start"});return;}
  if([...drafts.values()].some(d=>d.kind==="edit"&&d.original.id===sale.id))return alert("Termina o abandona primero la corrección de esta venta.");
  const action=sale.creditId?"Cancelar abono (reabrirá el saldo del fiado)":"Cancelar el cobro";
  if(!confirm(action+" de "+money(sale.total)+"? El registro se restará de caja y se devolverán las piezas al inventario. Ajusta el efectivo físico si corresponde. Esta acción NO reembolsa dinero automáticamente."))return;
@@ -965,8 +990,8 @@ function reverseSale(sale,edit=false){
  for(const [id,qty] of Object.entries(sale.stockDeductions||{})){if(state.inventory[id]){state.inventory[id].fridge+=qty;logStock(id,"Venta cancelada",0,qty);}}
  state.cancelledSales.push({...sale,cancelledAt:new Date().toISOString(),cancelReason:reason.trim().slice(0,160)});
  state.sales=state.sales.filter(x=>x.id!==sale.id);
- if(edit){target.push(...restored);paymentNodes(target)[0].value="";switchView("salesView");switchMode(target===quickCart?"quick":"individual");renderCart(target);}
- persist();if(edit)document.getElementById(target===quickCart?"quickAccount":"individualAccount").scrollIntoView({block:"start"});
+ if(edit){target.push(...restored);paymentNodes(target)[0].value="";switchView("salesView");switchMode(draftType(target));renderCart(target);}
+ persist();if(edit)document.getElementById(accountId(target)).scrollIntoView({block:"start"});
 }
 document.getElementById("undoRecent").onclick=()=>reverseSale(latestTodaySale(),false);
 document.getElementById("editRecent").onclick=()=>reverseSale(latestTodaySale(),true);
@@ -983,6 +1008,7 @@ function getTodayCashDay() {
   return state.cashDays[key];
 }
 
+function isSalary(m){return m?.type==="expense"&&/^Sueldos\s*·\s*/i.test(m.description||"");}
 function cashTotals(day = getTodayCashDay(), dateKey = todayKey()) {
   // Para caja se cuenta todo el efectivo cobrado, incluso ventas de terceros.
   const sales = state.sales.filter(sale => sale.date === dateKey).reduce((sum, sale) => sum + sale.total, 0);
@@ -1050,7 +1076,7 @@ function renderCash() {
   document.querySelector("#editOpeningCashButton").disabled = day.closed;
   document.querySelector("#editOpeningCashButton").textContent = day.closed ? "Reabre para editar" : "Editar fondo";
   document.querySelector("#cashSales").textContent = money(totals.sales);
-  document.querySelector("#cashExpenses").textContent = money(totals.expenses);
+  document.querySelector("#cashExpenses").textContent = money(totals.expenses);document.getElementById("cashSalaries").textContent=money(day.movements.filter(isSalary).reduce((n,m)=>n+m.amount,0));
   document.querySelector("#cashThirdParty").textContent = money(totals.thirdParty);
   document.querySelector("#cashExpected").textContent = money(totals.expected);
  document.querySelector("#cashOwner").textContent=money(totals.owner);
@@ -1075,7 +1101,7 @@ function renderCash() {
   const list = document.querySelector("#cashMovementsList");
   if(day.closed&&day.archiveViews!==false)list.innerHTML='<p class="empty-state">Jornada archivada. Consulta su fecha en Historial de cortes.</p>';
   else if (!day.movements.length) list.innerHTML = '<p class="empty-state">Todavía no hay movimientos.</p>';
-  else list.innerHTML = day.movements.slice().reverse().map(item => `<div class="history-entry"><div class="history-line"><div class="history-description"><strong>${escapeHtml(item.description)}</strong><small>${item.type === "sister" ? "Pago a Yoselin" : item.type === "thirdParty" ? "Liquidación a tercero" : item.type === "owner" ? "Retiro / entrega a mamá" : "Gasto"} · ${item.source === "cash" ? "Desde caja" : "Dinero externo"}</small></div><strong>${money(item.amount)}</strong></div><div class="movement-actions"><button class="secondary-button movement-action" data-edit-movement="${item.id}" ${day.closed ? "disabled" : ""}>Editar</button><button class="text-button movement-action" data-delete-movement="${item.id}" ${day.closed ? "disabled" : ""}>Eliminar</button></div></div>`).join("");
+  else list.innerHTML = day.movements.slice().reverse().map(item => `<div class="history-entry"><div class="history-line"><div class="history-description"><strong>${escapeHtml(item.description)}</strong><small>${item.type === "sister" ? "Pago a Yoselin" : item.type === "thirdParty" ? "Liquidación a tercero" : item.type === "owner" ? "Retiro / entrega a mamá" : isSalary(item)?"Sueldo":"Gasto"} · ${item.source === "cash" ? "Desde caja" : "Dinero externo"}</small></div><strong>${money(item.amount)}</strong></div><div class="movement-actions"><button class="secondary-button movement-action" data-edit-movement="${item.id}" ${day.closed ? "disabled" : ""}>Editar</button><button class="text-button movement-action" data-delete-movement="${item.id}" ${day.closed ? "disabled" : ""}>Eliminar</button></div></div>`).join("");
 }
 
 function makeCutReport(day=getTodayCashDay(),date=todayKey()){
@@ -1083,7 +1109,7 @@ function makeCutReport(day=getTodayCashDay(),date=todayKey()){
  const totals=cashTotals(day,date),expected=day.cutExpected??totals.expected,diff=day.cutDifference??cents(day.counted-expected),mode=day.countMode||"complete";
  const thirdSales=state.sales.filter(x=>x.date===date).reduce((n,x)=>n+(x.thirdPartyTotal||0),0);
  const externalExpenses=day.movements.filter(m=>m.type==="expense"&&m.source==="external").reduce((n,m)=>n+m.amount,0);
- return ["BARBACOA MANAGER · REPORTE DE CORTE",date,"","Fondo inicial: "+money(day.opening),"Ventas propias: "+money(totals.ownSales),"Ventas de terceros: "+money(thirdSales),"Total cobrado: "+money(totals.sales),"Gastos desde caja: "+money(totals.expenses),"Gastos externos: "+money(externalExpenses),"Pagos a terceros desde caja: "+money(totals.thirdParty),"Ventas propias menos gastos desde caja: "+money(totals.ownSales-totals.expenses),"Entrega a mamá: "+money(totals.owner),"Efectivo esperado restante: "+money(expected),"Efectivo contado: "+money(day.counted),"Corte: "+(mode==="partial"?"Simplificado · monedas sin contar":"Completo"),cutLabel(mode,diff)+": "+cutDisplay(mode,diff),"Nivel: "+cutAlert(mode,diff).label,...cutNotesOf(day).map(n=>"Nota: "+n.text+" · "+(n.author||"Sin identificar")+" · "+(n.at||"")),"","No equivale a utilidad neta. Reporte informativo, no respaldo de datos."].join("\n");
+ return ["BARBACOA MANAGER · REPORTE DE CORTE",date,"","Fondo inicial: "+money(day.opening),"Ventas propias: "+money(totals.ownSales),"Ventas de terceros: "+money(thirdSales),"Total cobrado: "+money(totals.sales),"Gastos desde caja: "+money(totals.expenses),"Gastos externos: "+money(externalExpenses),"Sueldos (incluidos en gastos): "+money(day.movements.filter(isSalary).reduce((n,m)=>n+m.amount,0)),"Pagos a terceros desde caja: "+money(totals.thirdParty),"Ventas propias menos gastos desde caja: "+money(totals.ownSales-totals.expenses),"Entrega a mamá: "+money(totals.owner),"Efectivo esperado restante: "+money(expected),"Efectivo contado: "+money(day.counted),"Corte: "+(mode==="partial"?"Simplificado · monedas sin contar":"Completo"),cutLabel(mode,diff)+": "+cutDisplay(mode,diff),"Nivel: "+cutAlert(mode,diff).label,...cutNotesOf(day).map(n=>"Nota: "+n.text+" · "+(n.author||"Sin identificar")+" · "+(n.at||"")),"","No equivale a utilidad neta. Reporte informativo, no respaldo de datos."].join("\n");
 }
 document.getElementById("copyCut").onclick=async()=>{const text=makeCutReport();if(!text)return;try{await navigator.clipboard.writeText(text);alert("Reporte copiado.");}catch(e){prompt("Copia este reporte:",text);}};
 document.getElementById("whatsappCut").onclick=()=>{const text=makeCutReport();if(!text)return;if(confirm("¿Abrir WhatsApp para elegir a quién enviar el reporte? Contiene información financiera."))window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");};
@@ -1157,7 +1183,7 @@ function switchMode(mode) {
   currentMode = mode;saveLocalDraft();
   document.querySelectorAll(".mode-button").forEach(button => button.classList.toggle("active", button.dataset.mode === mode));
   document.getElementById("individualPanel").classList.toggle("hidden", mode !== "individual");
-  document.getElementById("quickPanel").classList.toggle("hidden", mode !== "quick");
+  document.getElementById("quickPanel").classList.toggle("hidden", mode !== "quick");document.getElementById("ultraPanel").classList.toggle("hidden", mode !== "ultra");
   renderSummary();
   refreshFloatingAccount();
   requestAnimationFrame(refreshAccountVisibility);
@@ -1174,7 +1200,7 @@ function renderDayMovements(date){
  if(!date||date==="all")return;
  const labels={expense:"Gasto",sister:"Entrega a Yoselin",thirdParty:"Pago a tercero",owner:"Retiro"};
  const log=state.stockLog.filter(m=>m.date===date);
- panel.innerHTML="<h3>Movimientos de "+escapeHtml(date)+"</h3>"+(day.movements||[]).map(m=>'<div class="stat-line"><span>'+escapeHtml(m.description)+'<small style="display:block">'+escapeHtml(labels[m.type]||m.type)+' · '+(m.source==="cash"?"Caja":"Externo")+'</small></span><strong>'+money(m.amount)+'</strong></div>').join("")+(!day.movements.length?'<p class="empty-state">Sin movimientos de caja.</p>':'')+'<details class="day-records"><summary>Inventario del día ('+log.length+' movimientos)</summary>'+log.map(m=>'<div class="stat-line"><span>'+escapeHtml(stockName(m.id))+'<small style="display:block">'+escapeHtml(m.label)+'</small></span><span>B '+m.warehouse+' / R '+m.fridge+'</span></div>').join("")+'</details>';
+ panel.innerHTML="<h3>Movimientos de "+escapeHtml(date)+"</h3>"+(day.movements||[]).map(m=>'<div class="stat-line"><span>'+escapeHtml(m.description)+'<small style="display:block">'+escapeHtml(isSalary(m)?"Sueldo":labels[m.type]||m.type)+' · '+(m.source==="cash"?"Caja":"Externo")+'</small></span><strong>'+money(m.amount)+'</strong></div>').join("")+(!day.movements.length?'<p class="empty-state">Sin movimientos de caja.</p>':'')+'<details class="day-records"><summary>Inventario del día ('+log.length+' movimientos)</summary>'+log.map(m=>'<div class="stat-line"><span>'+escapeHtml(stockName(m.id))+'<small style="display:block">'+escapeHtml(m.label)+'</small></span><span>B '+m.warehouse+' / R '+m.fridge+'</span></div>').join("")+'</details>';
 }
 function availablePendingPrice(p,mode){const base=state.drinkPrices[p.id];if(base==null||base===""||!Number.isFinite(Number(base))||Number(base)<=0)return null;if(mode==="locatario"&&localEligible(p))return p.id.endsWith("500")?20:25;return Number(base);}
 function combinePending(ids){
@@ -1279,37 +1305,35 @@ function caseOptions(){
 function caseSelection(){const option=caseOptions().find(p=>p.id===document.getElementById("caseProduct").value),n=Number(document.getElementById("caseQty").value);return {option,n};}
 function previewCase(){const {option,n}=caseSelection();document.getElementById("casePreview").textContent=option&&Number.isSafeInteger(n)&&n>0?Object.entries(option.counts).map(([id,q])=>stockName(id)+": +"+q*n).join(" · "):"Elige presentación y número de rejas.";}
 function saveCase(){
- if(getTodayCashDay().closed)return alert("Jornada terminada. Espera la próxima fecha o reabre solo si continuarás la misma jornada.");
  const {option,n}=caseSelection();if(!option||!Number.isSafeInteger(n)||n<1||n>10000)return alert("Cantidad de rejas inválida.");
  const missing=Object.keys(option.counts).filter(id=>!state.inventory[id]);if(missing.length)return alert("Primero registra el conteo inicial de "+missing.map(stockName).join(", ")+".");
  for(const [id,q] of Object.entries(option.counts)){state.inventory[id].warehouse+=q*n;logStock(id,"Entrada por rejas · "+option.label,q*n,0);}
  persist();syncStockInputs();
 }
 function freeStock(){
- if(getTodayCashDay().closed)return alert("Reabre la caja para registrar una salida de hoy.");
  const id=document.getElementById("freeProduct").value,n=Number(document.getElementById("freeQty").value),reason=document.getElementById("freeReason").value,source=document.getElementById("freeSource").value,stock=state.inventory[id];
  if(!stock||!Number.isSafeInteger(n)||n<1||stock[source]<n)return alert("Verifica la cantidad y existencias.");
  stock[source]-=n;logStock(id,reason,source==="warehouse"?-n:0,source==="fridge"?-n:0);persist();syncStockInputs();
 }
 function stockCatalog(){return drinkProducts.filter(p=>!p.thirdParty);}
 function stockName(id){return stockCatalog().find(p=>p.id===id)?.name||id;}
-function logStock(id,label,warehouse,fridge){state.stockLog.push({id,label,warehouse,fridge,date:todayKey(),timestamp:new Date().toISOString()});}
+function logStock(id,label,warehouse,fridge){state.stockLog.push({id,label:getTodayCashDay().closed?label+" · después del corte":label,warehouse,fridge,date:todayKey(),timestamp:new Date().toISOString()});}
 function planStockSale(sale){const deductions={},short=[];for(const item of sale.items){if(item.category==="drink"&&state.inventory[item.productId])deductions[item.productId]=(deductions[item.productId]||0)+1;}for(const [id,n] of Object.entries(deductions))if(state.inventory[id].fridge<n)short.push(stockName(id));return {deductions,short};}
 
 let invFilter="all",invOp="count",invCountBase=null,invBulkBase=null,invBulkDay=null;
 function invEl(id){return document.getElementById(id);}
 function invFingerprint(id){const n=state.inventory[id];return n?JSON.stringify([n.warehouse,n.fridge]):"missing";}
 function invSnapshot(){return JSON.stringify(stockCatalog().map(p=>[p.id,invFingerprint(p.id)]));}
-function invCanWrite(){if(!POS.hasPermission("inventory")||!POS.canGeneral()) {alert("Necesitas permiso de Inventario y conexión sincronizada.");return false;}if(getTodayCashDay().closed){alert("Jornada cerrada. Reabre o espera la próxima fecha.");return false;}return true;}
+function invCanWrite(){if(!POS.hasPermission("inventory")||!POS.canGeneral()) {alert("Necesitas permiso de Inventario y conexión sincronizada.");return false;}return true;}
 function invSelect(id,scroll=false){if(!stockCatalog().some(p=>p.id===id))return;invEl("stockProduct").value=id;invEl("freeProduct").value=id;invEl("caseProduct").value=id;if(!state.inventory[id]&&invOp!=="count")invOp="count";invSetOp(invOp);renderInventory();if(scroll)invEl("invOperation").scrollIntoView({block:"start",behavior:"smooth"});}
 function invSetOp(op){if(!["count","purchase","transfer","return","case","free"].includes(op))return;invOp=op;const id=invEl("stockProduct").value;if(["count","purchase","transfer","return"].includes(op)){invEl("stockAction").value=op;syncStockInputs();if(op!=="count")invEl("stockQty").value="1";}if(op==="case"){invEl("caseProduct").value=id;previewCase();}if(op==="free")invEl("freeProduct").value=id;invEl("invStandard").classList.toggle("hidden",op==="case"||op==="free");invEl("invCase").classList.toggle("hidden",op!=="case");invEl("invFree").classList.toggle("hidden",op!=="free");invEl("invQuickQty").classList.toggle("hidden",!["purchase","transfer","return"].includes(op));invUpdatePreview();}
 function invUpdatePreview(){const id=invEl("stockProduct").value,n=state.inventory[id],q=Number(invEl("stockQty").value),w=n?.warehouse??0,f=n?.fridge??0;invEl("invSelectedName").textContent=stockName(id);invEl("invSelectedStock").textContent=n?"Bodega: "+w+" · Refri: "+f:"Sin conteo inicial. Registra las existencias reales primero.";for(const b of document.querySelectorAll("[data-inv-op]")){b.classList.toggle("inv-selected",b.dataset.invOp===invOp);b.setAttribute("aria-pressed",String(b.dataset.invOp===invOp));}for(const b of document.querySelectorAll("[data-inv-case]"))b.classList.toggle("inv-selected",b.dataset.invCase==="mix500"?invEl("caseProduct").value==="mix500":invEl("caseProduct").value!=="mix500");for(const b of document.querySelectorAll("[data-inv-source]"))b.classList.toggle("inv-selected",b.dataset.invSource===invEl("freeSource").value);
 let preview="",valid=true;if(invOp==="count"){const a=invEl("stockWarehouse").value,b=invEl("stockFridge").value;valid=a!==""&&b!==""&&[Number(a),Number(b)].every(x=>Number.isSafeInteger(x)&&x>=0)&&invCountBase===invFingerprint(id);preview=invCountBase!==invFingerprint(id)?"Existencias cambiaron. Vuelve a seleccionar esta bebida antes de contar.":valid?"Bodega: "+(n?w:"—")+" → "+a+" · Refri: "+(n?f:"—")+" → "+b:"Escribe las dos cantidades reales, incluso cero.";}else if(["purchase","transfer","return"].includes(invOp)){valid=!!n&&Number.isSafeInteger(q)&&q>0&&(invOp!=="transfer"||w>=q)&&(invOp!=="return"||f>=q);preview=valid?"Bodega: "+w+" → "+(w+(invOp==="transfer"?-q:q))+" · Refri: "+f+" → "+(f+(invOp==="transfer"?q:invOp==="return"?-q:0)):"Cantidad inválida, existencias insuficientes o falta conteo inicial.";}
-invEl("invPreview").textContent=preview;invEl("stockSave").disabled=!valid||!POS.canGeneral()||!!getTodayCashDay().closed;
-const fq=Number(invEl("freeQty").value),source=invEl("freeSource").value,freeValid=!!n&&["warehouse","fridge"].includes(source)&&Number.isSafeInteger(fq)&&fq>0&&n[source]>=fq;invEl("invFreePreview").textContent=freeValid?"Existencias en "+(source==="warehouse"?"bodega":"refri")+": "+n[source]+" → "+(n[source]-fq):"Revisa cantidad y existencias.";invEl("freeSave").disabled=!freeValid||!POS.canGeneral()||!!getTodayCashDay().closed;
-const cs=caseSelection();invEl("caseSave").disabled=!cs.option||!Number.isSafeInteger(cs.n)||cs.n<1||cs.n>10000||Object.keys(cs.option.counts).some(k=>!state.inventory[k])||!POS.canGeneral()||!!getTodayCashDay().closed;previewCase();}
+invEl("invPreview").textContent=preview;invEl("stockSave").disabled=!valid||!POS.canGeneral();
+const fq=Number(invEl("freeQty").value),source=invEl("freeSource").value,freeValid=!!n&&["warehouse","fridge"].includes(source)&&Number.isSafeInteger(fq)&&fq>0&&n[source]>=fq;invEl("invFreePreview").textContent=freeValid?"Existencias en "+(source==="warehouse"?"bodega":"refri")+": "+n[source]+" → "+(n[source]-fq):"Revisa cantidad y existencias.";invEl("freeSave").disabled=!freeValid||!POS.canGeneral();
+const cs=caseSelection();invEl("caseSave").disabled=!cs.option||!Number.isSafeInteger(cs.n)||cs.n<1||cs.n>10000||Object.keys(cs.option.counts).some(k=>!state.inventory[k])||!POS.canGeneral();previewCase();}
 function invBulkOpen(){if(!invCanWrite())return;if(invBulkBase!==null&&!confirm("¿Descartar el conteo en captura y comenzar de nuevo?"))return;invBulkBase=invSnapshot();invBulkDay=todayKey();invEl("invBulkRows").innerHTML='<div class="inv-count-row"><strong>Bebida</strong><strong>Bodega</strong><strong>Refri</strong></div>'+stockCatalog().map(p=>{const n=state.inventory[p.id];return '<div class="inv-count-row"><span>'+escapeHtml(pendingShortName(p))+'</span><input type="number" min="0" step="1" inputmode="numeric" id="bulkW-'+p.id+'" aria-label="'+escapeHtml(p.name+' bodega')+'" value="'+(n?.warehouse??"")+'"><input type="number" min="0" step="1" inputmode="numeric" id="bulkF-'+p.id+'" aria-label="'+escapeHtml(p.name+' refri')+'" value="'+(n?.fridge??"")+'"></div>';}).join("");invEl("invBulk").classList.remove("hidden");invBulkStatus();invEl("invBulk").scrollIntoView({block:"start",behavior:"smooth"});}
-function invBulkStatus(){if(invBulkBase===null)return;const stale=invBulkBase!==invSnapshot()||invBulkDay!==todayKey();invEl("invBulkNotice").textContent=stale?"Las existencias o la jornada cambiaron. No se guardará un conteo antiguo. Cancela y vuelve a contar.":"Los cambios se guardarán juntos en una sola operación.";invEl("invBulkSave").disabled=stale||!POS.canGeneral()||!!getTodayCashDay().closed;}
+function invBulkStatus(){if(invBulkBase===null)return;const stale=invBulkBase!==invSnapshot()||invBulkDay!==todayKey();invEl("invBulkNotice").textContent=stale?"Las existencias o la jornada cambiaron. No se guardará un conteo antiguo. Cancela y vuelve a contar.":"Los cambios se guardarán juntos en una sola operación.";invEl("invBulkSave").disabled=stale||!POS.canGeneral();}
 function invBulkCancel(){invBulkBase=null;invBulkDay=null;invEl("invBulk").classList.add("hidden");invEl("invBulkRows").innerHTML="";}
 function invBulkSave(){if(!invCanWrite()||invBulkBase===null)return;if(invBulkBase!==invSnapshot()||invBulkDay!==todayKey()){invBulkStatus();return alert("El inventario cambió. Repite el conteo antes de guardarlo.");}const changes=[];for(const p of stockCatalog()){const a=invEl("bulkW-"+p.id).value,b=invEl("bulkF-"+p.id).value,n=state.inventory[p.id];if(a===""&&b===""&&!n)continue;const warehouse=Number(a),fridge=Number(b);if(a===""||b===""||![warehouse,fridge].every(x=>Number.isSafeInteger(x)&&x>=0))return alert("Completa ambos conteos válidos de "+p.name+".");if(!n||warehouse!==n.warehouse||fridge!==n.fridge)changes.push({id:p.id,warehouse,fridge,old:n});}
 if(!changes.length)return alert("No hay cambios que guardar.");if(!confirm("¿Guardar el conteo de "+changes.length+" bebida(s)? Verifica que sean las existencias físicas actuales."))return;const before=JSON.stringify(state);try{for(const c of changes){state.inventory[c.id]={warehouse:c.warehouse,fridge:c.fridge};logStock(c.id,c.old?"Ajuste por conteo general":"Conteo inicial general",c.warehouse-(c.old?.warehouse||0),c.fridge-(c.old?.fridge||0));}POS.write(JSON.stringify(state));}catch(e){state=JSON.parse(before);renderInventory();return alert("No se pudo guardar el conteo. Conserva la captura y revisa la conexión.");}invBulkCancel();syncStockInputs();renderAllCloud();alert("Conteo guardado en este celular. Revisa la confirmación de sincronización.");}
@@ -1317,13 +1341,12 @@ function invRun(fn){if(!invCanWrite())return;if(invOp==="count"&&invCountBase!==
 
 function renderInventory(){
  const list=document.getElementById("stockList");if(!list)return;
- const all=stockCatalog(),selected=invEl("stockProduct").value,search=invEl("invSearch").value.trim().toLowerCase();const filtered=all.filter(p=>{const n=state.inventory[p.id];return (!search||(p.name+" "+p.id).toLowerCase().includes(search))&&(invFilter==="all"||invFilter==="low"&&n&&n.fridge<=3||invFilter==="missing"&&!n);});const known=all.filter(p=>state.inventory[p.id]);invEl("invTotalW").textContent=known.reduce((n,p)=>n+state.inventory[p.id].warehouse,0);invEl("invTotalF").textContent=known.reduce((n,p)=>n+state.inventory[p.id].fridge,0);invEl("invNotice").textContent=(all.length-known.length)+" presentación(es) sin conteo · "+known.filter(p=>state.inventory[p.id].fridge<=3).length+" con refri bajo (3 piezas o menos).";list.innerHTML=filtered.map(p=>{const n=state.inventory[p.id];return '<button type="button" data-inv-product="'+p.id+'" aria-pressed="'+String(selected===p.id)+'" class="inv-product'+(selected===p.id?' inv-selected':'')+'"'+drinkAccentAttr(p.id)+'><strong>'+drinkDot(p.id)+escapeHtml(pendingShortName(p))+'</strong><small>'+(n?(n.fridge<=3?"Refri bajo":"Registrado"):"Sin conteo inicial")+'</small><div class="inv-amounts"><span><small>Bodega</small><b>'+(n?n.warehouse:"—")+'</b></span><span><small>Refri</small><b class="'+(n&&n.fridge<=3?"stock-low":"")+'">'+(n?n.fridge:"—")+'</b></span></div></button>';}).join("")||'<p class="empty-state">No hay bebidas con este filtro.</p>';for(const b of document.querySelectorAll("[data-inv-filter]"))b.classList.toggle("inv-selected",b.dataset.invFilter===invFilter);invUpdatePreview();invBulkStatus();
- document.getElementById("stockLog").innerHTML=state.stockLog.filter(m=>m.date===todayKey()&&!(state.cashDays[todayKey()]?.closed&&state.cashDays[todayKey()]?.archiveViews!==false)).slice(-30).reverse().map(m=>'<div class="stat-line"><span>'+escapeHtml(stockName(m.id))+'<small style="display:block">'+escapeHtml(m.label)+' · '+escapeHtml(m.date)+'</small></span><span>B '+(m.warehouse>0?"+":"")+m.warehouse+' / R '+(m.fridge>0?"+":"")+m.fridge+'</span></div>').join("")||'<p class="empty-state">Sin movimientos de inventario.</p>';
+ const all=stockCatalog(),selected=invEl("stockProduct").value,search=invEl("invSearch").value.trim().toLowerCase();const filtered=all.filter(p=>{const n=state.inventory[p.id];return (!search||(p.name+" "+p.id).toLowerCase().includes(search))&&(invFilter==="all"||invFilter==="low"&&n&&n.fridge<=3||invFilter==="missing"&&!n);});const known=all.filter(p=>state.inventory[p.id]);invEl("invTotalW").textContent=known.reduce((n,p)=>n+state.inventory[p.id].warehouse,0);invEl("invTotalF").textContent=known.reduce((n,p)=>n+state.inventory[p.id].fridge,0);invEl("invNotice").textContent=(getTodayCashDay().closed?"Caja cerrada · inventario disponible, sin afectar el corte. ":"")+(all.length-known.length)+" presentación(es) sin conteo · "+known.filter(p=>state.inventory[p.id].fridge<=3).length+" con refri bajo (3 piezas o menos).";list.innerHTML=filtered.map(p=>{const n=state.inventory[p.id];return '<button type="button" data-inv-product="'+p.id+'" aria-pressed="'+String(selected===p.id)+'" class="inv-product'+(selected===p.id?' inv-selected':'')+'"'+drinkAccentAttr(p.id)+'><strong>'+drinkDot(p.id)+escapeHtml(pendingShortName(p))+'</strong><small>'+(n?(n.fridge<=3?"Refri bajo":"Registrado"):"Sin conteo inicial")+'</small><div class="inv-amounts"><span><small>Bodega</small><b>'+(n?n.warehouse:"—")+'</b></span><span><small>Refri</small><b class="'+(n&&n.fridge<=3?"stock-low":"")+'">'+(n?n.fridge:"—")+'</b></span></div></button>';}).join("")||'<p class="empty-state">No hay bebidas con este filtro.</p>';for(const b of document.querySelectorAll("[data-inv-filter]"))b.classList.toggle("inv-selected",b.dataset.invFilter===invFilter);invUpdatePreview();invBulkStatus();
+ document.getElementById("stockLog").innerHTML=state.stockLog.filter(m=>m.date===todayKey()).slice(-30).reverse().map(m=>'<div class="stat-line"><span>'+escapeHtml(stockName(m.id))+'<small style="display:block">'+escapeHtml(m.label)+' · '+escapeHtml(m.date)+'</small></span><span>B '+(m.warehouse>0?"+":"")+m.warehouse+' / R '+(m.fridge>0?"+":"")+m.fridge+'</span></div>').join("")||'<p class="empty-state">Sin movimientos de inventario.</p>';
 }
 function syncStockInputs(){const id=document.getElementById("stockProduct").value,a=document.getElementById("stockAction").value,n=state.inventory[id];document.getElementById("stockCountFields").classList.toggle("hidden",a!=="count");document.getElementById("stockQtyField").classList.toggle("hidden",a==="count");document.getElementById("stockWarehouse").value=n?.warehouse??"";document.getElementById("stockFridge").value=n?.fridge??"";document.getElementById("stockQty").value="";invCountBase=invFingerprint(id);}
 function stockChange(){
  if(!POS.hasPermission("inventory"))return alert("No tienes permiso de Inventario.");
- if(getTodayCashDay().closed)return alert("Jornada terminada. Espera la próxima fecha o reabre solo si continuarás la misma jornada.");
  const id=document.getElementById("stockProduct").value,a=document.getElementById("stockAction").value,old=state.inventory[id];
  if(!stockCatalog().some(p=>p.id===id))return;
  if(a==="count"){
@@ -1411,7 +1434,7 @@ document.querySelectorAll("[data-drink-mode]").forEach(button=>button.addEventLi
   const id=button.dataset.drinkGrid;
   drinkModes[id]=button.dataset.drinkMode;
   document.querySelectorAll(`[data-drink-grid="${id}"]`).forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-  makeDrinkButtons(id,id==="drinkGrid"?quickCart:cart);
+  makeDrinkButtons(id,id==="ultraDrinkGrid"?ultraCart:id==="drinkGrid"?quickCart:cart);
 }));
 
 document.querySelector("#saleType").addEventListener("change", event => makeProductButtons("productGrid", event.target.value, cart));
@@ -1420,10 +1443,11 @@ document.querySelector("#clearCartButton").addEventListener("click",()=>clearDra
 document.querySelector("#clearQuickButton").addEventListener("click",()=>clearDraft(quickCart));
 document.querySelector("#saveSaleButton").addEventListener("click", () => saveCurrentSale(cart, "individual"));
 document.querySelector("#saveQuickButton").addEventListener("click", () => saveCurrentSale(quickCart, "quick"));
+document.querySelector("#saveUltraButton").addEventListener("click",()=>saveCurrentSale(ultraCart,"ultra"));document.querySelector("#clearUltraButton").addEventListener("click",()=>clearDraft(ultraCart));
 
 const customDialog = document.querySelector("#customDialog");
 document.querySelector("#customSaleButton").addEventListener("click", () => { activeCustomTarget = cart; customDialog.showModal(); });
-document.querySelector("#quickCustomButton").addEventListener("click", () => { activeCustomTarget = quickCart; customDialog.showModal(); });
+document.querySelector("#quickCustomButton").addEventListener("click", () => { activeCustomTarget = quickCart; customDialog.showModal(); });document.querySelector("#ultraCustomButton").addEventListener("click",()=>{activeCustomTarget=ultraCart;customDialog.showModal();});
 document.querySelector("#customForm").addEventListener("submit", event => {
   event.preventDefault();
   const description = document.querySelector("#customDescription").value.trim();
@@ -1436,7 +1460,7 @@ document.querySelector("#customForm").addEventListener("submit", event => {
 
 const tortillaDialog = document.querySelector("#tortillaDialog");
 document.querySelector("#tortillaButton").addEventListener("click", () => { activeTortillaTarget = cart; tortillaDialog.showModal(); });
-document.querySelector("#quickTortillaButton").addEventListener("click", () => { activeTortillaTarget = quickCart; tortillaDialog.showModal(); });
+document.querySelector("#quickTortillaButton").addEventListener("click", () => { activeTortillaTarget = quickCart; tortillaDialog.showModal(); });document.querySelector("#ultraTortillaButton").addEventListener("click",()=>{activeTortillaTarget=ultraCart;tortillaDialog.showModal();});
 document.getElementById("tortillaOrder").addEventListener("click",()=>{addToCart(activeTortillaTarget,"Orden de tortillas (3)",10,{category:"tortilla",productId:"tortillaOrder"});tortillaDialog.close();});
 document.getElementById("tortillaSingle").addEventListener("click",()=>{addToCart(activeTortillaTarget,"Tortilla suelta",4,{category:"tortilla",productId:"tortillaSingle"});tortillaDialog.close();});
 
@@ -1453,8 +1477,8 @@ document.querySelector("#savePricesButton").addEventListener("click", () => {
   persist();
   makeProductButtons("productGrid", document.querySelector("#saleType").value, cart);
   makeProductButtons("quickSurtidoGrid", "surtido", quickCart);
-  makeProductButtons("quickMacizaGrid", "maciza", quickCart);
-  makeDrinkButtons("drinkGrid", quickCart);
+  makeProductButtons("quickMacizaGrid", "maciza", quickCart);makeUltraProducts();
+  makeDrinkButtons("drinkGrid", quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);
   makeDrinkButtons("individualDrinkGrid", cart);
   renderCash();
   alert("Precios guardados.");
@@ -1499,7 +1523,7 @@ document.querySelector("#openCashButton").addEventListener("click", () => {
   day.opening = amount;
   day.opened = true;
   day.openedAt = new Date().toISOString();
-  persist(); renderCash();
+  persist(); renderCash();if(!localDraftReady){restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCart(ultraCart);renderCredits();}
 });
 
 document.querySelector("#cashMovementsList").addEventListener("click", event => {
@@ -1526,7 +1550,7 @@ document.querySelector("#cashMovementsList").addEventListener("click", event => 
   if (amountRaw === null) return;
   const amount = Number(amountRaw);
   if (!Number.isFinite(amount) || amount <= 0) return alert("Escribe un importe mayor que cero.");
-  movement.description = cleanDescription;
+  movement.description = isSalary(movement)?"Sueldos · "+cleanDescription.replace(/^Sueldos\s*·\s*/i,""):cleanDescription;
   movement.amount = amount;
   movement.editedAt = new Date().toISOString();
   persist(); renderCash();
@@ -1538,9 +1562,9 @@ document.querySelector("#addCashMovementButton").addEventListener("click", () =>
   if (!description || !Number.isFinite(amount) || amount <= 0) return alert("Completa el concepto y un importe válido.");
   const day = getTodayCashDay();
   if (!day.opened || day.closed) return alert("La caja no está abierta.");
-  const type=document.querySelector("#cashMovementType").value,source=document.querySelector("#cashMovementSource").value;
+  const selectedType=document.querySelector("#cashMovementType").value,type=selectedType==="salary"?"expense":selectedType,source=document.querySelector("#cashMovementSource").value;
   if(type==="owner"&&source!=="cash")return alert("Un retiro debe salir de la caja.");
-  day.movements.push({id:newId(),description,amount:cents(amount),type,source,timestamp:new Date().toISOString()});
+  day.movements.push({id:newId(),description:selectedType==="salary"?"Sueldos · "+description.replace(/^Sueldos\s*·\s*/i,""):description,amount:cents(amount),type,source,timestamp:new Date().toISOString()});
   document.querySelector("#cashMovementDescription").value = "";
   document.querySelector("#cashMovementAmount").value = "";
   persist(); renderCash();
@@ -1567,7 +1591,7 @@ document.querySelector("#reopenCashButton").addEventListener("click", () => {
  document.querySelector("#cashCountedInput").value="";
  document.querySelector("#cashCountMode").value="complete";
  day.reopenedAt = new Date().toISOString();
-  importedCut=null;persist();if(!localDraftReady){restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCredits();}
+  importedCut=null;persist();if(!localDraftReady){restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCart(ultraCart);renderCredits();}
   document.querySelector("#cashCountedInput").value = "";
  renderClosingPreview();renderCashClosings();
   alert("Caja reabierta. Tus ventas y movimientos anteriores se conservaron.");
@@ -1578,13 +1602,13 @@ document.querySelector("#closeCashButton").addEventListener("click", () => {
   if(!POS.canGeneral()||POS.hasLocalPending())return alert("Hay operaciones locales pendientes o no hay conexión. Sincroniza todas las cajas antes del corte.");
   if(!confirm("¿Confirmaste que los demás celulares están sincronizados y no tienen ventas sin enviar?"))return;
   if(Object.keys(heldDrafts).length||Object.values(draftAttempts).some(Boolean))return alert("Hay borradores o cobros por verificar. Revisa antes de cerrar.");
-  if(cart.length||quickCart.length||drafts.size||creditCart.length)return alert("Termina o vacía las cuentas, fiados sin guardar y correcciones antes de cerrar.");
+  if(cart.length||quickCart.length||ultraCart.length||drafts.size||creditCart.length)return alert("Termina o vacía las cuentas, fiados sin guardar y correcciones antes de cerrar.");
   const countedRaw = document.querySelector("#cashCountedInput").value;
   if (countedRaw === "") return alert("Primero escribe cuánto efectivo contaste.");
   const counted = Number(countedRaw);
   if (!Number.isFinite(counted) || counted < 0) return alert("Escribe una cantidad válida.");
   const day=getTodayCashDay();if(!day.opened||day.closed)return alert("La caja debe estar abierta.");
-  if(cart.length||quickCart.length||drafts.size||creditCart.length)return alert("Antes de cerrar caja, termina o vacía las cuentas abiertas y los fiados sin guardar.");
+  if(cart.length||quickCart.length||ultraCart.length||drafts.size||creditCart.length)return alert("Antes de cerrar caja, termina o vacía las cuentas abiertas y los fiados sin guardar.");
   const carry=state.pendingOrders.map(o=>({id:o.id,label:o.label,date:o.date,items:o.items.map(i=>({name:i.name,price:i.price}))}));
   if(carry.length){const n=carry.reduce((sum,o)=>sum+o.items.length,0),total=carry.reduce((sum,o)=>sum+o.items.reduce((x,i)=>x+i.price,0),0);if(!confirm("Hay "+n+" bebida(s) pendientes por "+money(total)+". ¿Conservarlas para cobrar en la próxima jornada? No se sumarán a las ventas ni se volverá a descontar el inventario. Pulsa Cancelar para resolverlas antes del corte.")){switchView("pendingView");document.getElementById("pendingPanel").open=true;return;}}
   const delivery=Number(document.querySelector("#closingOwnerInput").value||0);
@@ -1630,11 +1654,11 @@ invEl("invBulkOpen").onclick=invBulkOpen;invEl("invBulkCancel").onclick=invBulkC
 initCredits();syncStockInputs();invSelect(invEl("stockProduct").value);renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();
 makeProductButtons("productGrid", "surtido", cart);
 makeProductButtons("quickSurtidoGrid", "surtido", quickCart);
-makeProductButtons("quickMacizaGrid", "maciza", quickCart);
-makeDrinkButtons("drinkGrid", quickCart);
+makeProductButtons("quickMacizaGrid", "maciza", quickCart);makeUltraProducts();
+makeDrinkButtons("drinkGrid", quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);
 makeDrinkButtons("individualDrinkGrid", cart);
 renderCart(cart);
-renderCart(quickCart);
+renderCart(quickCart);renderCart(ultraCart);
 renderRecentSale();
 renderSummary();
 renderHistory();
@@ -1646,14 +1670,14 @@ document.querySelectorAll("[data-close-dialog]").forEach(button => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
 
-for(const target of [cart,quickCart]) { const [input]=paymentNodes(target); input.addEventListener("input",()=>updatePayment(target)); const prefix=target===quickCart?"quick":"cart"; document.getElementById(prefix+"Exact").onclick=()=>{input.value=calculateCartTotal(target).toFixed(2);updatePayment(target);}; document.querySelectorAll(`[data-pay="${prefix}"]`).forEach(b=>b.onclick=()=>{input.value=b.dataset.amount;updatePayment(target);}); }
+for(const target of [cart,quickCart,ultraCart]) { const [input]=paymentNodes(target); input.addEventListener("input",()=>updatePayment(target)); const prefix=cartPrefix(target); document.getElementById(prefix+"Exact").onclick=()=>{input.value=calculateCartTotal(target).toFixed(2);updatePayment(target);}; document.querySelectorAll(`[data-pay="${prefix}"]`).forEach(b=>b.onclick=()=>{input.value=b.dataset.amount;updatePayment(target);}); }
 
 for(const id of draftIds)document.getElementById(id).addEventListener("input",()=>saveLocalDraft());
 document.getElementById("importPreparedCut").onclick=importPreparedCut;
-restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCredits();
-function renderAllCloud(){renderSummary();renderHistory();renderCash();renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();renderPriceSettings();renderCashClosings();makeProductButtons("productGrid",document.getElementById("saleType").value,cart);makeProductButtons("quickSurtidoGrid","surtido",quickCart);makeProductButtons("quickMacizaGrid","maciza",quickCart);makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("individualDrinkGrid",cart);renderCart(cart);renderCart(quickCart);}
-let renderedDay=todayKey();setInterval(()=>{if(renderedDay!==todayKey()&&!cart.length&&!quickCart.length&&!drafts.size&&!creditCart.length){renderedDay=todayKey();localDraftReady=false;restoreLocalDraft();document.getElementById("cutNoteInput").value="";document.getElementById("historyDate").value="today";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";renderAllCloud();}},15000);
-window.posUI={applyPermissions(){invUpdatePreview();invBulkStatus();const tabs=[...document.querySelectorAll(".tab")];for(const b of tabs){const allow=POS.canView(b.dataset.view);b.classList.toggle("permission-hidden",!allow);document.getElementById(b.dataset.view).classList.toggle("permission-hidden",!allow);}const active=tabs.find(b=>b.classList.contains("active"));const first=tabs.find(b=>POS.canView(b.dataset.view));if(first&&(!active||!POS.canView(active.dataset.view)))switchView(first.dataset.view);const summary=document.querySelector(".summary-grid");summary.classList.toggle("permission-hidden",!["sales","cash","history","stats"].some(POS.hasPermission));document.getElementById("salesCount").closest("article").querySelector("span").textContent=POS.hasPermission("sales")&&!["cash","history","stats"].some(POS.hasPermission)?"Mis ventas de hoy":"Ventas del negocio";document.getElementById("modeLabel").closest("article").classList.toggle("permission-hidden",!POS.hasPermission("sales"));for(const id of ["pendingPanel","recentSale"])document.getElementById(id).classList.toggle("permission-hidden",!POS.advanced());document.getElementById("resetRecordsButton").classList.toggle("permission-hidden",!POS.isAdmin());document.getElementById("restoreBackupButton").classList.toggle("permission-hidden",!POS.isAdmin());},refresh(){const old=state.cashDays[todayKey()];state=loadState();const next=state.cashDays[todayKey()];if((old?.closed&&!next?.closed)||!next){document.getElementById("cutNoteInput").value="";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";document.getElementById("cashCountMode").value="complete";}renderAllCloud();},hasDraft(){return Boolean(cart.length||quickCart.length||drafts.size||creditCart.length);},backup(){return JSON.stringify(state);}};
+restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCart(ultraCart);renderCredits();
+function renderAllCloud(){renderSummary();renderHistory();renderCash();renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();renderPriceSettings();renderCashClosings();makeProductButtons("productGrid",document.getElementById("saleType").value,cart);makeProductButtons("quickSurtidoGrid","surtido",quickCart);makeProductButtons("quickMacizaGrid","maciza",quickCart);makeUltraProducts();makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);makeDrinkButtons("individualDrinkGrid",cart);renderCart(cart);renderCart(quickCart);renderCart(ultraCart);}
+let renderedDay=todayKey();setInterval(()=>{if(renderedDay!==todayKey()&&!cart.length&&!quickCart.length&&!ultraCart.length&&!drafts.size&&!creditCart.length){renderedDay=todayKey();localDraftReady=false;restoreLocalDraft();document.getElementById("cutNoteInput").value="";document.getElementById("historyDate").value="today";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";renderAllCloud();}},15000);
+window.posUI={applyPermissions(){invUpdatePreview();invBulkStatus();const tabs=[...document.querySelectorAll(".tab")];for(const b of tabs){const allow=POS.canView(b.dataset.view);b.classList.toggle("permission-hidden",!allow);document.getElementById(b.dataset.view).classList.toggle("permission-hidden",!allow);}const active=tabs.find(b=>b.classList.contains("active"));const first=tabs.find(b=>POS.canView(b.dataset.view));if(first&&(!active||!POS.canView(active.dataset.view)))switchView(first.dataset.view);const summary=document.querySelector(".summary-grid");summary.classList.toggle("permission-hidden",!["sales","cash","history","stats"].some(POS.hasPermission));document.getElementById("salesCount").closest("article").querySelector("span").textContent=POS.hasPermission("sales")&&!["cash","history","stats"].some(POS.hasPermission)?"Mis ventas de hoy":"Ventas del negocio";document.getElementById("modeLabel").closest("article").classList.toggle("permission-hidden",!POS.hasPermission("sales"));for(const id of ["pendingPanel","recentSale"])document.getElementById(id).classList.toggle("permission-hidden",!POS.advanced());document.getElementById("resetRecordsButton").classList.toggle("permission-hidden",!POS.isAdmin());document.getElementById("restoreBackupButton").classList.toggle("permission-hidden",!POS.isAdmin());},refresh(){const old=state.cashDays[todayKey()];state=loadState();const next=state.cashDays[todayKey()];if((old?.closed&&!next?.closed)||!next){document.getElementById("cutNoteInput").value="";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";document.getElementById("cashCountMode").value="complete";}renderAllCloud();},hasDraft(){return Boolean(cart.length||quickCart.length||ultraCart.length||drafts.size||creditCart.length);},backup(){return JSON.stringify(state);}};
 }
 </script>
 
