@@ -232,6 +232,7 @@ function renderCashCounter(){
 let countReferenceDate=null,countReferenceTime=null,countExpectedEdited=false;
 
 let countDraftScope="",countPinnedRevision=null;
+function invalidateCountHandoff(){if(!workspace||!accessVerified)return;try{localStorage.removeItem("bm-cut-handoff-v1:"+workspace.id);}catch{}}
 function countNodes(){return [...document.querySelectorAll("[data-count-group]")];}
 function countDraftKey(){return session&&workspace?"bm-control-count-v1:"+workspace.id+":"+session.user.id+":"+fmtDate():"";}
 function countSave(){const key=countDraftKey();if(!key||!accessVerified||countDraftScope!==key)return false;try{const draft={v:1,date:fmtDate(),values:countNodes().map(n=>n.value),expected:el("countExpected").value,edited:countExpectedEdited,pinned:countPinnedRevision,note:el("countNote").value,snapshot:el("countSnapshot").textContent};localStorage.setItem(key,JSON.stringify(draft));el("countSaved").textContent="Conteo guardado en este dispositivo · "+new Date().toLocaleTimeString("es-MX");return true;}catch{el("countSaved").textContent="No se pudo guardar. Conserva la página abierta.";return false;}}
@@ -255,11 +256,11 @@ function updateCounterReference(data){
 }
 function resetCashCounter(){for(const n of document.querySelectorAll("[data-count-group]"))n.value="";el("countExpected").value="";countExpectedEdited=false;el("countSnapshot").textContent="Se completa automáticamente al abrir el contador con caja abierta.";renderCashCounter();}
 for(const n of document.querySelectorAll("[data-count-group],#countExpected"))n.addEventListener("input",renderCashCounter);
-el("countExpected").addEventListener("input",()=>{countExpectedEdited=true;countPinnedRevision=null;el("countSnapshot").textContent="Importe introducido manualmente; verifica que corresponda al momento del conteo.";countSave();});
-for(const n of countNodes())n.addEventListener("input",countSave);el("countNote").addEventListener("input",countSave);el("countSave").onclick=countSave;el("countPrepare").onclick=prepareControlCut;
+el("countExpected").addEventListener("input",()=>{invalidateCountHandoff();countExpectedEdited=true;countPinnedRevision=null;el("countSnapshot").textContent="Importe introducido manualmente; verifica que corresponda al momento del conteo.";countSave();});
+for(const n of countNodes())n.addEventListener("input",()=>{invalidateCountHandoff();countSave();});el("countNote").addEventListener("input",()=>{invalidateCountHandoff();countSave();});el("countSave").onclick=countSave;el("countPrepare").onclick=prepareControlCut;
 el("countTool").addEventListener("toggle",()=>{if(el("countTool").open)takeCounterReference();});
-el("countReset").onclick=()=>{if(!confirm("¿Limpiar el conteo guardado de esta jornada?"))return;resetCashCounter();countPinnedRevision=null;el("countNote").value="";takeCounterReference();countSave();};
-el("countUseCloud").onclick=()=>{if(confirm("¿Verificaste las cantidades físicas y las operaciones pendientes antes de actualizar el esperado?"))takeCounterReference(true);};
+el("countReset").onclick=()=>{if(!confirm("¿Limpiar el conteo guardado de esta jornada?"))return;invalidateCountHandoff();resetCashCounter();countPinnedRevision=null;el("countNote").value="";takeCounterReference();countSave();};
+el("countUseCloud").onclick=()=>{if(confirm("¿Verificaste las cantidades físicas y las operaciones pendientes antes de actualizar el esperado?")){invalidateCountHandoff();takeCounterReference(true);}};
 renderCashCounter();
 
 let controlHistoryKey=null;
