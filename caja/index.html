@@ -373,7 +373,7 @@ dialog form { display:grid; gap:15px; }
 <section id="inventoryView" class="view">
 <div class="section-heading"><div><p class="eyebrow">CONTROL DE EXISTENCIAS</p><h2>Inventario de bebidas</h2></div></div>
 <div class="inv-totals"><div><small>Bodega · piezas</small><strong id="invTotalW">0</strong></div><div><small>Refrigerador · piezas</small><strong id="invTotalF">0</strong></div></div>
-<p id="invNotice" class="restore-note" role="status"></p>
+<p id="invNotice" class="restore-note" role="status"></p><div class="panel cash-form-panel"><h3>Vidrio retornable · global</h3><div class="inv-totals"><div><small>Llenas</small><strong id="bmGlassFull">—</strong></div><div><small>Vacías</small><strong id="bmGlassEmpty">—</strong></div></div><p id="bmGlassStatus" class="restore-note"></p><details><summary>Contar o ajustar envases</summary><p class="restore-note">Coca, Yoli, Sidral, Fresca y Fanta de vidrio 500 ml. Las ventas, fiados y entregas pendientes suman vacíos al descontar llenas. Si se llevan la botella, marca la salida aquí; cuando regrese, registra devolución. Verifica los envases físicamente al cierre.</p><label>Movimiento<select id="bmGlassAction"><option value="count">Conteo físico global de vacíos</option><option value="out">Cliente se lleva envases</option><option value="return">Regresan envases pendientes</option><option value="loss">Vacíos rotos o perdidos</option><option value="extra">Vacíos recuperados (otros consumos)</option></select></label><label>Piezas<input id="bmGlassQty" type="number" min="0" step="1" inputmode="numeric"></label><button id="bmGlassSave" class="secondary-button" type="button">Guardar movimiento de envases</button></details></div>
 <div class="panel cash-form-panel"><div class="inv-head"><h3>Elige una bebida</h3><button type="button" class="secondary-button" id="invBulkOpen">Conteo general</button></div>
 <p class="restore-note">Toca una tarjeta para registrar movimientos. El refri reúne todos los refrigeradores. Las bebidas de terceros no forman parte de este inventario.</p>
 <div class="inv-filters"><button type="button" class="secondary-button inv-selected" data-inv-filter="all">Todas</button><button type="button" class="secondary-button" data-inv-filter="low">Refri bajo</button><button type="button" class="secondary-button" data-inv-filter="missing">Sin conteo</button></div>
@@ -383,7 +383,7 @@ dialog form { display:grid; gap:15px; }
 <select id="stockProduct" hidden aria-hidden="true" tabindex="-1"></select><select id="stockAction" hidden aria-hidden="true" tabindex="-1"><option value="count">Conteo</option><option value="purchase">Entrada a bodega</option><option value="transfer">Llenar refri</option><option value="return">Regresar a bodega</option></select>
 <div class="inv-actions"><button type="button" class="secondary-button" data-inv-op="count">Conteo / ajuste</button><button type="button" class="secondary-button" data-inv-op="purchase">+ Entrada</button><button type="button" class="secondary-button" data-inv-op="transfer">Bodega → refri</button><button type="button" class="secondary-button" data-inv-op="return">Refri → bodega</button><button type="button" class="secondary-button" data-inv-op="case">Entrada por rejas</button><button type="button" class="secondary-button" data-inv-op="free">Consumo / merma</button></div>
 <div id="invStandard"><div id="stockCountFields" class="stock-fields"><label>Bodega (piezas)<input type="number" id="stockWarehouse" min="0" step="1" inputmode="numeric"></label><label>Refri (piezas)<input type="number" id="stockFridge" min="0" step="1" inputmode="numeric"></label></div><label id="stockQtyField" class="hidden">Cantidad (piezas)<input id="stockQty" type="number" min="1" step="1" inputmode="numeric"></label><div id="invQuickQty" class="inv-quick hidden"><button type="button" data-inv-step="-1">−</button><button type="button" data-inv-qty="1">1</button><button type="button" data-inv-qty="6">6</button><button type="button" data-inv-qty="12">12</button><button type="button" data-inv-qty="24">24</button><button type="button" data-inv-step="1">+</button></div><p id="invPreview" class="inv-preview restore-note" role="status"></p><button id="stockSave" class="primary-button" type="button">Guardar movimiento</button></div>
-<div id="invCase" class="hidden"><select id="caseProduct" hidden aria-hidden="true" tabindex="-1"></select><div class="inv-filters"><button type="button" class="secondary-button" data-inv-case="single">Bebida seleccionada</button><button type="button" class="secondary-button" data-inv-case="mix500">Vidrio multisabor</button></div><label>Rejas<input id="caseQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label><p id="casePreview" class="inv-preview restore-note"></p><button type="button" class="primary-button" id="caseSave">Agregar a bodega</button></div>
+<div id="invCase" class="hidden"><select id="caseProduct" hidden aria-hidden="true" tabindex="-1"></select><div class="inv-filters"><button type="button" class="secondary-button" data-inv-case="single">Bebida seleccionada</button><button type="button" class="secondary-button" data-inv-case="mix500">Vidrio multisabor</button></div><label>Rejas<input id="caseQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label><details><summary>Pago y envases (opcional)</summary><label>Costo real por reja ($)<input id="bmCasePrice" type="number" min=".01" step=".01" inputmode="decimal" placeholder="Sin registrar costo"></label><label><input id="bmCaseExpense" type="checkbox"> Registrar gasto nuevo junto con la entrada</label><label>Origen de pago<select id="bmCaseSource"><option value="cash">Desde caja</option><option value="external">Fuera de caja</option></select></label><label id="bmCaseExchangeRow"><input id="bmCaseExchange" type="checkbox"> Entregar los vacíos al proveedor</label><p class="restore-note">Si el gasto ya está registrado, no actives el gasto nuevo. Si no hay canje, confirma si el precio incluye nuevos envases. El gasto nuevo exige administrador y jornada abierta.</p></details><p id="casePreview" class="inv-preview restore-note"></p><button type="button" class="primary-button" id="caseSave">Agregar a bodega</button></div>
 <div id="invFree" class="hidden"><select id="freeProduct" hidden aria-hidden="true" tabindex="-1"></select><label>Cantidad<input id="freeQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label><div class="inv-filters"><button type="button" data-inv-free-qty="1" class="secondary-button">1</button><button type="button" data-inv-free-qty="6" class="secondary-button">6</button><button type="button" data-inv-free-qty="12" class="secondary-button">12</button></div><label>Motivo<select id="freeReason"><option>Consumo familiar</option><option>Consumo de empleado</option><option>Cortesía a locatario</option><option>Cortesía a cliente</option><option>Merma / daño</option></select></label><select id="freeSource" hidden aria-hidden="true" tabindex="-1"><option value="fridge">Refrigerador</option><option value="warehouse">Bodega</option></select><div class="inv-filters"><button type="button" class="secondary-button" data-inv-source="fridge">Desde refri</button><button type="button" class="secondary-button" data-inv-source="warehouse">Desde bodega</button></div><p id="invFreePreview" class="inv-preview restore-note"></p><button type="button" class="secondary-button" id="freeSave">Registrar salida sin cobro</button></div>
 <p class="restore-note">El inventario no registra gastos automáticamente. Registra las compras pagadas en Caja.</p></div>
 <div class="panel cash-form-panel hidden" id="invBulk"><div class="inv-head"><h3>Conteo general</h3><button type="button" class="secondary-button" id="invBulkCancel">Cancelar</button></div><p class="restore-note">Corrige solo las cantidades que contaste. Los productos aún sin conteo pueden quedar con ambos campos vacíos. Escribe 0 si no hay piezas.</p><div class="inv-count-table" id="invBulkRows"></div><p id="invBulkNotice" class="restore-note" role="status"></p><button type="button" class="primary-button" id="invBulkSave">Guardar conteo completo</button></div>
@@ -561,6 +561,24 @@ const drinkProducts = [
 drinkProducts.push({id:"hielo",name:"Vaso de hielo",price:10,thirdParty:true});
 const isSoda = p => /^(coca|zero|sidral|yoli|fresca|fanta)/.test(p.id);
 const defaultDrinkPrices = Object.fromEntries(drinkProducts.map(product => [product.id, product.price]));
+
+const BM_GLASS=["coca500","yoli500","sidral500","fresca500","fanta500"];
+const BM_PACKS={agua500:[24,null],agua1l:[12,null],coca400:[12,226],coca500:[24,328],coca600:[24,472],zero500:[24,null],zero600:[12,224],sidral500:[24,328],sidral600:[12,205],yoli500:[24,328],yoli600:[12,205],fresca500:[24,328],fresca600:[12,205],fanta500:[24,328],fanta600:[12,205],mix500:[24,328]};
+function bmGlassCount(data){
+ let empty=null,out=0,late=0,baseline="",recent=0;
+ for(const m of data?.stockLog||[]){
+  if(m.id==="bm-envases500"&&m.env){const a=m.env;if(a.kind==="count"&&Number.isSafeInteger(a.qty)&&a.qty>=0){empty=a.qty;recent=0;baseline=m.timestamp||"";late=0;}else if(Number.isSafeInteger(a.empty)&&Number.isSafeInteger(a.out)){if(empty!==null)empty+=a.empty;else recent+=a.empty;out+=a.out;}continue;}
+  if(!BM_GLASS.includes(m.id))continue;
+  const label=String(m.label||"");
+  if(!/^(Venta(?: cancelada)?|Corrección de venta|Fiado ·|Entrega pendiente ·|Devolución sin abrir)/i.test(label))continue;
+  if(baseline&&m.timestamp&&m.timestamp<baseline){late++;continue;}
+  const q=-(Number(m.warehouse||0)+Number(m.fridge||0));if(Number.isSafeInteger(q)){if(empty===null)recent+=q;else empty+=q;}
+ }
+ const known=BM_GLASS.filter(id=>data?.inventory?.[id]),full=known.reduce((n,id)=>n+Number(data.inventory[id].warehouse||0)+Number(data.inventory[id].fridge||0),0);
+ return {empty,out,full,known:known.length,late,recent};
+}
+function bmPack(data,id){const b=BM_PACKS[id]||[null,null];for(let i=(data?.stockLog||[]).length-1;i>=0;i--){const p=data.stockLog[i]?.purchase;if(p?.pack===id&&Number.isFinite(p.unitCase)&&p.unitCase>0&&Number.isSafeInteger(p.pieces)&&p.pieces>0)return [p.pieces,p.unitCase];}return b;}
+
 
 let state = loadState();
 const drafts=new Map();
@@ -1304,12 +1322,19 @@ function caseOptions(){
  return [...map,{id:"mix500",label:"Vidrio multisabor",counts:{sidral500:6,yoli500:6,fanta500:6,fresca500:6}}];
 }
 function caseSelection(){const option=caseOptions().find(p=>p.id===document.getElementById("caseProduct").value),n=Number(document.getElementById("caseQty").value);return {option,n};}
-function previewCase(){const {option,n}=caseSelection();document.getElementById("casePreview").textContent=option&&Number.isSafeInteger(n)&&n>0?Object.entries(option.counts).map(([id,q])=>stockName(id)+": +"+q*n).join(" · "):"Elige presentación y número de rejas.";}
+function previewCase(){const {option,n}=caseSelection();const field=document.getElementById("bmCasePrice"),key=option?.id||"";if(field.dataset.pack!==key){field.dataset.pack=key;field.value=bmPack(state,key)[1]??"";document.getElementById("bmCaseExpense").checked=false;document.getElementById("bmCaseExchange").checked=false;}document.getElementById("bmCaseExchangeRow").hidden=!(key==="mix500"||BM_GLASS.includes(key));document.getElementById("casePreview").textContent=option&&Number.isSafeInteger(n)&&n>0?Object.entries(option.counts).map(([id,q])=>stockName(id)+": +"+q*n).join(" · "):"Elige presentación y número de rejas.";}
 function saveCase(){
  const {option,n}=caseSelection();if(!option||!Number.isSafeInteger(n)||n<1||n>10000)return alert("Cantidad de rejas inválida.");
  const missing=Object.keys(option.counts).filter(id=>!state.inventory[id]);if(missing.length)return alert("Primero registra el conteo inicial de "+missing.map(stockName).join(", ")+".");
+ const priceRaw=invEl("bmCasePrice").value,price=priceRaw===""?null:Number(priceRaw),expense=invEl("bmCaseExpense").checked,source=invEl("bmCaseSource").value,exchange=!invEl("bmCaseExchangeRow").hidden&&invEl("bmCaseExchange").checked,pieces=Object.values(option.counts).reduce((a,b)=>a+b,0),total=price===null?null:cents(price*n),day=getTodayCashDay();
+ if(price!==null&&(!Number.isFinite(price)||price<=0||price>100000||cents(price)!==price))return alert("Costo por reja inválido.");if(expense&&(!POS.isAdmin()||!POS.hasPermission("cash")||!day.opened||day.closed||total===null||source==="cash"&&cashTotals(day).expected<total))return alert("Para guardar un gasto nuevo necesitas administrador, caja abierta, costo válido y saldo suficiente.");
+ const glass=bmGlassCount(state);if(exchange&&(glass.empty===null||glass.empty<pieces*n))return alert("Verifica el conteo global y que alcancen los envases vacíos.");
+ if((expense||exchange)&&!confirm("¿Confirmar entrada de "+pieces*n+" bebidas"+(expense?" y gasto nuevo de "+money(total):" sin gasto nuevo")+(exchange?" y entregar "+pieces*n+" vacíos":"")+"?"))return;
+ if(exchange)bmEnvLog("Canje con proveedor",{kind:"exchange",empty:-pieces*n,out:0});
+ if(price!==null){logStock("bm-compra","Costo de compra · "+option.label,0,0);state.stockLog.at(-1).purchase={pack:option.id,pieces,unitCase:price,cases:n,total,expense};}
+ if(expense)day.movements.push({id:newId(),description:"Bebidas · "+n+" reja(s) "+option.label,amount:total,type:"expense",source,timestamp:new Date().toISOString()});
  for(const [id,q] of Object.entries(option.counts)){state.inventory[id].warehouse+=q*n;logStock(id,"Entrada por rejas · "+option.label,q*n,0);}
- persist();syncStockInputs();
+ persist();invEl("bmCaseExpense").checked=false;invEl("bmCaseExchange").checked=false;syncStockInputs();
 }
 function freeStock(){
  const id=document.getElementById("freeProduct").value,n=Number(document.getElementById("freeQty").value),reason=document.getElementById("freeReason").value,source=document.getElementById("freeSource").value,stock=state.inventory[id];
@@ -1317,7 +1342,25 @@ function freeStock(){
  stock[source]-=n;logStock(id,reason,source==="warehouse"?-n:0,source==="fridge"?-n:0);persist();syncStockInputs();
 }
 function stockCatalog(){return drinkProducts.filter(p=>!p.thirdParty);}
-function stockName(id){return stockCatalog().find(p=>p.id===id)?.name||id;}
+
+function bmEnvLog(label,env){logStock("bm-envases500",label,0,0);state.stockLog.at(-1).env=env;}
+function bmRenderGlass(){
+ const g=bmGlassCount(state);invEl("bmGlassFull").textContent=g.known?g.full:"—";invEl("bmGlassEmpty").textContent=g.empty===null?"Sin conteo":g.empty;
+ invEl("bmGlassStatus").textContent=g.known+" de 5 bebidas con conteo · "+g.out+" por regresar · "+(g.empty===null?"Registra primero los vacíos físicos. Desde ahora: "+g.recent+" salidas netas de vidrio.":g.empty<0||g.out<0||g.late?"Revisar conteo físico; hubo diferencias o registros tardíos.":Math.floor(g.empty/24)+" cajas completas por envases + "+g.empty%24+" sueltos.")+" No confirma rejas físicas.";
+}
+function bmSaveGlass(){
+ if(!invCanWrite()||POS.hasLocalPending())return alert("Necesitas inventario sincronizado.");
+ const k=invEl("bmGlassAction").value,raw=invEl("bmGlassQty").value,q=Number(raw),g=bmGlassCount(state);
+ if(raw===""||!Number.isSafeInteger(q)||q<0||q>100000||k!=="count"&&q===0)return alert("Cantidad inválida.");
+ if(k!=="count"&&g.empty===null)return alert("Registra primero el conteo físico global.");
+ if((k==="out"||k==="loss")&&q>g.empty||k==="return"&&q>g.out)return alert("No hay suficientes envases en ese grupo.");
+ const delta={out:[-q,q],return:[q,-q],loss:[-q,0],extra:[q,0]},labels={out:"Cliente se lleva envases",return:"Regreso de envases pendientes",loss:"Baja de vacíos",extra:"Recuperación de otros envases"};
+ if(!confirm("¿Guardar "+q+" envases · "+(k==="count"?"conteo global":labels[k])+"? No cambia el efectivo."))return;
+ const before=JSON.stringify(state);try{if(k==="count")bmEnvLog("Conteo físico de vacíos",{kind:k,qty:q});else bmEnvLog(labels[k],{kind:k,empty:delta[k][0],out:delta[k][1]});persist();invEl("bmGlassQty").value="";}catch(e){if(POS.read()!==JSON.stringify(state))state=JSON.parse(before);renderAllCloud();alert("No se confirmó. Revisa antes de repetir.");}
+}
+document.getElementById("bmGlassSave").onclick=bmSaveGlass;
+
+function stockName(id){return id==="bm-envases500"?"Envases de vidrio":id==="bm-compra"?"Compra de bebidas":stockCatalog().find(p=>p.id===id)?.name||id;}
 function logStock(id,label,warehouse,fridge){state.stockLog.push({id,label:getTodayCashDay().closed?label+" · después del corte":label,warehouse,fridge,date:todayKey(),timestamp:new Date().toISOString()});}
 function planStockSale(sale){const deductions={},short=[];for(const item of sale.items){if(item.category==="drink"&&state.inventory[item.productId])deductions[item.productId]=(deductions[item.productId]||0)+1;}for(const [id,n] of Object.entries(deductions))if(state.inventory[id].fridge<n)short.push(stockName(id));return {deductions,short};}
 
@@ -1341,7 +1384,7 @@ if(!changes.length)return alert("No hay cambios que guardar.");if(!confirm("¿Gu
 function invRun(fn){if(!invCanWrite())return;if(invOp==="count"&&invCountBase!==invFingerprint(invEl("stockProduct").value))return alert("Las existencias cambiaron. Vuelve a seleccionar la bebida.");const before=JSON.stringify(state);try{fn();}catch(e){if(POS.read()!==JSON.stringify(state))state=JSON.parse(before);renderAllCloud();alert("No se confirmó el movimiento. Revisa el estado antes de repetirlo.");}invUpdatePreview();invBulkStatus();}
 
 function renderInventory(){
- const list=document.getElementById("stockList");if(!list)return;
+ const list=document.getElementById("stockList");if(!list)return;bmRenderGlass();
  const all=stockCatalog(),selected=invEl("stockProduct").value,search=invEl("invSearch").value.trim().toLowerCase();const filtered=all.filter(p=>{const n=state.inventory[p.id];return (!search||(p.name+" "+p.id).toLowerCase().includes(search))&&(invFilter==="all"||invFilter==="low"&&n&&n.fridge<=3||invFilter==="missing"&&!n);});const known=all.filter(p=>state.inventory[p.id]);invEl("invTotalW").textContent=known.reduce((n,p)=>n+state.inventory[p.id].warehouse,0);invEl("invTotalF").textContent=known.reduce((n,p)=>n+state.inventory[p.id].fridge,0);invEl("invNotice").textContent=(getTodayCashDay().closed?"Caja cerrada · inventario disponible, sin afectar el corte. ":"")+(all.length-known.length)+" presentación(es) sin conteo · "+known.filter(p=>state.inventory[p.id].fridge<=3).length+" con refri bajo (3 piezas o menos).";list.innerHTML=filtered.map(p=>{const n=state.inventory[p.id];return '<button type="button" data-inv-product="'+p.id+'" aria-pressed="'+String(selected===p.id)+'" class="inv-product'+(selected===p.id?' inv-selected':'')+'"'+drinkAccentAttr(p.id)+'><strong>'+drinkDot(p.id)+escapeHtml(pendingShortName(p))+'</strong><small>'+(n?(n.fridge<=3?"Refri bajo":"Registrado"):"Sin conteo inicial")+'</small><div class="inv-amounts"><span><small>Bodega</small><b>'+(n?n.warehouse:"—")+'</b></span><span><small>Refri</small><b class="'+(n&&n.fridge<=3?"stock-low":"")+'">'+(n?n.fridge:"—")+'</b></span></div></button>';}).join("")||'<p class="empty-state">No hay bebidas con este filtro.</p>';for(const b of document.querySelectorAll("[data-inv-filter]"))b.classList.toggle("inv-selected",b.dataset.invFilter===invFilter);invUpdatePreview();invBulkStatus();
  document.getElementById("stockLog").innerHTML=state.stockLog.filter(m=>m.date===todayKey()).slice(-30).reverse().map(m=>'<div class="stat-line"><span>'+escapeHtml(stockName(m.id))+'<small style="display:block">'+escapeHtml(m.label)+' · '+escapeHtml(m.date)+'</small></span><span>B '+(m.warehouse>0?"+":"")+m.warehouse+' / R '+(m.fridge>0?"+":"")+m.fridge+'</span></div>').join("")||'<p class="empty-state">Sin movimientos de inventario.</p>';
 }
