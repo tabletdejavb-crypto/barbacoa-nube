@@ -482,7 +482,7 @@ const POS=(()=>{
  const c=record?.lastConfirmed;el("posReceipt").textContent=c?"Último cobro confirmado en nube: $"+Number(c.total).toFixed(2)+" · #"+String(c.id).slice(0,8):"";
  el("posRetry").disabled=busy||!sessionValid();
  }
- function mode(){el("bmPayrollButton").hidden=!(sessionValid()&&["JAVB","JEFA"].includes(session?.alias));el("bmPayrollButton").disabled=!writable()||busy;queueStatus();shell.inert=!sessionValid()||blocked||!!record?.dirty||(!verified&&!canSell());restrict();
+ function mode(){el("bmPayrollButton").hidden=!(sessionValid()&&["JAVB","JEFA"].includes(session?.alias));el("bmPayrollButton").disabled=!writable();queueStatus();shell.inert=!sessionValid()||blocked||!!record?.dirty||(!verified&&!canSell());restrict();
  document.body.classList.remove("pos-viewer");el("posWho").textContent=session?session.alias+" · "+(session.role==="admin"?"Administrador":"Cajero"):"";
  for(const id of ["posClaim","posRelease","posRecover"])el(id).hidden=true;
  el("posBackup").hidden=!(full()&&(record?.raw||remote?.data))&&!(sameScope()&&queued());
