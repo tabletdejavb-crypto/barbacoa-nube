@@ -201,7 +201,7 @@ dialog form { display:grid; gap:15px; }
 <script>(function(){var hidden=true;try{hidden=localStorage.getItem("bm-visual-privacy-v1")!=="0";}catch(e){}document.documentElement.classList.toggle("bm-private",hidden);})();</script>
 </head>
 <body>
-<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.0</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal hasta 1 hora, sin superar el fin del acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
+<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.3</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal hasta 1 hora, sin superar el fin del acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
 <section id="posBar" hidden><strong id="posWho"></strong><small id="posStatus" role="status">Conectando…</small><div class="posButtons"><button class="secondary-button" id="posClaim" hidden>Tomar caja</button><button class="secondary-button" id="posRelease" hidden>Entregar caja</button><button class="secondary-button" id="posRecover" hidden>Liberar turno (admin)</button><button class="secondary-button" id="posRetry" type="button">Sincronizar ahora</button><button class="secondary-button" id="posBackup" hidden>Respaldo</button><button class="secondary-button" id="bmPayrollButton" type="button" hidden>Nómina</button><button class="secondary-button" id="posExit">Salir</button></div><small id="posReceipt" role="status" style="display:block;margin-top:6px"></small><details id="posQueueDetails" hidden style="margin-top:8px"><summary id="posQueueCount">Ventas pendientes</summary><div id="posQueueList"></div><p class="restore-note">No vuelvas a cobrar una venta pendiente. Reintenta la sincronización; si sigue rechazada, descarga el respaldo para revisar.</p></details></section>
   <div class="app-shell" hidden>
     <header class="topbar">
@@ -221,7 +221,7 @@ dialog form { display:grid; gap:15px; }
         </article>
         <article class="summary-card">
           <span>Modo de registro</span>
-          <strong id="modeLabel">Individual</strong>
+          <strong id="modeLabel">Cuenta 1</strong>
           <small>Todos los modos comparten historial</small>
         </article>
       </section>
@@ -243,37 +243,30 @@ dialog form { display:grid; gap:15px; }
         </div>
         <div class="sale-mode-sticky" id="saleModeSticky">
           <div class="mode-switch" role="group" aria-label="Cambiar cuenta de venta">
-            <button type="button" class="mode-button active" data-mode="individual" aria-pressed="true">Individual</button>
-            <button type="button" class="mode-button" data-mode="quick" aria-pressed="false">Rápido</button><button type="button" class="mode-button" data-mode="ultra" aria-pressed="false">Ultra rápido</button>
+            <button type="button" class="mode-button active" data-mode="individual" aria-pressed="true">Cuenta 1</button>
+            <button type="button" class="mode-button" data-mode="quick" aria-pressed="false">Cuenta 2</button><button type="button" class="mode-button" data-mode="ultra" aria-pressed="false">Cuenta 3</button>
           </div>
         </div>
 
         
         <div id="individualPanel" class="panel">
-          <div class="field-row">
-            <label for="saleType">Tipo de barbacoa</label>
-            <select id="saleType">
-              <option value="surtido">Surtido</option>
-              <option value="maciza">Maciza</option>
-            </select>
-          </div>
-          <div class="product-grid" id="productGrid"></div>
+          <div id="productGrid" class="ultra-meat-grid"></div>
           <details class="drink-fold"><summary>Refrescos y bebidas <span>Ver catálogo</span></summary><div class="drink-fold-body">
           <div class="mode-switch drink-switch" aria-label="Tipo de cliente"><button type="button" class="drink-mode-button active" data-drink-grid="individualDrinkGrid" data-drink-mode="cliente" aria-pressed="true">Cliente</button><button type="button" class="drink-mode-button" data-drink-grid="individualDrinkGrid" data-drink-mode="locatario" aria-pressed="false">Locatario · $20/$25</button></div><div class="product-grid" id="individualDrinkGrid"></div></div></details>
           <div class="custom-row">
-            <button class="secondary-button" id="customSaleButton">+ Venta personalizada</button>
+            <button class="secondary-button" id="customSaleButton">+ Producto personalizado</button>
             <button class="secondary-button" id="tortillaButton">+ Tortillas de mano</button>
           </div>
           <div class="cart panel-inset" id="individualAccount">
             <div class="cart-heading">
-              <h3>Cuenta actual</h3>
+              <h3>Cuenta 1</h3>
               <button class="text-button" id="clearCartButton">Vaciar</button>
             </div>
             <p id="cartDraftNote" class="draft-note hidden"></p><div id="cartItems" class="cart-items">
               <p class="empty-state">Todavía no agregas productos.</p>
             </div>
             <div class="cart-total">
-              <span>Total</span>
+              <span>Total a cobrar</span>
               <strong id="cartTotal">$0.00</strong>
             </div>
             <div class="payment"><label>Efectivo recibido ($)<input id="cartReceived" type="number" min="0" step="0.01" inputmode="decimal"></label><div class="pay-buttons"><button type="button" class="secondary-button" data-pay="cart" data-amount="100">$100</button><button type="button" class="secondary-button" data-pay="cart" data-amount="200">$200</button><button type="button" class="secondary-button" data-pay="cart" data-amount="500">$500</button><button type="button" class="secondary-button" data-pay="cart" data-amount="1000">$1000</button></div><button type="button" class="secondary-button" id="cartExact">Pago exacto</button><strong class="change-big" id="cartChange"></strong><div class="smart-change hidden" id="cartSuggestion"><p id="cartSuggestionText"></p><button type="button" class="secondary-button" id="cartSuggestionAdd"></button></div></div><button class="primary-button" id="saveSaleButton" disabled>Registrar cobro</button>
@@ -281,14 +274,7 @@ dialog form { display:grid; gap:15px; }
         </div>
 
         <div id="quickPanel" class="panel hidden">
-          <div class="notice">
-            <strong>Modo rápido · Pedido completo</strong>
-            <p>Agrega en cualquier orden surtido, maciza, tacos, refrescos y bebidas. Todo queda en una sola cuenta.</p>
-          </div>
-          <h3 class="catalog-heading meat-heading drink-accent" style="--drink-color:#E8C177"><span class="drink-dot" aria-hidden="true"></span>Surtido</h3>
-          <div class="product-grid" id="quickSurtidoGrid"></div>
-          <h3 class="catalog-heading meat-heading drink-accent" style="--drink-color:#899BFF"><span class="drink-dot" aria-hidden="true"></span>Maciza</h3>
-          <div class="product-grid" id="quickMacizaGrid"></div>
+          <div id="quickSurtidoGrid" class="ultra-meat-grid"></div>
           <details class="drink-fold"><summary>Refrescos y bebidas <span>Ver catálogo</span></summary><div class="drink-fold-body">
           <div class="mode-switch drink-switch" aria-label="Tipo de cliente"><button type="button" class="drink-mode-button active" data-drink-grid="drinkGrid" data-drink-mode="cliente" aria-pressed="true">Cliente</button><button type="button" class="drink-mode-button" data-drink-grid="drinkGrid" data-drink-mode="locatario" aria-pressed="false">Locatario · $20/$25</button></div><div class="product-grid" id="drinkGrid"></div></div></details>
           <div class="custom-row">
@@ -297,7 +283,7 @@ dialog form { display:grid; gap:15px; }
           </div>
           <div class="cart panel-inset" id="quickAccount">
             <div class="cart-heading">
-              <h3>Cuenta actual</h3>
+              <h3>Cuenta 2</h3>
               <button class="text-button" id="clearQuickButton">Vaciar</button>
             </div>
             <p id="quickDraftNote" class="draft-note hidden"></p><div id="quickItems" class="cart-items"><p class="empty-state">Agrega productos de cualquier grupo.</p></div>
@@ -306,7 +292,7 @@ dialog form { display:grid; gap:15px; }
           </div>
         </div>
 <div id="ultraPanel" class="panel hidden">
-          <div class="notice"><strong>Ultra rápido · Tercera cuenta independiente</strong><p>Elige surtido o maciza en la misma fila. Las otras cuentas se conservan.</p></div><div id="ultraMeatGrid" class="ultra-meat-grid"></div>
+          <div id="ultraMeatGrid" class="ultra-meat-grid"></div>
           <details class="drink-fold"><summary>Refrescos y bebidas <span>Ver catálogo</span></summary><div class="drink-fold-body">
           <div class="mode-switch drink-switch" aria-label="Tipo de cliente"><button type="button" class="drink-mode-button active" data-drink-grid="ultraDrinkGrid" data-drink-mode="cliente" aria-pressed="true">Cliente</button><button type="button" class="drink-mode-button" data-drink-grid="ultraDrinkGrid" data-drink-mode="locatario" aria-pressed="false">Locatario · $20/$25</button></div><div class="product-grid" id="ultraDrinkGrid"></div></div></details>
           <div class="custom-row">
@@ -315,7 +301,7 @@ dialog form { display:grid; gap:15px; }
           </div>
           <div class="cart panel-inset" id="ultraAccount">
             <div class="cart-heading">
-              <h3>Cuenta actual</h3>
+              <h3>Cuenta 3</h3>
               <button class="text-button" id="clearUltraButton">Vaciar</button>
             </div>
             <p id="ultraDraftNote" class="draft-note hidden"></p><div id="ultraItems" class="cart-items"><p class="empty-state">Agrega productos de cualquier grupo.</p></div>
@@ -329,7 +315,7 @@ dialog form { display:grid; gap:15px; }
         <div class="section-heading"><div><p class="eyebrow">CONTROL DEL EFECTIVO</p><h2>Caja y corte diario</h2></div><button class="secondary-button" id="backupDataButton" type="button">Descargar respaldo</button></div><div class="panel cash-form-panel"><button class="secondary-button" type="button" id="restoreBackupButton">Restaurar respaldo JSON</button><input id="restoreBackupInput" class="hidden" type="file" accept=".json,application/json"><p class="restore-note">Restaurar reemplaza los registros actuales. Descarga primero un respaldo nuevo y guárdalo fuera del navegador.</p></div>
         <div id="sisterTodayPanel" class="panel cash-form-panel"><h3>Ventas de Yoselin · Hoy</h3><div id="sisterSummary"></div></div><div id="cashOpenPanel" class="panel">
           <div class="notice"><strong id="openingTitle">Inicio del día</strong><p id="openingNote">Registra cuánto efectivo dejas como fondo inicial. El fondo no cuenta como venta ni ganancia.</p></div>
-          <label>Fondo inicial ($) · billetes y monedas propias<input id="openingCashInput" type="number" min="0" step="0.01" value="7500" inputmode="decimal"></label>
+          <label>Billetes de cambio ($)<input id="openingCashInput" type="number" min="0" step="0.01" placeholder="Ej. 7580" inputmode="decimal"></label><label>Marimba ($)<input id="openingMarimbaInput" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label><label>Monedas sueltas propias ($)<input id="openingLooseInput" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label><p class="notice">Fondo inicial total: <strong id="openingTotalPreview" aria-live="polite">—</strong><br><small>Escribe importes separados, sin duplicar monedas ni incluir dinero ajeno. Si no hay billetes, escribe 0.</small></p>
           <button class="primary-button" id="openCashButton">Abrir caja</button>
         </div>
         <div id="cashFinishedPanel" class="panel hidden"><h3>Jornada terminada ✓</h3><p id="finishedCashNote"></p><p class="notice">Tus ventas, gastos, retiros y movimientos se conservan en Historial. La próxima fecha podrás abrir una caja nueva, con un fondo inicial nuevo. No necesitas reabrir esta jornada.</p><p id="finishedPendingNote"></p><button id="finishedHistoryButton" type="button" class="secondary-button">Consultar jornada archivada</button></div><div id="cashActivePanel" class="hidden">
@@ -347,7 +333,7 @@ dialog form { display:grid; gap:15px; }
             <h3>Registrar movimiento</h3>
             <label>Concepto<input id="cashMovementDescription" maxlength="80" placeholder="Ej. carbón, refrescos, pago de jamaica"></label>
             <label>Importe ($)<input id="cashMovementAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-            <label>Tipo de movimiento<select id="cashMovementType"><option value="expense">Gasto del negocio</option><option value="salary">Sueldos</option><option value="sister">Entrega a Yoselin</option><option value="thirdParty">Liquidación de dinero de tercero</option><option value="owner">Retiro / entrega a mamá</option></select></label>
+            <label>Tipo de movimiento<select id="cashMovementType"><option value="expense" selected>Gasto del negocio</option><option value="" disabled hidden>Selecciona un tipo de movimiento</option><option value="salary">Sueldos</option><option value="sister">Entrega a Yoselin</option><option value="thirdParty">Liquidación de dinero de tercero</option><option value="owner">Retiro / entrega a mamá</option></select></label>
             <label>¿De dónde salió el dinero?<select id="cashMovementSource"><option value="cash">De la caja</option><option value="external">Dinero externo (no afecta caja)</option></select></label>
             <button class="secondary-button" id="addCashMovementButton">Guardar movimiento</button><button type="button" class="secondary-button" id="importControlExpense">Cargar gasto de BM Control</button>
           </div>
@@ -417,7 +403,7 @@ dialog form { display:grid; gap:15px; }
 <section id="pendingView" class="view"><div class="section-heading"><div><p class="eyebrow">CUENTAS POR COBRAR</p><h2>Pendientes</h2></div></div><div id="creditModule" class="panel"><h3>Fiados de clientes</h3><p class="restore-note">Se descuentan las bebidas al entregar. El efectivo entra únicamente al recibir un abono. Usa la versión actualizada de BM Caja en todos los dispositivos. Requiere conexión y todos los permisos.</p><small>Saldo total por cobrar</small><div class="credit-hero" id="creditBalance">—</div><button class="primary-button" type="button" id="creditNew">+ Nuevo fiado</button><p id="creditStatus" class="restore-note" role="status"></p><div id="creditEditor" class="credit-editor hidden"><label>Nombre o apodo<input id="creditName" maxlength="60" placeholder="Nombre del cliente"></label><label>Autorizado por<select id="creditAuth"><option>Mamá</option><option>Yo</option><option>Otro</option></select></label><label>Fecha estimada de pago<select id="creditDueMode"><option value="unknown">Sin fecha definida / no se sabe</option><option value="date">Elegir fecha aproximada</option></select></label><label id="creditDueRow" class="hidden">Fecha aproximada<input type="date" id="creditDue"></label><h3 class="catalog-heading meat-heading" style="color:#e8c177">Surtido</h3><div class="credit-grid" id="creditSurtido"></div><h3 class="catalog-heading meat-heading" style="color:#899bff">Maciza</h3><div class="credit-grid" id="creditMaciza"></div><details class="drink-fold" open><summary>Refrescos y bebidas</summary><div class="credit-grid" id="creditDrinks"></div></details><div class="credit-actions"><button type="button" class="secondary-button" id="creditCustom">+ Pedido personalizado</button><button type="button" class="secondary-button" id="creditTortillas">+ Tortillas de mano</button></div><div id="creditCustomPane" class="hidden"><label>Descripción<input id="creditCustomName" maxlength="60" placeholder="Ej. 300 g surtido"></label><label>Importe ($)<input id="creditCustomPrice" type="number" min="0.01" step="0.01" inputmode="decimal"></label><div class="credit-actions"><button id="creditCustomAdd" type="button" class="secondary-button">Agregar</button><button id="creditCustomCancel" type="button" class="secondary-button">Cancelar</button></div></div><div id="creditTortillaPane" class="credit-actions hidden"><button id="creditTortillaOrder" type="button" class="secondary-button">Orden (3) · $10</button><button id="creditTortillaSingle" type="button" class="secondary-button">Suelta · $4</button></div><h3>Cuenta pendiente</h3><div id="creditCart"></div><div class="credit-line"><strong>Total a fiar</strong><strong id="creditTotal">$0.00</strong></div><p class="restore-note">Solo agrega bebidas que no estén ya registradas como entregas pendientes. No registres el mismo pedido dos veces.</p><button id="creditSave" type="button" class="primary-button">Guardar fiado</button><button id="creditCancel" type="button" class="secondary-button">Cancelar borrador</button></div><h3>Fiados activos</h3><div id="creditActive"></div><details class="day-records"><summary>Fiados liquidados</summary><div id="creditPaid"></div></details></div><details class="panel cash-form-panel day-records" id="pendingPanel"><summary>Bebidas entregadas · Clientes y locatarios <span id="pendingBadge"></span></summary><p class="restore-note">Cada toque registra una pieza entregada. Al cobrar, selecciona solo las bebidas de ese cliente.</p><div class="mode-switch pending-switch"><button type="button" id="pendingClient" class="secondary-button active" aria-pressed="true">Cliente</button><button type="button" id="pendingLocal" class="secondary-button" aria-pressed="false">Locatario</button></div><label id="pendingNameRow" class="hidden">Nombre del locatario<input id="pendingName" maxlength="40" placeholder="Nombre"></label><div id="pendingProducts" class="pending-products"></div><p id="pendingFeedback" class="draft-note" aria-live="polite"></p><h3>Piezas por cobrar</h3><p class="restore-note">Marca una pieza por cada bebida que corresponda a la cuenta. Comprueba el pedido con el cliente.</p><div id="pendingList"></div><div id="pendingSelection" class="pending-selection hidden"><strong id="pendingSelectedTotal"></strong><button type="button" class="primary-button" id="pendingCheckoutSelected">Cargar bebidas y agregar comida</button><button type="button" class="secondary-button" id="pendingClearSelection">Quitar selección</button></div></details></section>
     </main>
     <aside id="floatingAccount" class="floating-account" aria-label="Resumen de la cuenta"><div class="floating-copy"><small id="floatingCount">Cuenta actual · 0 productos</small><strong id="floatingTotal" aria-live="polite">$0.00</strong><small id="floatingLast"></small></div><button type="button" id="jumpAccount" class="primary-button">Ver cuenta</button></aside>
-    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.0 · Nómina rápida</span></footer>
+    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.3 · Nómina rápida</span></footer>
   </div>
 
 <dialog id="bmPayrollDialog"><div class="dialog-heading"><h2>Nómina de hoy</h2><button type="button" class="icon-button" id="bmPayrollClose" aria-label="Cerrar">✕</button></div><p id="bmPayrollStatus" class="notice" role="status"></p><div id="bmPayrollRows"></div><p id="bmPayrollTotal" class="payroll-money"></p><button type="button" class="secondary-button" id="bmPayrollReload">Consultar / actualizar</button><p class="restore-note">Registra únicamente dinero que ya entregaste. Necesita conexión. Los pagos anteriores reconocidos no se descuentan de nuevo.</p></dialog>
@@ -700,38 +686,14 @@ function renderSummary() {
   const thirdParty = sales.reduce((sum, sale) => sum + (sale.thirdPartyTotal || 0), 0);
   document.querySelector("#salesTotal").textContent = money(total);
   document.querySelector("#salesCount").textContent = archived?"Jornada archivada · consulta Historial":`${sales.length} ${sales.length === 1 ? "operación" : "operaciones"}${thirdParty ? ` · ${money(thirdParty)} de terceros excluidos` : ""}`;
-  document.querySelector("#modeLabel").textContent = ({ individual: "Individual", quick: "Rápido", ultra: "Ultra rápido" })[currentMode];
+  document.querySelector("#modeLabel").textContent = accountLabel(currentMode);
 }
 
 
 function ultraIcon(key){const circle='<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/>';const f={cuarto:'<path d="M16 16V4A12 12 0 0 1 28 16Z" fill="currentColor"/>',medio:'<path d="M16 4A12 12 0 0 1 16 28Z" fill="currentColor"/>',tresCuartos:'<path d="M16 16V4A12 12 0 1 1 4 16Z" fill="currentColor"/>',kilo:'<circle cx="16" cy="16" r="12" fill="currentColor"/>'};const taco='<path d="M4 23a12 12 0 0 1 24 0H4Z M7 18l5-3 5 2 5-3 3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';const plate=circle+'<circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>';return '<svg viewBox="0 0 32 32" aria-hidden="true">'+(f[key]?circle+f[key]:key==="platillo"?plate:key==="tacos"?'<g transform="translate(0,-4) scale(.85)">'+taco+'</g><text x="16" y="31" text-anchor="middle" font-size="10" fill="currentColor">×3</text>':taco)+'</svg>';}
-function makeUltraProducts(){const root=document.getElementById("ultraMeatGrid");root.replaceChildren();for(const type of ["surtido","maciza"]){const title=document.createElement("h3");title.style.color=meatColors[type];title.textContent=typeLabel(type);root.append(title);}for(const key of ["tacoIndividual","tacos","platillo","cuarto","medio","tresCuartos","kilo"])for(const type of ["surtido","maciza"]){const raw=state.prices[type][key],price=Number(raw),b=document.createElement("button");b.type="button";b.className="product-button";applyDrinkAccent(b,type);b.innerHTML='<span class="ultra-food-icon">'+ultraIcon(key)+'</span><span class="ultra-food-copy"><strong>'+productNames[key]+'</strong><span>'+(raw==null||raw===""?"Sin precio":money(price))+'</span></span>';b.disabled=raw==null||raw===""||!Number.isFinite(price)||price<=0;b.onclick=()=>addToCart(ultraCart,typeLabel(type)+" · "+productNames[key],price,key==="tacoIndividual"?{kind:"individual-taco",type,orderPrice:Number(state.prices[type].tacos)}:{});root.append(b);}}
-function makeProductButtons(containerId, type, targetCart) {
-  const container = document.getElementById(containerId);
-  container.innerHTML = "";
-  if(containerId==="productGrid")applyDrinkAccent(document.getElementById("saleType"),type);
-  Object.entries(productNames).forEach(([key, name]) => {
-    const price = state.prices[type][key];
-    if (price == null || price === "") return;
-    const button = document.createElement("button");
-    button.className = "product-button";
-    applyDrinkAccent(button,type);
-    button.innerHTML = `<div class="meat-product-title"><span class="meat-product-icon">${ultraIcon(key)}</span><strong>${name}</strong></div><span>${money(Number(price))}</span><small>Tocar para agregar</small>`;
-    button.addEventListener("click", () => {
-      if (key === "tacoIndividual") {
-        addToCart(targetCart, `${typeLabel(type)} · ${name}`, Number(price), {
-          kind: "individual-taco",
-          type,
-          orderPrice: Number(state.prices[type].tacos)
-        });
-      } else {
-        addToCart(targetCart, `${typeLabel(type)} · ${name}`, Number(price));
-      }
-    });
-    container.appendChild(button);
-  });
-}
-
+function accountLabel(mode){return ({individual:"Cuenta 1",quick:"Cuenta 2",mixed:"Cuenta 2",ultra:"Cuenta 3"})[mode]||"Cuenta";}
+function makeUltraProducts(){for(const [id,target] of [["productGrid",cart],["quickSurtidoGrid",quickCart],["ultraMeatGrid",ultraCart]])renderUltraProducts(id,target);}
+function renderUltraProducts(id,target){const root=document.getElementById(id);root.replaceChildren();for(const type of ["surtido","maciza"]){const title=document.createElement("h3");title.style.color=meatColors[type];title.textContent=typeLabel(type);root.append(title);}for(const key of ["tacoIndividual","tacos","platillo","cuarto","medio","tresCuartos","kilo"])for(const type of ["surtido","maciza"]){const raw=state.prices[type][key],price=Number(raw),b=document.createElement("button");b.type="button";b.className="product-button";applyDrinkAccent(b,type);b.innerHTML='<span class="ultra-food-icon">'+ultraIcon(key)+'</span><span class="ultra-food-copy"><strong>'+productNames[key]+'</strong><span>'+(raw==null||raw===""?"Sin precio":money(price))+'</span></span>';b.disabled=raw==null||raw===""||!Number.isFinite(price)||price<=0;b.onclick=()=>addToCart(target,typeLabel(type)+" · "+productNames[key],price,key==="tacoIndividual"?{kind:"individual-taco",type,orderPrice:Number(state.prices[type].tacos)}:{});root.append(b);}}
 const drinkColors=Object.freeze({agua500:"#56B6FF",agua1l:"#56B6FF",coca400:"#FF6666",coca500:"#FF6666",coca600:"#FF6666",zero500:"#B8BEC8",zero600:"#B8BEC8",sidral500:"#66BB6A",sidral600:"#66BB6A",yoli500:"#D0EC50",yoli600:"#D0EC50",fresca500:"#4DD0C1",fresca600:"#4DD0C1",fanta500:"#FFAA42",fanta600:"#FFAA42",jamaica500:"#E68BBE",jamaica1l:"#E68BBE",jamaicaEspecial:"#C39AFB",hielo:"#A7F0FC"});
 const meatColors=Object.freeze({surtido:"#E8C177",maciza:"#899BFF"});
 function getProductColor(id){return Object.prototype.hasOwnProperty.call(meatColors,id)?meatColors[id]:Object.prototype.hasOwnProperty.call(drinkColors,id)?drinkColors[id]:null;}
@@ -867,7 +829,7 @@ function refreshFloatingAccount(){
  refreshAccountVisibility();
  const target=activeCart(),last=target[target.length-1];for(const [m,a] of [["individual",cart],["quick",quickCart],["ultra",ultraCart]]){const b=document.querySelector('.mode-button[data-mode="'+m+'"]');if(b){let n=b.querySelector("small");if(!n){n=document.createElement("small");b.append(n);}n.textContent=a.length?(document.documentElement.classList.contains("bm-private")&&m!==currentMode?"Cuenta abierta":money(calculateCartTotal(a))):"Sin cuenta";}}
  document.getElementById("floatingTotal").textContent=money(calculateCartTotal(target));
- document.getElementById("floatingCount").textContent="Cuenta actual · "+target.length+" "+(target.length===1?"partida":"partidas");
+ document.getElementById("floatingCount").textContent=accountLabel(currentMode)+" · "+target.length+" "+(target.length===1?"partida":"partidas");
  document.getElementById("floatingLast").textContent=last?"Última partida: "+last.name:"Sin productos";
 }
 
@@ -1029,7 +991,7 @@ function reverseSale(sale,edit=false){
  if(sale.creditId&&edit)return alert("Los cobros de fiados no se editan como pedidos. Cancela el cobro si fue un error y vuelve a registrar el importe desde Pendientes.");
  if(sale.date!==todayKey()||getTodayCashDay().closed)return alert("Solo puedes corregir ventas de hoy antes de cerrar caja.");
  const target=sale.mode==="ultra"?ultraCart:(sale.mode==="quick"||sale.mode==="mixed")?quickCart:cart;
- if(edit&&(target.length||drafts.has(target)))return alert("Termina o vacía la cuenta pendiente del mismo modo antes de corregir.");
+ if(edit&&(target.length||drafts.has(target)))return alert("Termina o vacía la cuenta correspondiente antes de corregir.");
  if(edit&&!sale.items.every(i=>i.kind!=="individual-taco"||Number.isFinite(i.orderPrice)))return alert("Esta cuenta antigua no contiene los datos de descuento necesarios para reeditarla. Puedes cancelarla y registrarla de nuevo.");
  const restored=edit?sale.items.map(i=>({...i,id:newId()})):[];
  if(edit&&Math.abs(calculateCartTotal(restored)-sale.total)>0.005)return alert("No se puede reconstruir el precio original. Cancela y registra de nuevo.");
@@ -1116,7 +1078,7 @@ function renderCash() {
   openPanel.classList.toggle("hidden", day.opened&&!archived);
   activePanel.classList.toggle("hidden", !day.opened);
   const openingInput=document.getElementById("openingCashInput"),openingButton=document.getElementById("openCashButton");
-  openingInput.disabled=archived;openingButton.disabled=archived;
+  openingInput.disabled=archived;document.getElementById("openingMarimbaInput").disabled=archived;document.getElementById("openingLooseInput").disabled=archived;openingButton.disabled=archived;renderOpeningTotal();
   document.getElementById("openingTitle").textContent=archived?"Caja cerrada · próxima jornada":"Inicio del día";
   document.getElementById("openingNote").textContent=archived?"El corte de hoy está guardado. Podrás introducir un nuevo fondo y abrir caja al comenzar la siguiente fecha.":"Registra cuánto efectivo dejas como fondo inicial. El fondo no cuenta como venta ni ganancia.";
   openingButton.textContent=archived?"Abrir caja · siguiente día":"Abrir caja";
@@ -1259,7 +1221,7 @@ function switchMode(mode) {
 }
 
 function clearDraft(target){
- if(heldDrafts[draftType(target)])return alert("Este modo tiene un borrador pendiente de verificar. Reinicia sesión para recuperarlo.");
+ if(heldDrafts[draftType(target)])return alert("Esta cuenta tiene un borrador pendiente de verificar. Reinicia sesión para recuperarlo.");
  if(drafts.has(target)&&!confirm("¿Abandonar esta cuenta? La venta original o el pedido pendiente seguirán guardados."))return;
  drafts.delete(target);target.length=0;paymentNodes(target)[0].value="";draftDone(draftType(target));renderCart(target);renderPending();
 }
@@ -1346,7 +1308,7 @@ function pendingAdd(id){
 }
 function checkoutPending(){
  if(!getTodayCashDay().opened||getTodayCashDay().closed)return alert("Abre la caja de la jornada para cobrar pendientes.");
- if(quickCart.length||drafts.has(quickCart))return alert("Termina o vacía la cuenta rápida actual primero.");
+ if(quickCart.length||drafts.has(quickCart))return alert("Termina o vacía la Cuenta 2 primero.");
  const combined=combinePending([...pendingSelected]);if(!combined||combined.orders.some(o=>pendingLocked(o.id)))return alert("Selecciona bebidas disponibles.");
  const names=new Set(combined.orders.map(o=>o.customerType==="cliente"?"Cliente":o.label.toLowerCase()));
  if(names.size>1&&!confirm("Seleccionaste bebidas de distintos nombres o tipos. ¿Pertenecen a la misma cuenta?"))return;
@@ -1531,7 +1493,6 @@ document.querySelectorAll("[data-drink-mode]").forEach(button=>button.addEventLi
   makeDrinkButtons(id,id==="ultraDrinkGrid"?ultraCart:id==="drinkGrid"?quickCart:cart);
 }));
 
-document.querySelector("#saleType").addEventListener("change", event => makeProductButtons("productGrid", event.target.value, cart));
 
 document.querySelector("#clearCartButton").addEventListener("click",()=>clearDraft(cart));
 document.querySelector("#clearQuickButton").addEventListener("click",()=>clearDraft(quickCart));
@@ -1569,9 +1530,7 @@ document.querySelector("#savePricesButton").addEventListener("click", () => {
     state.drinkPrices[input.dataset.drink] = raw === "" ? null : Number(raw);
   });
   persist();
-  makeProductButtons("productGrid", document.querySelector("#saleType").value, cart);
-  makeProductButtons("quickSurtidoGrid", "surtido", quickCart);
-  makeProductButtons("quickMacizaGrid", "maciza", quickCart);makeUltraProducts();
+  makeUltraProducts();
   makeDrinkButtons("drinkGrid", quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);
   makeDrinkButtons("individualDrinkGrid", cart);
   renderCash();
@@ -1606,11 +1565,15 @@ document.querySelector("#backupDataButton").addEventListener("click", () => {
   alert("Respaldo descargado. Guárdalo en un lugar seguro; contiene tus ventas, caja, movimientos y cortes.");
 });
 
+function openingPartsTotal(bills,marimba,loose){if(String(bills).trim()==="")return null;const amounts=[bills,marimba,loose].map(v=>String(v).trim()===""?0:Number(v));if(amounts.some(n=>!Number.isFinite(n)||n<0||!Number.isSafeInteger(Math.round(n*100))||Math.abs(n*100-Math.round(n*100))>0.000001))return null;const total=amounts.reduce((a,n)=>a+Math.round(n*100),0);return Number.isSafeInteger(total)?total/100:null;}
+function readOpeningTotal(){const nodes=["openingCashInput","openingMarimbaInput","openingLooseInput"].map(id=>document.getElementById(id));if(nodes.some(n=>n.validity.badInput||n.validity.rangeUnderflow||n.validity.stepMismatch))return null;return openingPartsTotal(...nodes.map(n=>n.value));}
+function renderOpeningTotal(){const amount=readOpeningTotal();document.getElementById("openingTotalPreview").textContent=amount===null?"—":money(amount);}
+for(const id of ["openingCashInput","openingMarimbaInput","openingLooseInput"])document.getElementById(id).addEventListener("input",renderOpeningTotal);
 document.querySelector("#openCashButton").addEventListener("click", () => {
   if(!POS.hasPermission("cash"))return alert("No tienes permiso de Caja.");
   if(!POS.canGeneral()||POS.hasLocalPending())return alert("Sincroniza las operaciones pendientes antes de abrir caja.");
-  const amount = Number(document.querySelector("#openingCashInput").value);
-  if (!Number.isFinite(amount) || amount < 0) return alert("Escribe un fondo inicial válido.");
+  const amount = readOpeningTotal();
+  if (amount === null) return alert("Escribe los billetes (0 si no hay) y cantidades válidas para las monedas.");
   const day = getTodayCashDay();
   if (day.closed)return alert("El corte de hoy está guardado. Para continuar hoy usa Continuar la misma jornada; una nueva apertura se habilita al cambiar de fecha.");
   if (day.opened) return;
@@ -1651,8 +1614,16 @@ document.querySelector("#cashMovementsList").addEventListener("click", event => 
   persist(); renderCash();
 });
 
+document.querySelector("#cashMovementType").addEventListener("change", (event) => {
+  if(event.target.value!=="salary")return;
+  event.target.value="";
+  if(payrollAuthorized())return bmPayrollOpen();
+  alert("Los sueldos se registran desde Nómina por los responsables autorizados.");
+});
+
 document.querySelector("#addCashMovementButton").addEventListener("click", () => {
- if(document.querySelector("#cashMovementType").value==="salary"||/^\s*(sueldos?|salario|n[oó]mina)\b/i.test(document.querySelector("#cashMovementDescription").value)){if(payrollAuthorized())return bmPayrollOpen();return alert("Los sueldos se registran desde Nómina por los responsables autorizados.");}
+ if(document.querySelector("#cashMovementType").value==="salary"||/^\s*(sueldos?|salario|n[oó]mina)\b/i.test(document.querySelector("#cashMovementDescription").value)){document.querySelector("#cashMovementType").value="";if(payrollAuthorized())return bmPayrollOpen();return alert("Los sueldos se registran desde Nómina por los responsables autorizados.");}
+  if(!["expense","sister","thirdParty","owner"].includes(document.querySelector("#cashMovementType").value))return alert("Selecciona un tipo de movimiento.");
   const description = document.querySelector("#cashMovementDescription").value.trim();
   const amount = Number(document.querySelector("#cashMovementAmount").value);
   if (!description || !Number.isFinite(amount) || amount <= 0) return alert("Completa el concepto y un importe válido.");
@@ -1749,9 +1720,7 @@ for(const b of document.querySelectorAll("[data-inv-free-qty]"))b.onclick=()=>{i
 for(const id of ["stockQty","stockWarehouse","stockFridge","caseQty","freeQty"])invEl(id).addEventListener("input",invUpdatePreview);
 invEl("invBulkOpen").onclick=invBulkOpen;invEl("invBulkCancel").onclick=invBulkCancel;invEl("invBulkSave").onclick=invBulkSave;
 initCredits();syncStockInputs();invSelect(invEl("stockProduct").value);renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();
-makeProductButtons("productGrid", "surtido", cart);
-makeProductButtons("quickSurtidoGrid", "surtido", quickCart);
-makeProductButtons("quickMacizaGrid", "maciza", quickCart);makeUltraProducts();
+makeUltraProducts();
 makeDrinkButtons("drinkGrid", quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);
 makeDrinkButtons("individualDrinkGrid", cart);
 renderCart(cart);
@@ -1789,7 +1758,7 @@ function importControlExpense(){
 document.getElementById("importControlExpense").onclick=importControlExpense;
 
 restoreLocalDraft();renderCart(cart);renderCart(quickCart);renderCart(ultraCart);renderCredits();
-function renderAllCloud(){renderSummary();renderHistory();renderCash();renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();renderPriceSettings();renderCashClosings();makeProductButtons("productGrid",document.getElementById("saleType").value,cart);makeProductButtons("quickSurtidoGrid","surtido",quickCart);makeProductButtons("quickMacizaGrid","maciza",quickCart);makeUltraProducts();makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);makeDrinkButtons("individualDrinkGrid",cart);renderCart(cart);renderCart(quickCart);renderCart(ultraCart);}
+function renderAllCloud(){renderSummary();renderHistory();renderCash();renderInventory();renderStats();renderRecentSale();renderPending();renderCredits();renderPriceSettings();renderCashClosings();makeUltraProducts();makeDrinkButtons("drinkGrid",quickCart);makeDrinkButtons("ultraDrinkGrid",ultraCart);makeDrinkButtons("individualDrinkGrid",cart);renderCart(cart);renderCart(quickCart);renderCart(ultraCart);}
 let renderedDay=todayKey();setInterval(()=>{if(renderedDay!==todayKey()&&!cart.length&&!quickCart.length&&!ultraCart.length&&!drafts.size&&!creditCart.length){renderedDay=todayKey();localDraftReady=false;restoreLocalDraft();document.getElementById("cutNoteInput").value="";document.getElementById("historyDate").value="today";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";renderAllCloud();}},15000);
 window.bmRefreshFloating=refreshFloatingAccount;window.posUI={applyPermissions(){invUpdatePreview();invBulkStatus();const tabs=[...document.querySelectorAll(".tab")];for(const b of tabs){const allow=POS.canView(b.dataset.view);b.classList.toggle("permission-hidden",!allow);document.getElementById(b.dataset.view).classList.toggle("permission-hidden",!allow);}const active=tabs.find(b=>b.classList.contains("active"));const first=tabs.find(b=>POS.canView(b.dataset.view));if(first&&(!active||!POS.canView(active.dataset.view)))switchView(first.dataset.view);const summary=document.querySelector(".summary-grid");summary.classList.toggle("permission-hidden",!["sales","cash","history","stats"].some(POS.hasPermission));document.getElementById("salesCount").closest("article").querySelector("span").textContent=POS.hasPermission("sales")&&!["cash","history","stats"].some(POS.hasPermission)?"Mis ventas de hoy":"Ventas del negocio";document.getElementById("modeLabel").closest("article").classList.toggle("permission-hidden",!POS.hasPermission("sales"));for(const id of ["pendingPanel","recentSale"])document.getElementById(id).classList.toggle("permission-hidden",!POS.advanced());document.getElementById("resetRecordsButton").classList.toggle("permission-hidden",!POS.isAdmin());document.getElementById("restoreBackupButton").classList.toggle("permission-hidden",!POS.isAdmin());},refresh(){const old=state.cashDays[todayKey()];state=loadState();const next=state.cashDays[todayKey()];if((old?.closed&&!next?.closed)||!next){document.getElementById("cutNoteInput").value="";document.getElementById("cashCountedInput").value="";document.getElementById("closingOwnerInput").value="0";document.getElementById("cashCountMode").value="complete";}renderAllCloud();},hasDraft(){return Boolean(cart.length||quickCart.length||ultraCart.length||drafts.size||creditCart.length);},backup(){return JSON.stringify(state);}};
 }
