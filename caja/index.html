@@ -197,11 +197,13 @@ dialog form { display:grid; gap:15px; }
 .bm-private-cover .bm-privacy-toggle{width:100%;margin-top:8px}
 @media(max-width:350px){.sale-mode-sticky .mode-button{font-size:11px}.sale-mode-sticky>.bm-privacy-toggle{flex-basis:38px;min-width:38px}.sale-mode-sticky .mode-switch{gap:2px}}
 #bmPayrollButton[hidden]{display:none!important}#bmPayrollDialog{width:min(94vw,480px);max-height:85dvh;overflow:auto}#bmPayrollRows{display:grid;gap:10px}.payroll-person{border:1px solid var(--border);border-left:4px solid var(--person-color);background:var(--surface-2);border-radius:12px;padding:12px;display:grid;gap:8px}.payroll-person-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.payroll-person-head strong{color:var(--person-color)}.payroll-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.payroll-actions button{font-size:13px;min-height:44px;padding:8px 4px}.payroll-actions button:first-child{grid-column:1/-1}.bm-private #bmPayrollDialog .payroll-money{visibility:hidden}
+
+.bm-drink-catalog{display:block}.bm-drink-section{margin:14px 0 0}.bm-drink-section:first-child{margin-top:5px}.bm-drink-section h3{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 9px}.bm-drink-section+.bm-drink-section{border-top:1px solid var(--border);padding-top:14px}.bm-drink-sizes{display:flex;gap:6px;margin:0 0 10px}.bm-drink-sizes button{flex:1;min-width:0;padding:10px 5px;font-size:14px;font-weight:700}.bm-drink-sizes button.selected{background:var(--accent);color:#1c1814;border-color:var(--accent)}.bm-drink-empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:8px 0;margin:0}.bm-drink-grid{margin:0}
 </style>
 <script>(function(){var hidden=true;try{hidden=localStorage.getItem("bm-visual-privacy-v1")!=="0";}catch(e){}document.documentElement.classList.toggle("bm-private",hidden);})();</script>
 <style>.cut-note-fold{border:1px solid var(--border,#373c47);border-radius:10px;margin:9px 0;background:rgba(255,255,255,.025);overflow:hidden}.cut-note-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:11px 12px;color:var(--accent,#d6a56d);font-weight:650;font-size:14px;list-style:none}.cut-note-fold>summary::-webkit-details-marker{display:none}.cut-note-chevron{font-size:19px;line-height:1;transition:transform .15s}.cut-note-fold[open] .cut-note-chevron{transform:rotate(180deg)}.cut-note-fold>.cut-notes{padding:0 12px 9px;margin:0}.cut-note-fold .cut-notes p{font-size:14px;line-height:1.5}.cut-note-fold .cut-notes small{margin-bottom:8px}</style></head>
 <body>
-<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.6</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal hasta 1 hora, sin superar el fin del acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
+<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.7</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para entrar sin señal hasta 1 hora, sin superar el fin del acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario.</p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
 <section id="posBar" hidden><strong id="posWho"></strong><small id="posStatus" role="status">Conectando…</small><div class="posButtons"><button class="secondary-button" id="posClaim" hidden>Tomar caja</button><button class="secondary-button" id="posRelease" hidden>Entregar caja</button><button class="secondary-button" id="posRecover" hidden>Liberar turno (admin)</button><button class="secondary-button" id="posRetry" type="button">Sincronizar ahora</button><button class="secondary-button" id="posBackup" hidden>Respaldo</button><button class="secondary-button" id="bmPayrollButton" type="button" hidden>Nómina</button><button class="secondary-button" id="posExit">Salir</button></div><small id="posReceipt" role="status" style="display:block;margin-top:6px"></small><details id="posQueueDetails" hidden style="margin-top:8px"><summary id="posQueueCount">Ventas pendientes</summary><div id="posQueueList"></div><p class="restore-note">No vuelvas a cobrar una venta pendiente. Reintenta la sincronización; si sigue rechazada, descarga el respaldo para revisar.</p></details></section>
   <div class="app-shell" hidden>
     <header class="topbar">
@@ -403,7 +405,7 @@ dialog form { display:grid; gap:15px; }
 <section id="pendingView" class="view"><div class="section-heading"><div><p class="eyebrow">CUENTAS POR COBRAR</p><h2>Pendientes</h2></div></div><div id="creditModule" class="panel"><h3>Fiados de clientes</h3><p class="restore-note">Se descuentan las bebidas al entregar. El efectivo entra únicamente al recibir un abono. Usa la versión actualizada de BM Caja en todos los dispositivos. Requiere conexión y todos los permisos.</p><small>Saldo total por cobrar</small><div class="credit-hero" id="creditBalance">—</div><button class="primary-button" type="button" id="creditNew">+ Nuevo fiado</button><p id="creditStatus" class="restore-note" role="status"></p><div id="creditEditor" class="credit-editor hidden"><label>Nombre o apodo<input id="creditName" maxlength="60" placeholder="Nombre del cliente"></label><label>Autorizado por<select id="creditAuth"><option>Mamá</option><option>Yo</option><option>Otro</option></select></label><label>Fecha estimada de pago<select id="creditDueMode"><option value="unknown">Sin fecha definida / no se sabe</option><option value="date">Elegir fecha aproximada</option></select></label><label id="creditDueRow" class="hidden">Fecha aproximada<input type="date" id="creditDue"></label><h3 class="catalog-heading meat-heading" style="color:#e8c177">Surtido</h3><div class="credit-grid" id="creditSurtido"></div><h3 class="catalog-heading meat-heading" style="color:#899bff">Maciza</h3><div class="credit-grid" id="creditMaciza"></div><details class="drink-fold" open><summary>Refrescos y bebidas</summary><div class="credit-grid" id="creditDrinks"></div></details><div class="credit-actions"><button type="button" class="secondary-button" id="creditCustom">+ Pedido personalizado</button><button type="button" class="secondary-button" id="creditTortillas">+ Tortillas de mano</button></div><div id="creditCustomPane" class="hidden"><label>Descripción<input id="creditCustomName" maxlength="60" placeholder="Ej. 300 g surtido"></label><label>Importe ($)<input id="creditCustomPrice" type="number" min="0.01" step="0.01" inputmode="decimal"></label><div class="credit-actions"><button id="creditCustomAdd" type="button" class="secondary-button">Agregar</button><button id="creditCustomCancel" type="button" class="secondary-button">Cancelar</button></div></div><div id="creditTortillaPane" class="credit-actions hidden"><button id="creditTortillaOrder" type="button" class="secondary-button">Orden (3) · $10</button><button id="creditTortillaSingle" type="button" class="secondary-button">Suelta · $4</button></div><h3>Cuenta pendiente</h3><div id="creditCart"></div><div class="credit-line"><strong>Total a fiar</strong><strong id="creditTotal">$0.00</strong></div><p class="restore-note">Solo agrega bebidas que no estén ya registradas como entregas pendientes. No registres el mismo pedido dos veces.</p><button id="creditSave" type="button" class="primary-button">Guardar fiado</button><button id="creditCancel" type="button" class="secondary-button">Cancelar borrador</button></div><h3>Fiados activos</h3><div id="creditActive"></div><details class="day-records"><summary>Fiados liquidados</summary><div id="creditPaid"></div></details></div><details class="panel cash-form-panel day-records" id="pendingPanel"><summary>Bebidas entregadas · Clientes y locatarios <span id="pendingBadge"></span></summary><p class="restore-note">Cada toque registra una pieza entregada. Al cobrar, selecciona solo las bebidas de ese cliente.</p><div class="mode-switch pending-switch"><button type="button" id="pendingClient" class="secondary-button active" aria-pressed="true">Cliente</button><button type="button" id="pendingLocal" class="secondary-button" aria-pressed="false">Locatario</button></div><label id="pendingNameRow" class="hidden">Nombre del locatario<input id="pendingName" maxlength="40" placeholder="Nombre"></label><div id="pendingProducts" class="pending-products"></div><p id="pendingFeedback" class="draft-note" aria-live="polite"></p><h3>Piezas por cobrar</h3><p class="restore-note">Marca una pieza por cada bebida que corresponda a la cuenta. Comprueba el pedido con el cliente.</p><div id="pendingList"></div><div id="pendingSelection" class="pending-selection hidden"><strong id="pendingSelectedTotal"></strong><button type="button" class="primary-button" id="pendingCheckoutSelected">Cargar bebidas y agregar comida</button><button type="button" class="secondary-button" id="pendingClearSelection">Quitar selección</button></div></details></section>
     </main>
     <aside id="floatingAccount" class="floating-account" aria-label="Resumen de la cuenta"><div class="floating-copy"><small id="floatingCount">Cuenta actual · 0 productos</small><strong id="floatingTotal" aria-live="polite">$0.00</strong><small id="floatingLast"></small></div><button type="button" id="jumpAccount" class="primary-button">Ver cuenta</button></aside>
-    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.6 · Nómina rápida</span></footer>
+    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.7 · Nómina rápida</span></footer>
   </div>
 
 <dialog id="bmPayrollDialog"><div class="dialog-heading"><h2>Nómina de hoy</h2><button type="button" class="icon-button" id="bmPayrollClose" aria-label="Cerrar">✕</button></div><p id="bmPayrollStatus" class="notice" role="status"></p><div id="bmPayrollRows"></div><p id="bmPayrollTotal" class="payroll-money"></p><button type="button" class="secondary-button" id="bmPayrollReload">Consultar / actualizar</button><p class="restore-note">Registra únicamente dinero que ya entregaste. Necesita conexión. Los pagos anteriores reconocidos no se descuentan de nuevo.</p></dialog>
@@ -610,6 +612,8 @@ let activeCustomTarget = cart;
 let activeTortillaTarget = cart;
 let currentMode = "individual";
 const drinkModes = {drinkGrid:"cliente", individualDrinkGrid:"cliente",ultraDrinkGrid:"cliente"};
+const bmDrinkSizeKey="bm-caja-drink-sizes-v1";
+let bmDrinkSizes={};try{const saved=JSON.parse(localStorage.getItem(bmDrinkSizeKey)||"{}");if(saved&&typeof saved==="object")bmDrinkSizes=saved;}catch{}
 const localEligible = p => isSoda(p) && /(?:500|600)$/.test(p.id);
 
 let localDraftReady=false,localDraftDay="",draftAttempts={individual:null,quick:null,ultra:null,credit:null},draftLast="",importedCut=null,heldDrafts={};
@@ -723,33 +727,51 @@ function attachDrinkPhoto(button,id) {
 function makeDrinkButtons(containerId = "drinkGrid", targetCart = quickCart) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  container.innerHTML = "";
+  container.replaceChildren();container.classList.add("bm-drink-catalog");
   const localMode = drinkModes[containerId] === "locatario";
-  drinkProducts.forEach(product => {
+  const sizes=localMode?["500","600"]:["400","500","600"];
+  const sizeKey=containerId+":"+(localMode?"locatario":"cliente");
+  const selected=sizes.includes(bmDrinkSizes[sizeKey])?bmDrinkSizes[sizeKey]:"500";
+  function section(title){
+    const block=document.createElement("section");block.className="bm-drink-section";
+    const heading=document.createElement("h3");heading.textContent=title;block.append(heading);
+    const grid=document.createElement("div");grid.className="product-grid bm-drink-grid";
+    block.append(grid);container.append(block);return grid;
+  }
+  function empty(grid){
+    if(grid.childElementCount)return;
+    const p=document.createElement("p");p.className="bm-drink-empty";p.textContent="Sin bebidas disponibles en esta presentación.";grid.append(p);
+  }
+  function addProduct(product,grid){
     if (localMode && (!localEligible(product) || state.drinkPrices[product.id] == null || state.drinkPrices[product.id] === "")) return;
     const price = localMode ? (product.id.endsWith("500") ? 20 : 25) : state.drinkPrices[product.id];
     if(price==null||price===""||!Number.isFinite(Number(price))||Number(price)<=0)return;
     const stock=state.inventory[product.id];if(!product.thirdParty&&stock&&stock.warehouse<=0&&stock.fridge<=0)return;
-    const button = document.createElement("button");
-    button.className = "product-button";
-    if (price == null || price === "") {
-      button.disabled = true;
-      button.innerHTML = `<strong>${escapeHtml(product.name)}</strong><span>Precio por configurar</span><small>Editar en Precios</small>`;
-    } else {
-      button.innerHTML = `<strong>${drinkDot(product.id)}${escapeHtml(product.name)}</strong><span>${money(Number(price))}</span><small>${product.thirdParty ? "Producto de tercero" : stock ? (stock.fridge<=0?"Reponer del almacén":"Refri: "+stock.fridge) : "Sin conteo inicial"}</small>`;
-      button.addEventListener("click", () => addToCart(targetCart, product.name + (localMode ? " · Locatario" : ""), Number(price), {
-        thirdParty: Boolean(product.thirdParty), category: "drink", productId: product.id
-      }));
-    }
-    applyDrinkAccent(button,product.id);
-    container.appendChild(button);
-    attachDrinkPhoto(button,product.id);
-  });
-  if (localMode) return;
-  const special = document.createElement("button"); special.className="product-button";
+    const button=document.createElement("button");button.type="button";button.className="product-button";
+    button.innerHTML = '<strong>'+drinkDot(product.id)+escapeHtml(product.name)+'</strong><span>'+money(Number(price))+'</span><small>'+(product.thirdParty ? "Producto de tercero" : stock ? (stock.fridge<=0?"Reponer del almacén":"Refri: "+stock.fridge) : "Sin conteo inicial")+'</small>';
+    button.addEventListener("click", () => addToCart(targetCart, product.name + (localMode ? " · Locatario" : ""), Number(price), {thirdParty: Boolean(product.thirdParty), category: "drink", productId: product.id}));
+    applyDrinkAccent(button,product.id);grid.append(button);attachDrinkPhoto(button,product.id);
+  }
+  if(!localMode){
+    const water=section("Agua natural");
+    drinkProducts.filter(p=>/^agua/.test(p.id)).forEach(p=>addProduct(p,water));empty(water);
+  }
+  const sodas=section("Refrescos por presentación");
+  const tabs=document.createElement("div");tabs.className="bm-drink-sizes";tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Presentación de refrescos");
+  for(const size of sizes){
+    const b=document.createElement("button");b.type="button";b.className="secondary-button"+(size===selected?" selected":"");b.textContent=size+" ml";b.setAttribute("aria-pressed",String(size===selected));
+    b.onclick=()=>{bmDrinkSizes[sizeKey]=size;try{localStorage.setItem(bmDrinkSizeKey,JSON.stringify(bmDrinkSizes));}catch{}makeDrinkButtons(containerId,targetCart);};
+    tabs.append(b);
+  }
+  sodas.before(tabs);
+  drinkProducts.filter(p=>isSoda(p)&&p.id.endsWith(selected)).forEach(p=>addProduct(p,sodas));empty(sodas);
+  if(localMode)return;
+  const yoselin=section("Negocio Yoselin");
+  drinkProducts.filter(p=>p.thirdParty).forEach(p=>addProduct(p,yoselin));
+  const special = document.createElement("button");special.type="button";special.className="product-button";
   applyDrinkAccent(special,"jamaicaEspecial");special.innerHTML="<strong>"+drinkDot("jamaicaEspecial")+"Jamaica especial</strong><span>Precio variable</span>";
   special.onclick=()=>{ const raw=prompt("Precio de jamaica especial ($)"); if(raw===null || !raw.trim()) return; const price=Number(raw); if(!Number.isFinite(price)||price<=0) return alert("Precio inválido"); addToCart(targetCart,"Jamaica especial",price,{thirdParty:true,category:"drink",productId:"jamaicaEspecial"}); };
-  container.appendChild(special);
+  yoselin.append(special);
 }
 
 function typeLabel(type) {
