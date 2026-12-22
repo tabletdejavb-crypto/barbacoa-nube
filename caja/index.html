@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15171c">
   <title>Barbacoa Manager</title>
 
-  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://uiaovsyeuhtypdvzjdkp.supabase.co; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https://chedrauimx.vtexassets.com https://i5.walmartimages.com.mx; manifest-src 'self'; worker-src 'self'; connect-src https://uiaovsyeuhtypdvzjdkp.supabase.co; base-uri 'none'; form-action 'none'">
   <style>
 * { box-sizing: border-box; }
 :root {
@@ -137,7 +137,7 @@ dialog form { display:grid; gap:15px; }
 .movement-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
 .movement-action { min-height:32px; padding:6px 10px; font-size:11px; }
 .movement-action:disabled { opacity:.35; cursor:not-allowed; }
-.product-button.drink-photo-button{display:flex;align-items:center;gap:7px;min-height:103px;padding:10px 8px;text-align:left}.drink-photo-details{flex:1;min-width:0;overflow-wrap:anywhere}.product-button.drink-accent .drink-photo-details>span{color:var(--drink-color);font-weight:750}.drink-photo-details>small{display:block;margin-top:2px}.drink-bottle-photo{display:block;width:40px;height:78px;flex:0 0 40px;object-fit:contain;background:#fff;border-radius:6px;padding:3px;pointer-events:none}.drink-photo-button.photo-unavailable .drink-bottle-photo{display:none}.payment{display:grid;gap:8px;margin:12px 0}.pay-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pay-buttons button{padding:8px 2px}.payment strong{color:var(--green);font-size:20px}#sisterSummary p{margin:6px 0}
+.product-button.drink-photo-button{display:flex;align-items:center;gap:7px;min-height:103px;padding:10px 8px;text-align:left}.drink-photo-details{flex:1;min-width:0;overflow-wrap:anywhere}.product-button.drink-accent .drink-photo-details>span{color:var(--drink-color);font-weight:750}.drink-photo-details>small{display:block;margin-top:2px}.drink-bottle-photo{display:block;width:40px;height:78px;flex:0 0 40px;object-fit:contain;background:#fff;border-radius:6px;padding:3px;pointer-events:none}.drink-photo-button.photo-unavailable .drink-bottle-photo{display:none}.bm-new-brand{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:45px;height:78px;flex:0 0 45px;border-radius:6px;overflow:hidden;text-align:center;font-weight:850;font-size:10px;line-height:1.15;pointer-events:none}.bm-new-brand small{font-size:8px;color:inherit;line-height:1.1}.bm-new-brand img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:6px;opacity:0}.bm-new-brand img.ready{opacity:1}.payment{display:grid;gap:8px;margin:12px 0}.pay-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pay-buttons button{padding:8px 2px}.payment strong{color:var(--green);font-size:20px}#sisterSummary p{margin:6px 0}
 
 .drink-switch{margin:8px 0 12px;width:100%;box-sizing:border-box}.drink-mode-button{flex:1;border:0;border-radius:9px;padding:11px 8px;background:transparent;color:var(--muted);font-weight:700}.drink-mode-button.active{background:var(--surface-2);color:var(--text)}.sister-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}.sister-table th,.sister-table td{padding:10px 4px;border-bottom:1px solid var(--border);text-align:left}.sister-table th:first-child,.sister-table td:first-child{text-align:center}.sister-table th:last-child,.sister-table td:last-child{text-align:right;white-space:nowrap}.sister-table thead{color:var(--muted)}
 
@@ -295,7 +295,7 @@ dialog form { display:grid; gap:15px; }
 .bm-private .ll-monitor-details{display:none}
 </style><style>.inv-catalog{display:grid;gap:14px;margin:12px 0}.inv-category{min-width:0}.inv-category+.inv-category{border-top:1px solid var(--border);padding-top:14px}.inv-category h4{font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:700}.inv-category .inv-products{margin:0}.inv-category .bm-drink-sizes{margin-bottom:8px}.inv-category .bm-drink-sizes button{min-height:42px;margin:0}.inv-catalog .empty-state{margin:0}</style></head>
 <body>
-<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.21</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para trabajar sin señal hasta las 3:00 p. m. de hoy, sin superar el fin de tu acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario. Si falla la conexión, espera el mensaje antes de volver a ingresar el PIN.</p><p><button type="button" id="bmUpdateApp" class="secondary-button">Buscar actualización</button></p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
+<section id="posLogin"><p class="eyebrow">BARBACOA MANAGER · MULTICAJERO 15.0.22</p><h1>Barbacoa <span>Manager</span></h1><p>Acceso personal al punto de venta. Autoriza tu celular con internet al comenzar la jornada para seguir cobrando si se pierde la señal.</p><form id="posLoginForm"><label for="posAlias">Usuario</label><input id="posAlias" required autocomplete="username" maxlength="24" placeholder="JAVB"><label for="posPin">PIN</label><input id="posPin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9]{6,12}" maxlength="12"><label><input id="trustOffline" type="checkbox" style="width:auto"> Autorizar este celular de confianza para trabajar sin señal hasta las 3:00 p. m. de hoy, sin superar el fin de tu acceso (primero con internet).</label><button class="primary-button" type="submit" id="posEnter">Iniciar sesión</button></form><p id="posLoginStatus" role="status">Tres intentos incorrectos bloquean tu usuario. Si falla la conexión, espera el mensaje antes de volver a ingresar el PIN.</p><p><button type="button" id="bmUpdateApp" class="secondary-button">Buscar actualización</button></p><p><button type="button" id="bmInstallApp" class="secondary-button">Instalar BM Caja</button></p><p id="bmInstallHint" class="muted" role="status"></p><p><a href="/barbacoa-manager/">Volver a la caja original sin nube</a></p></section>
 <section id="posBar" hidden><strong id="posWho"></strong><small id="posStatus" role="status">Conectando…</small><div class="posButtons"><button class="secondary-button" id="posClaim" hidden>Tomar caja</button><button class="secondary-button" id="posRelease" hidden>Entregar caja</button><button class="secondary-button" id="posRecover" hidden>Liberar turno (admin)</button><button class="secondary-button" id="posRetry" type="button">Sincronizar ahora</button><button class="secondary-button" id="posBackup" hidden>Respaldo</button><button class="secondary-button" id="bmPayrollButton" type="button" hidden>Nómina</button><button class="secondary-button" id="posExit">Salir</button></div><small id="posReceipt" role="status" style="display:block;margin-top:6px"></small><details id="posQueueDetails" hidden style="margin-top:8px"><summary id="posQueueCount">Ventas pendientes</summary><div id="posQueueList"></div><p class="restore-note">No vuelvas a cobrar una venta pendiente. Reintenta la sincronización; si sigue rechazada, descarga el respaldo para revisar.</p></details></section>
   <div class="app-shell" hidden>
     <header class="topbar">
@@ -498,7 +498,7 @@ dialog form { display:grid; gap:15px; }
 <section id="pendingView" class="view"><div class="section-heading"><div><p class="eyebrow">CUENTAS POR COBRAR</p><h2>Pendientes</h2></div></div><div id="creditModule" class="panel"><h3>Fiados de clientes</h3><p class="restore-note">Se descuentan las bebidas al entregar. El efectivo entra únicamente al recibir un abono. Usa la versión actualizada de BM Caja en todos los dispositivos. Requiere conexión y todos los permisos.</p><small>Saldo total por cobrar</small><div class="credit-hero" id="creditBalance">—</div><button class="primary-button" type="button" id="creditNew">+ Nuevo fiado</button><p id="creditStatus" class="restore-note" role="status"></p><div id="creditEditor" class="credit-editor hidden"><label>Nombre o apodo<input id="creditName" maxlength="60" placeholder="Nombre del cliente"></label><label>Autorizado por<select id="creditAuth"><option>Mamá</option><option>Yo</option><option>Otro</option></select></label><label>Fecha estimada de pago<select id="creditDueMode"><option value="unknown">Sin fecha definida / no se sabe</option><option value="date">Elegir fecha aproximada</option></select></label><label id="creditDueRow" class="hidden">Fecha aproximada<input type="date" id="creditDue"></label><h3 class="catalog-heading meat-heading" style="color:#e8c177">Surtido</h3><div class="credit-grid" id="creditSurtido"></div><h3 class="catalog-heading meat-heading" style="color:#899bff">Maciza</h3><div class="credit-grid" id="creditMaciza"></div><details class="drink-fold" open><summary>Refrescos y bebidas</summary><div class="credit-grid" id="creditDrinks"></div></details><div class="credit-actions"><button type="button" class="secondary-button" id="creditCustom">+ Pedido personalizado</button><button type="button" class="secondary-button" id="creditTortillas">+ Tortillas de mano</button></div><div id="creditCustomPane" class="hidden"><label>Descripción<input id="creditCustomName" maxlength="60" placeholder="Ej. 300 g surtido"></label><label>Importe ($)<input id="creditCustomPrice" type="number" min="0.01" step="0.01" inputmode="decimal"></label><div class="credit-actions"><button id="creditCustomAdd" type="button" class="secondary-button">Agregar</button><button id="creditCustomCancel" type="button" class="secondary-button">Cancelar</button></div></div><div id="creditTortillaPane" class="credit-actions hidden"><button id="creditTortillaOrder" type="button" class="secondary-button">Orden (3) · $10</button><button id="creditTortillaSingle" type="button" class="secondary-button">Suelta · $4</button></div><h3>Cuenta pendiente</h3><div id="creditCart"></div><div class="credit-line"><strong>Total a fiar</strong><strong id="creditTotal">$0.00</strong></div><p class="restore-note">Solo agrega bebidas que no estén ya registradas como entregas pendientes. No registres el mismo pedido dos veces.</p><button id="creditSave" type="button" class="primary-button">Guardar fiado</button><button id="creditCancel" type="button" class="secondary-button">Cancelar borrador</button></div><h3>Fiados activos</h3><div id="creditActive"></div><details class="day-records"><summary>Fiados liquidados</summary><div id="creditPaid"></div></details></div><details class="panel cash-form-panel day-records" id="pendingPanel"><summary>Bebidas entregadas · Clientes y locatarios <span id="pendingBadge"></span></summary><p class="restore-note">Cada toque registra una pieza entregada. Al cobrar, selecciona solo las bebidas de ese cliente.</p><div class="mode-switch pending-switch"><button type="button" id="pendingClient" class="secondary-button active" aria-pressed="true">Cliente</button><button type="button" id="pendingLocal" class="secondary-button" aria-pressed="false">Locatario</button></div><label id="pendingNameRow" class="hidden">Nombre del locatario<input id="pendingName" maxlength="40" placeholder="Nombre"></label><div id="pendingProducts" class="pending-products"></div><p id="pendingFeedback" class="draft-note" aria-live="polite"></p><h3>Piezas por cobrar</h3><p class="restore-note">Marca una pieza por cada bebida que corresponda a la cuenta. Comprueba el pedido con el cliente.</p><div id="pendingList"></div><div id="pendingSelection" class="pending-selection hidden"><strong id="pendingSelectedTotal"></strong><button type="button" class="primary-button" id="pendingCheckoutSelected">Cargar bebidas y agregar comida</button><button type="button" class="secondary-button" id="pendingClearSelection">Quitar selección</button></div></details></section>
     </main>
     <aside id="floatingAccount" class="floating-account" aria-label="Resumen de la cuenta"><div class="floating-copy"><small id="floatingCount">Cuenta actual · 0 productos</small><strong id="floatingTotal" aria-live="polite">$0.00</strong><small id="floatingLast"></small></div><button type="button" id="jumpAccount" class="primary-button">Ver cuenta</button></aside>
-    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.21 · Nómina rápida</span></footer>
+    <p id="localDraftStatus" role="status" class="restore-note" style="padding:0 12px"></p><footer>Barbacoa Manager <span>· v15.0.22 · Nómina rápida</span></footer>
   </div>
 
 <dialog id="bmPayrollDialog"><div class="dialog-heading"><h2>Nómina de hoy</h2><button type="button" class="icon-button" id="bmPayrollClose" aria-label="Cerrar">✕</button></div><p id="bmPayrollStatus" class="notice" role="status"></p><div id="bmPayrollRows"></div><p id="bmPayrollTotal" class="payroll-money"></p><button type="button" class="secondary-button" id="bmPayrollReload">Consultar / actualizar</button><p class="restore-note">Registra únicamente dinero que ya entregaste. Necesita conexión. Los pagos anteriores reconocidos no se descuentan de nuevo.</p></dialog>
@@ -800,10 +800,6 @@ const productNames = {
 
 // Catálogo de bebidas. Las presentaciones ocasionales quedan configurables en Precios.
 const drinkProducts = [
-  { id: "pepsi600", name: "Pepsi · 600 ml", price: null },
-  { id: "jarritosPina600", name: "Jarritos Piña · 600 ml", price: null },
-  { id: "jarritosTuti600", name: "Jarritos Tutifruti · 600 ml", price: null },
-  { id: "squirt600", name: "Squirt · 600 ml", price: null },
   { id: "agua500", name: "Agua · 500 ml", price: 13 },
   { id: "agua1l", name: "Agua · 1 litro", price: 25 },
   { id: "coca400", name: "Coca-Cola · 400 ml", price: 25 },
@@ -816,6 +812,10 @@ const drinkProducts = [
   { id: "sidral600", name: "Sidral · 600 ml", price: 35 },
   { id: "yoli500", name: "Yoli · 500 ml", price: 30 },
   { id: "yoli600", name: "Yoli · 600 ml", price: 35 },
+  { id: "pepsi600", name: "Pepsi · 600 ml", price: 35 },
+  { id: "jarritosPina600", name: "Jarritos Piña · 600 ml", price: 35 },
+  { id: "jarritosTuti600", name: "Jarritos Tutifruti · 600 ml", price: 35 },
+  { id: "squirt600", name: "Squirt · 600 ml", price: 35 },
   { id: "fresca500", name: "Fresca · 500 ml", price: 30 },
   { id: "fresca600", name: "Fresca · 600 ml (ocasional)", price: null },
   { id: "fanta500", name: "Fanta · 500 ml", price: 30 },
@@ -826,6 +826,8 @@ const drinkProducts = [
 drinkProducts.push({id:"hielo",name:"Vaso de hielo",price:10,thirdParty:true});
 const isSoda = p => /^(coca|zero|sidral|yoli|fresca|fanta|sangria|pepsi|jarritos|squirt)/.test(p.id);
 const defaultDrinkPrices = Object.fromEntries(drinkProducts.map(product => [product.id, product.price]));
+const BM_NEW_CONFIRMED_DRINKS=new Set(["pepsi600","jarritosPina600","jarritosTuti600","squirt600"]);
+function bmConfirmedDrinkPrices(saved){const prices={...defaultDrinkPrices,...(saved||{})};for(const id of BM_NEW_CONFIRMED_DRINKS){if(prices[id]==null||prices[id]==="")prices[id]=defaultDrinkPrices[id];}return prices;}
 
 const BM_GLASS=["coca500","yoli500","sidral500","fresca500","fanta500"];
 const BM_PAUSED_DRINKS=new Set(["zero500","fresca600","fanta600"]);
@@ -895,7 +897,7 @@ function loadState() {
           if (mergedPrices[type][key] == null) mergedPrices[type][key] = defaultPrices[type][key];
         }
       }
-      return { prices: mergedPrices, drinkPrices: { ...defaultDrinkPrices, ...(saved.drinkPrices || {}) }, localPrices: saved.localPrices || {}, sales: saved.sales, cashDays: saved.cashDays || {}, inventory: saved.inventory || {}, stockLog: saved.stockLog || [], cancelledSales: saved.cancelledSales || [], pendingOrders: saved.pendingOrders || [] };
+      return { prices: mergedPrices, drinkPrices: bmConfirmedDrinkPrices(saved.drinkPrices), localPrices: saved.localPrices || {}, sales: saved.sales, cashDays: saved.cashDays || {}, inventory: saved.inventory || {}, stockLog: saved.stockLog || [], cancelledSales: saved.cancelledSales || [], pendingOrders: saved.pendingOrders || [] };
     }
   } catch (error) {
     console.warn("No se pudieron leer los datos guardados.", error);
@@ -960,12 +962,20 @@ function drinkAccentAttr(id){const color=getProductColor(id);return color?' styl
 function drinkDot(id){return getProductColor(id)?'<span class="drink-dot" aria-hidden="true"'+drinkAccentAttr(id)+'></span>':"";}
 function applyDrinkAccent(node,id){const color=getProductColor(id);if(color){node.classList.add("drink-accent");node.style.setProperty("--drink-color",color);}}
 function historyDrinkChips(items){const groups=new Map();for(const i of items||[]){if(!getProductColor(itemAccentId(i)))continue;const key=JSON.stringify([i.productId,i.name,i.price]);const group=groups.get(key)||{item:i,count:0};group.count++;groups.set(key,group);}if(!groups.size)return "";return '<div class="history-drinks">'+[...groups.values()].map(({item,count})=>'<span class="history-drink-chip"'+drinkAccentAttr(itemAccentId(item))+'>'+drinkDot(itemAccentId(item))+escapeHtml(count+"× "+pendingShortName(item))+'</span>').join("")+'</div>';}
+const bmNewBrand=Object.freeze({"pepsi600":["Pepsi","","https://chedrauimx.vtexassets.com/arquivos/ids/66399452/7501031310012_00.jpg?v=639105992929000000","#1648a9","#fff"],"jarritosPina600":["Jarritos","Piña","https://i5.walmartimages.com.mx/mg/gm/3pp/asr/832e2fdb-5891-413c-bc52-b5477dc4aaf7.d060fb732a06da8eee000823a5aa5a1a.jpeg?odnBg=ffffff&odnHeight=2000&odnWidth=2000","#f4c84a","#204e31"],"jarritosTuti600":["Jarritos","Tutifruti","https://i5.walmartimages.com.mx/mg/gm/3pp/asr/212e8870-2912-4949-b0af-f843030f5a57.4c62f8a717df26c09b16da3edef63d7f.jpeg?odnBg=ffffff&odnHeight=2000&odnWidth=2000","#f58cbd","#57203b"],"squirt600":["Squirt","","https://chedrauimx.vtexassets.com/arquivos/ids/66112620/7501071120183_02.jpg?v=639102556139130000","#e4ec51","#20582b"]});
+function bmBrandMark(id){
+ const [name,flavor,src,bg,fg]=bmNewBrand[id];const mark=document.createElement("div");mark.className="bm-new-brand";mark.setAttribute("aria-hidden","true");mark.style.background=bg;mark.style.color=fg;
+ const label=document.createElement("span");label.textContent=name;mark.append(label);
+ if(flavor){const small=document.createElement("small");small.textContent=flavor;mark.append(small);}
+ const photo=document.createElement("img");photo.alt="";photo.decoding="async";photo.loading="lazy";photo.referrerPolicy="no-referrer";photo.addEventListener("load",()=>photo.classList.add("ready"),{once:true});photo.addEventListener("error",()=>photo.remove(),{once:true});mark.append(photo);photo.src=src;return mark;
+}
 function attachDrinkPhoto(button,id) {
-  const src=drinkPhotos[id];if(!src)return;
+  const src=drinkPhotos[id];if(!src&&!bmNewBrand[id])return;
   try{
     const details=document.createElement("div");details.className="drink-photo-details";
     while(button.firstChild)details.appendChild(button.firstChild);
     button.appendChild(details);
+    if(bmNewBrand[id]){button.classList.add("drink-photo-button");button.appendChild(bmBrandMark(id));return;}
     const photo=document.createElement("img");photo.className="drink-bottle-photo";photo.alt="";photo.setAttribute("aria-hidden","true");photo.decoding="async";
     photo.addEventListener("error",()=>{photo.remove();button.classList.add("photo-unavailable");},{once:true});
     button.classList.add("drink-photo-button");button.appendChild(photo);photo.src=src;
@@ -991,7 +1001,7 @@ function makeDrinkButtons(containerId = "drinkGrid", targetCart = quickCart) {
   }
   function addProduct(product,grid){
     if(BM_PAUSED_DRINKS.has(product.id))return;
-    if (localMode && (!localEligible(product) || state.drinkPrices[product.id] == null || state.drinkPrices[product.id] === "")) return;
+    if (localMode && (!localEligible(product) || !(Number(state.drinkPrices[product.id])>0))) return;
     const price = localMode ? (product.id.endsWith("500") ? 20 : 25) : state.drinkPrices[product.id];
     if(price==null||price===""||!Number.isFinite(Number(price))||Number(price)<=0)return;
     const stock=state.inventory[product.id];if(!product.thirdParty&&stock&&stock.warehouse<=0&&stock.fridge<=0)return;
@@ -1824,7 +1834,7 @@ document.querySelector("#savePricesButton").addEventListener("click", () => {
   });
   document.querySelectorAll("#priceSettings input[data-drink]").forEach(input => {
     const raw = input.value.trim();
-    state.drinkPrices[input.dataset.drink] = raw === "" ? null : Number(raw);
+    state.drinkPrices[input.dataset.drink] = raw === "" ? (BM_NEW_CONFIRMED_DRINKS.has(input.dataset.drink)?0:null) : Number(raw);
   });
   persist();
   makeUltraProducts();
