@@ -1,4 +1,4 @@
-const CACHE="bm-nube-caja-shell-v15-0-21",PREFIX="bm-nube-caja-shell-",VERSION="15.0.21",ROOT=new URL("./",self.location.href),INDEX=new URL("index.html",ROOT).href;
+const CACHE="bm-nube-caja-shell-v15-0-22",PREFIX="bm-nube-caja-shell-",VERSION="15.0.22",ROOT=new URL("./",self.location.href),INDEX=new URL("index.html",ROOT).href;
 const STATIC=["manifest.webmanifest","icon-192.png","icon-512.png"].map(p=>new URL(p,ROOT).href);
 function isCurrent(html){const m=html.match(/(?:MULTICAJERO |BM Control v)(\d+\.\d+\.\d+)/);if(!m)return false;const a=m[1].split(".").map(Number),b=VERSION.split(".").map(Number);for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return true;}
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE),fresh=new URL(INDEX);fresh.searchParams.set("bm-release",VERSION);const r=await fetch(fresh.href,{cache:"reload"});if(!r.ok||!isCurrent(await r.clone().text()))throw Error("Nueva versión aún no disponible");await c.put(INDEX,r);await c.addAll(STATIC);await self.skipWaiting();})()));
